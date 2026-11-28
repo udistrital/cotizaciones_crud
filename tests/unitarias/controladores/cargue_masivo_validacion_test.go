@@ -27,7 +27,7 @@ func cuerpoValidacionCargueMasivo(t *testing.T) map[string]interface{} {
 		Aceptados:                    helpers.Ptr(1),
 		Rechazados:                   helpers.Ptr(1),
 		Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-		UsuarioCreacionId:            1,
+		UsuarioCreacionId:            helpers.Ptr(1),
 		UsuarioModificacionId:        1,
 	})
 }

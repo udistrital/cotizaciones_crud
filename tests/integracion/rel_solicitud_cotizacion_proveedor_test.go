@@ -155,3 +155,33 @@ func TestRelSolicitudCotizacionProveedorNotificacionIdOpcional(t *testing.T) {
 	helpers.ProbarDelete(t, rutaRelSolicitudCotizacionProveedor, tablaRelSolicitudCotizacionProveedor, id)
 	t.Log("TestRelSolicitudCotizacionProveedorNotificacionIdOpcional Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestRelSolicitudCotizacionProveedorUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostRelSolicitudCotizacionProveedor(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaRelSolicitudCotizacionProveedor, tablaRelSolicitudCotizacionProveedor, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaRelSolicitudCotizacionProveedor, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaRelSolicitudCotizacionProveedor, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestRelSolicitudCotizacionProveedorUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestRelSolicitudCotizacionProveedorUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostRelSolicitudCotizacionProveedor(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaRelSolicitudCotizacionProveedor, tablaRelSolicitudCotizacionProveedor, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaRelSolicitudCotizacionProveedor, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaRelSolicitudCotizacionProveedor, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestRelSolicitudCotizacionProveedorUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

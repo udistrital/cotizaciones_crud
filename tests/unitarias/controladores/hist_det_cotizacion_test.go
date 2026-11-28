@@ -25,7 +25,7 @@ func ejemploHistDetCotizacion() *models.HistDetCotizacion {
 		Iva:                      1.5,
 		FichaTecnica:             "Prueba",
 		RegistroActual:           true,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -39,8 +39,10 @@ func cuerpoHistDetCotizacion(t *testing.T) map[string]interface{} {
 func TestPostHistDetCotizacionOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoHistDetCotizacion(t)
 	delete(cuerpo, "ValorUnitario")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaHistDetCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -48,8 +50,10 @@ func TestPostHistDetCotizacionOpcionalesOmitidos(t *testing.T) {
 func TestPostHistDetCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoHistDetCotizacion(t)
 	cuerpo["ValorUnitario"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaHistDetCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -58,6 +62,7 @@ func TestPostHistDetCotizacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploHistDetCotizacion()
 	helpers.ProbarPostOpcionales(t, rutaHistDetCotizacion, cuerpoHistDetCotizacion(t), []helpers.CampoOpcional{
 		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: helpers.Desreferenciar(ejemplo.ValorUnitario)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -65,6 +70,7 @@ func TestPostHistDetCotizacionOpcionalesConValor(t *testing.T) {
 func TestGetHistDetCotizacionOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaHistDetCotizacion, []helpers.CampoOpcional{
 		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -73,8 +79,11 @@ func TestGetHistDetCotizacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploHistDetCotizacion()
 	helpers.ProbarGetOpcionales(t, rutaHistDetCotizacion, []helpers.CampoOpcional{
 		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: helpers.Desreferenciar(ejemplo.ValorUnitario)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
 
 // TestPutHistDetCotizacionOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutHistDetCotizacionOpcionalesOmitidos(t *testing.T) {

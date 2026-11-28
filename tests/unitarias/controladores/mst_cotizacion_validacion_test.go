@@ -21,7 +21,7 @@ func cuerpoValidacionMstCotizacion(t *testing.T) map[string]interface{} {
 	t.Helper()
 	return helpers.AMapa(t, &models.MstCotizacion{
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 helpers.Ptr(1),
 		UsuarioModificacionId:             1,
 	})
 }

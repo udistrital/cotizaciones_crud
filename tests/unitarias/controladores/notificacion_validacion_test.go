@@ -23,7 +23,7 @@ func cuerpoValidacionNotificacion(t *testing.T) map[string]interface{} {
 		ProveedorNotificadoId: 1,
 		TerceroNotificaId:     1,
 		EstadoEnvioId:         1,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

@@ -109,3 +109,33 @@ func TestHistMstSolicitudCotizacionEstadoHistHistMstSolicitudCotizacionIdInexist
 	helpers.ProbarPutFKInexistente(t, rutaHistMstSolicitudCotizacionEstadoHist, tablaHistMstSolicitudCotizacionEstadoHist, creado.Id, "HistMstSolicitudCotizacionId")
 	t.Log("TestHistMstSolicitudCotizacionEstadoHistHistMstSolicitudCotizacionIdInexistente Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacionEstadoHist(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacionEstadoHist, tablaHistMstSolicitudCotizacionEstadoHist, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacionEstadoHist, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacionEstadoHist, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacionEstadoHist(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacionEstadoHist, tablaHistMstSolicitudCotizacionEstadoHist, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacionEstadoHist, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacionEstadoHist, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

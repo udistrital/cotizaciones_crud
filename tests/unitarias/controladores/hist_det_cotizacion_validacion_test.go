@@ -27,7 +27,7 @@ func cuerpoValidacionHistDetCotizacion(t *testing.T) map[string]interface{} {
 		Iva:                      1.5,
 		FichaTecnica:             "Prueba",
 		RegistroActual:           true,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }

@@ -23,7 +23,7 @@ func cuerpoValidacionDecisionSolicitante(t *testing.T) map[string]interface{} {
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 		MensajeAProveedor:                 "Prueba",
 		ResultadoId:                       1,
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 helpers.Ptr(1),
 		UsuarioModificacionId:             1,
 	})
 }

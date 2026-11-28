@@ -188,14 +188,17 @@ func TestGet{{.Nombre}}OpcionalesConValor(t *testing.T) {
 	})
 }
 
+{{if .EscalaresOpcPut}}
+// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
+
 // TestPut{{.Nombre}}OpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPut{{.Nombre}}OpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpo{{.Nombre}}(t)
-	{{- range .EscalaresOpc}}
+	{{- range .EscalaresOpcPut}}
 	delete(cuerpo, "{{.Nombre}}")
 	{{- end}}
 	helpers.ProbarPutOpcionales(t, ruta{{.Nombre}}, cuerpo, []helpers.CampoOpcional{
-	{{- range .EscalaresOpc}}
+	{{- range .EscalaresOpcPut}}
 		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: nil},
 	{{- end}}
 	})
@@ -204,11 +207,11 @@ func TestPut{{.Nombre}}OpcionalesOmitidos(t *testing.T) {
 // TestPut{{.Nombre}}OpcionalesNull: el cuerpo incluye cada campo opcional con null.
 func TestPut{{.Nombre}}OpcionalesNull(t *testing.T) {
 	cuerpo := cuerpo{{.Nombre}}(t)
-	{{- range .EscalaresOpc}}
+	{{- range .EscalaresOpcPut}}
 	cuerpo["{{.Nombre}}"] = nil
 	{{- end}}
 	helpers.ProbarPutOpcionales(t, ruta{{.Nombre}}, cuerpo, []helpers.CampoOpcional{
-	{{- range .EscalaresOpc}}
+	{{- range .EscalaresOpcPut}}
 		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: nil},
 	{{- end}}
 	})
@@ -218,11 +221,12 @@ func TestPut{{.Nombre}}OpcionalesNull(t *testing.T) {
 func TestPut{{.Nombre}}OpcionalesConValor(t *testing.T) {
 	ejemplo := ejemplo{{.Nombre}}()
 	helpers.ProbarPutOpcionales(t, ruta{{.Nombre}}, cuerpo{{.Nombre}}(t), []helpers.CampoOpcional{
-	{{- range .EscalaresOpc}}
+	{{- range .EscalaresOpcPut}}
 		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: helpers.Desreferenciar(ejemplo.{{.Nombre}})},
 	{{- end}}
 	})
 }
+{{end}}
 `))
 
 // plantillaUnitModelo emite, por campo opcional, las pruebas unitarias de
@@ -296,6 +300,7 @@ func Test{{$.Nombre}}{{$f.Nombre}}Get(t *testing.T) {
 	})
 }
 
+{{if $f.Actualizable}}
 // Test{{$.Nombre}}{{$f.Nombre}}Update verifica el valor de {{$f.Columna}} en el UPDATE
 // para los tres casos del campo {{$f.Nombre}}.
 func Test{{$.Nombre}}{{$f.Nombre}}Update(t *testing.T) {
@@ -343,6 +348,7 @@ func Test{{$.Nombre}}{{$f.Nombre}}Update(t *testing.T) {
 		helpers.VerificarColumnaEnviada(t, "{{$f.Columna}}", esperado)
 	})
 }
+{{end}}
 {{end}}`))
 
 // plantillaOrdenModelo emite, para cada entidad, las pruebas de la capa de modelo del

@@ -44,7 +44,7 @@ func TestHistMstSolicitudCotizacionNumeroSolicitud(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -81,7 +81,7 @@ func TestHistMstSolicitudCotizacionNumeroSolicitud(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			NumeroSolicitud:          nil,
 		}
@@ -120,7 +120,7 @@ func TestHistMstSolicitudCotizacionNumeroSolicitud(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.NumeroSolicitud)
@@ -187,7 +187,7 @@ func TestHistMstSolicitudCotizacionNumeroSolicitudUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -226,7 +226,7 @@ func TestHistMstSolicitudCotizacionNumeroSolicitudUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			NumeroSolicitud:          nil,
 		}
@@ -267,7 +267,7 @@ func TestHistMstSolicitudCotizacionNumeroSolicitudUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.NumeroSolicitud)
@@ -309,7 +309,7 @@ func TestHistMstSolicitudCotizacionVigencia(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -346,7 +346,7 @@ func TestHistMstSolicitudCotizacionVigencia(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			Vigencia:                 nil,
 		}
@@ -385,7 +385,7 @@ func TestHistMstSolicitudCotizacionVigencia(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.Vigencia)
@@ -452,7 +452,7 @@ func TestHistMstSolicitudCotizacionVigenciaUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -491,7 +491,7 @@ func TestHistMstSolicitudCotizacionVigenciaUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			Vigencia:                 nil,
 		}
@@ -532,7 +532,7 @@ func TestHistMstSolicitudCotizacionVigenciaUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.Vigencia)
@@ -574,7 +574,7 @@ func TestHistMstSolicitudCotizacionConsecutivo(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -611,7 +611,7 @@ func TestHistMstSolicitudCotizacionConsecutivo(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			Consecutivo:              nil,
 		}
@@ -650,7 +650,7 @@ func TestHistMstSolicitudCotizacionConsecutivo(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.Consecutivo)
@@ -717,7 +717,7 @@ func TestHistMstSolicitudCotizacionConsecutivoUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -756,7 +756,7 @@ func TestHistMstSolicitudCotizacionConsecutivoUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			Consecutivo:              nil,
 		}
@@ -797,7 +797,7 @@ func TestHistMstSolicitudCotizacionConsecutivoUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.Consecutivo)
@@ -839,7 +839,7 @@ func TestHistMstSolicitudCotizacionPlanAccionId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -876,7 +876,7 @@ func TestHistMstSolicitudCotizacionPlanAccionId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			PlanAccionId:             nil,
 		}
@@ -915,7 +915,7 @@ func TestHistMstSolicitudCotizacionPlanAccionId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.PlanAccionId)
@@ -982,7 +982,7 @@ func TestHistMstSolicitudCotizacionPlanAccionIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -1021,7 +1021,7 @@ func TestHistMstSolicitudCotizacionPlanAccionIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			PlanAccionId:             nil,
 		}
@@ -1062,7 +1062,7 @@ func TestHistMstSolicitudCotizacionPlanAccionIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.PlanAccionId)
@@ -1104,7 +1104,7 @@ func TestHistMstSolicitudCotizacionMetodoSeleccionId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -1141,7 +1141,7 @@ func TestHistMstSolicitudCotizacionMetodoSeleccionId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			MetodoSeleccionId:        nil,
 		}
@@ -1180,7 +1180,7 @@ func TestHistMstSolicitudCotizacionMetodoSeleccionId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.MetodoSeleccionId)
@@ -1247,7 +1247,7 @@ func TestHistMstSolicitudCotizacionMetodoSeleccionIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -1286,7 +1286,7 @@ func TestHistMstSolicitudCotizacionMetodoSeleccionIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			MetodoSeleccionId:        nil,
 		}
@@ -1327,7 +1327,7 @@ func TestHistMstSolicitudCotizacionMetodoSeleccionIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.MetodoSeleccionId)
@@ -1369,7 +1369,7 @@ func TestHistMstSolicitudCotizacionNumeroNecesidad(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -1406,7 +1406,7 @@ func TestHistMstSolicitudCotizacionNumeroNecesidad(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			NumeroNecesidad:          nil,
 		}
@@ -1445,7 +1445,7 @@ func TestHistMstSolicitudCotizacionNumeroNecesidad(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.NumeroNecesidad)
@@ -1512,7 +1512,7 @@ func TestHistMstSolicitudCotizacionNumeroNecesidadUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -1551,7 +1551,7 @@ func TestHistMstSolicitudCotizacionNumeroNecesidadUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			NumeroNecesidad:          nil,
 		}
@@ -1592,7 +1592,7 @@ func TestHistMstSolicitudCotizacionNumeroNecesidadUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.NumeroNecesidad)
@@ -1634,7 +1634,7 @@ func TestHistMstSolicitudCotizacionTipoContratoId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -1671,7 +1671,7 @@ func TestHistMstSolicitudCotizacionTipoContratoId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			TipoContratoId:           nil,
 		}
@@ -1710,7 +1710,7 @@ func TestHistMstSolicitudCotizacionTipoContratoId(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.TipoContratoId)
@@ -1777,7 +1777,7 @@ func TestHistMstSolicitudCotizacionTipoContratoIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -1816,7 +1816,7 @@ func TestHistMstSolicitudCotizacionTipoContratoIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			TipoContratoId:           nil,
 		}
@@ -1857,7 +1857,7 @@ func TestHistMstSolicitudCotizacionTipoContratoIdUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.TipoContratoId)
@@ -1899,7 +1899,7 @@ func TestHistMstSolicitudCotizacionCriterioSeleccion(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -1936,7 +1936,7 @@ func TestHistMstSolicitudCotizacionCriterioSeleccion(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			CriterioSeleccion:        nil,
 		}
@@ -1975,7 +1975,7 @@ func TestHistMstSolicitudCotizacionCriterioSeleccion(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.CriterioSeleccion)
@@ -2042,7 +2042,7 @@ func TestHistMstSolicitudCotizacionCriterioSeleccionUpdate(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -2081,7 +2081,7 @@ func TestHistMstSolicitudCotizacionCriterioSeleccionUpdate(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			CriterioSeleccion:        nil,
 		}
@@ -2122,7 +2122,7 @@ func TestHistMstSolicitudCotizacionCriterioSeleccionUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.CriterioSeleccion)
@@ -2164,7 +2164,7 @@ func TestHistMstSolicitudCotizacionPlazoEjecucion(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
@@ -2201,7 +2201,7 @@ func TestHistMstSolicitudCotizacionPlazoEjecucion(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			PlazoEjecucion:           nil,
 		}
@@ -2240,7 +2240,7 @@ func TestHistMstSolicitudCotizacionPlazoEjecucion(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.PlazoEjecucion)
@@ -2307,7 +2307,7 @@ func TestHistMstSolicitudCotizacionPlazoEjecucionUpdate(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
@@ -2346,7 +2346,7 @@ func TestHistMstSolicitudCotizacionPlazoEjecucionUpdate(t *testing.T) {
 			TipoContratoId:           helpers.Ptr(1),
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 			PlazoEjecucion:           nil,
 		}
@@ -2387,7 +2387,7 @@ func TestHistMstSolicitudCotizacionPlazoEjecucionUpdate(t *testing.T) {
 			CriterioSeleccion:        helpers.Ptr("Prueba"),
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
-			UsuarioCreacionId:        1,
+			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
 		}
 		esperado := helpers.Desreferenciar(m.PlazoEjecucion)
@@ -2395,5 +2395,146 @@ func TestHistMstSolicitudCotizacionPlazoEjecucionUpdate(t *testing.T) {
 			t.Fatal("No se pudo actualizar HistMstSolicitudCotizacion:", err)
 		}
 		helpers.VerificarColumnaEnviada(t, "plazo_ejecucion", esperado)
+	})
+}
+
+// TestHistMstSolicitudCotizacionUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
+// los tres casos del campo UsuarioCreacionId.
+func TestHistMstSolicitudCotizacionUsuarioCreacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.HistMstSolicitudCotizacion{
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			NumeroSolicitud:          helpers.Ptr("Prueba"),
+			Vigencia:                 helpers.Ptr(int16(2026)),
+			Consecutivo:              helpers.Ptr(1),
+			FechaProcesamiento:       time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			EstadoId:                 1,
+			UnidadEjecutoraId:        1,
+			TipoNecesidadId:          1,
+			Titulo:                   "Prueba",
+			FechaApertura:            models.NuevaFecha(2026, time.January, 15),
+			FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+			Objetivo:                 "Prueba",
+			Requisitos:               "Prueba",
+			Observaciones:            "Prueba",
+			OrdenadorGastoId:         1,
+			DependenciaSolicitanteId: 1,
+			JustificacionSeleccion:   "Prueba",
+			MedioPagoId:              1,
+			PlanAccionId:             helpers.Ptr(1),
+			ResponsableTerceroId:     1,
+			MetodoSeleccionId:        helpers.Ptr(1),
+			NumeroNecesidad:          helpers.Ptr(1.5),
+			DependenciaDestinoId:     1,
+			TipoContratoId:           helpers.Ptr(1),
+			CriterioSeleccion:        helpers.Ptr("Prueba"),
+			PlazoEjecucion:           helpers.Ptr("Prueba"),
+			RegistroActual:           true,
+			UsuarioModificacionId:    1,
+		}
+		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
+			t.Fatal("No se pudo agregar HistMstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.HistMstSolicitudCotizacion{
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			NumeroSolicitud:          helpers.Ptr("Prueba"),
+			Vigencia:                 helpers.Ptr(int16(2026)),
+			Consecutivo:              helpers.Ptr(1),
+			FechaProcesamiento:       time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			EstadoId:                 1,
+			UnidadEjecutoraId:        1,
+			TipoNecesidadId:          1,
+			Titulo:                   "Prueba",
+			FechaApertura:            models.NuevaFecha(2026, time.January, 15),
+			FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+			Objetivo:                 "Prueba",
+			Requisitos:               "Prueba",
+			Observaciones:            "Prueba",
+			OrdenadorGastoId:         1,
+			DependenciaSolicitanteId: 1,
+			JustificacionSeleccion:   "Prueba",
+			MedioPagoId:              1,
+			PlanAccionId:             helpers.Ptr(1),
+			ResponsableTerceroId:     1,
+			MetodoSeleccionId:        helpers.Ptr(1),
+			NumeroNecesidad:          helpers.Ptr(1.5),
+			DependenciaDestinoId:     1,
+			TipoContratoId:           helpers.Ptr(1),
+			CriterioSeleccion:        helpers.Ptr("Prueba"),
+			PlazoEjecucion:           helpers.Ptr("Prueba"),
+			RegistroActual:           true,
+			UsuarioModificacionId:    1,
+			UsuarioCreacionId:        nil,
+		}
+		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
+			t.Fatal("No se pudo agregar HistMstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.HistMstSolicitudCotizacion{
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			NumeroSolicitud:          helpers.Ptr("Prueba"),
+			Vigencia:                 helpers.Ptr(int16(2026)),
+			Consecutivo:              helpers.Ptr(1),
+			FechaProcesamiento:       time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			EstadoId:                 1,
+			UnidadEjecutoraId:        1,
+			TipoNecesidadId:          1,
+			Titulo:                   "Prueba",
+			FechaApertura:            models.NuevaFecha(2026, time.January, 15),
+			FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+			Objetivo:                 "Prueba",
+			Requisitos:               "Prueba",
+			Observaciones:            "Prueba",
+			OrdenadorGastoId:         1,
+			DependenciaSolicitanteId: 1,
+			JustificacionSeleccion:   "Prueba",
+			MedioPagoId:              1,
+			PlanAccionId:             helpers.Ptr(1),
+			ResponsableTerceroId:     1,
+			MetodoSeleccionId:        helpers.Ptr(1),
+			NumeroNecesidad:          helpers.Ptr(1.5),
+			DependenciaDestinoId:     1,
+			TipoContratoId:           helpers.Ptr(1),
+			CriterioSeleccion:        helpers.Ptr("Prueba"),
+			PlazoEjecucion:           helpers.Ptr("Prueba"),
+			RegistroActual:           true,
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if _, err := models.AddHistMstSolicitudCotizacion(m); err != nil {
+			t.Fatal("No se pudo agregar HistMstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}
+
+// TestHistMstSolicitudCotizacionUsuarioCreacionIdGet verifica la lectura de usuario_creacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestHistMstSolicitudCotizacionUsuarioCreacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		v, err := models.GetHistMstSolicitudCotizacionById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar HistMstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", nil, helpers.Desreferenciar(v.UsuarioCreacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": esperado})
+		v, err := models.GetHistMstSolicitudCotizacionById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar HistMstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }

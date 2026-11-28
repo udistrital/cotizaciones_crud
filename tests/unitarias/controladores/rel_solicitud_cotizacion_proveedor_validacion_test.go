@@ -23,7 +23,7 @@ func cuerpoValidacionRelSolicitudCotizacionProveedor(t *testing.T) map[string]in
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		ProveedorId:              1,
 		NotificacionId:           &models.Notificacion{Id: 1},
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }

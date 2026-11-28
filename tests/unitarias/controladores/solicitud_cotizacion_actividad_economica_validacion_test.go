@@ -22,7 +22,7 @@ func cuerpoValidacionSolicitudCotizacionActividadEconomica(t *testing.T) map[str
 	return helpers.AMapa(t, &models.SolicitudCotizacionActividadEconomica{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		ActividadEconomicaId:     1,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }

@@ -109,3 +109,33 @@ func TestFormaPagoMstSolicitudCotizacionIdInexistente(t *testing.T) {
 	helpers.ProbarPutFKInexistente(t, rutaFormaPago, tablaFormaPago, creado.Id, "MstSolicitudCotizacionId")
 	t.Log("TestFormaPagoMstSolicitudCotizacionIdInexistente Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestFormaPagoUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostFormaPago(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaFormaPago, tablaFormaPago, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaFormaPago, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaFormaPago, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestFormaPagoUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestFormaPagoUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostFormaPago(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaFormaPago, tablaFormaPago, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaFormaPago, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaFormaPago, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestFormaPagoUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

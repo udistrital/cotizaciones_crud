@@ -74,3 +74,33 @@ func TestMstSolicitudCotizacionDelete(t *testing.T) {
 	helpers.ProbarDelete(t, rutaMstSolicitudCotizacion, tablaMstSolicitudCotizacion, creado.Id)
 	t.Log("TestMstSolicitudCotizacionDelete Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestMstSolicitudCotizacionUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostMstSolicitudCotizacion(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaMstSolicitudCotizacion, tablaMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaMstSolicitudCotizacion, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaMstSolicitudCotizacion, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestMstSolicitudCotizacionUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestMstSolicitudCotizacionUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostMstSolicitudCotizacion(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaMstSolicitudCotizacion, tablaMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaMstSolicitudCotizacion, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaMstSolicitudCotizacion, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestMstSolicitudCotizacionUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

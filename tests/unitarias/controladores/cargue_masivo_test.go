@@ -25,7 +25,7 @@ func ejemploCargueMasivo() *models.CargueMasivo {
 		Aceptados:                    helpers.Ptr(1),
 		Rechazados:                   helpers.Ptr(1),
 		Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-		UsuarioCreacionId:            1,
+		UsuarioCreacionId:            helpers.Ptr(1),
 		UsuarioModificacionId:        1,
 	}
 }
@@ -43,12 +43,14 @@ func TestPostCargueMasivoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Aceptados")
 	delete(cuerpo, "Rechazados")
 	delete(cuerpo, "Respuesta")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
 		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
 		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
 		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -60,12 +62,14 @@ func TestPostCargueMasivoOpcionalesNull(t *testing.T) {
 	cuerpo["Aceptados"] = nil
 	cuerpo["Rechazados"] = nil
 	cuerpo["Respuesta"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
 		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
 		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
 		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -78,6 +82,7 @@ func TestPostCargueMasivoOpcionalesConValor(t *testing.T) {
 		{Campo: "Aceptados", Columna: "aceptados", Valor: helpers.Desreferenciar(ejemplo.Aceptados)},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: helpers.Desreferenciar(ejemplo.Rechazados)},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: helpers.Desreferenciar(ejemplo.Respuesta)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -89,6 +94,7 @@ func TestGetCargueMasivoOpcionalesNull(t *testing.T) {
 		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -101,8 +107,11 @@ func TestGetCargueMasivoOpcionalesConValor(t *testing.T) {
 		{Campo: "Aceptados", Columna: "aceptados", Valor: helpers.Desreferenciar(ejemplo.Aceptados)},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: helpers.Desreferenciar(ejemplo.Rechazados)},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: helpers.Desreferenciar(ejemplo.Respuesta)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
 
 // TestPutCargueMasivoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutCargueMasivoOpcionalesOmitidos(t *testing.T) {

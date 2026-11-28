@@ -22,7 +22,7 @@ func cuerpoValidacionSolicitudCotizacionNucleoBasico(t *testing.T) map[string]in
 	return helpers.AMapa(t, &models.SolicitudCotizacionNucleoBasico{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		NucleoBasicoId:           1,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }

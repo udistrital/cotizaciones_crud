@@ -22,7 +22,7 @@ func cuerpoValidacionValidacionOrdenador(t *testing.T) map[string]interface{} {
 	return helpers.AMapa(t, &models.ValidacionOrdenador{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		Observaciones:            "Prueba",
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }

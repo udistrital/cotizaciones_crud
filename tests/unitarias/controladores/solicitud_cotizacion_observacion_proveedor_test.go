@@ -23,7 +23,7 @@ func ejemploSolicitudCotizacionObservacionProveedor() *models.SolicitudCotizacio
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 helpers.Ptr(1),
 		UsuarioModificacionId:             1,
 	}
 }
@@ -38,9 +38,11 @@ func TestPostSolicitudCotizacionObservacionProveedorOpcionalesOmitidos(t *testin
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedor(t)
 	delete(cuerpo, "Texto")
 	delete(cuerpo, "FechaVistoSolicitante")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: nil},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -49,9 +51,11 @@ func TestPostSolicitudCotizacionObservacionProveedorOpcionalesNull(t *testing.T)
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedor(t)
 	cuerpo["Texto"] = nil
 	cuerpo["FechaVistoSolicitante"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: nil},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -61,6 +65,7 @@ func TestPostSolicitudCotizacionObservacionProveedorOpcionalesConValor(t *testin
 	helpers.ProbarPostOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpoSolicitudCotizacionObservacionProveedor(t), []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: helpers.Desreferenciar(ejemplo.Texto)},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: helpers.Desreferenciar(ejemplo.FechaVistoSolicitante)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -69,6 +74,7 @@ func TestGetSolicitudCotizacionObservacionProveedorOpcionalesNull(t *testing.T) 
 	helpers.ProbarGetOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: nil},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -78,8 +84,11 @@ func TestGetSolicitudCotizacionObservacionProveedorOpcionalesConValor(t *testing
 	helpers.ProbarGetOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: helpers.Desreferenciar(ejemplo.Texto)},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: helpers.Desreferenciar(ejemplo.FechaVistoSolicitante)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
 
 // TestPutSolicitudCotizacionObservacionProveedorOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutSolicitudCotizacionObservacionProveedorOpcionalesOmitidos(t *testing.T) {

@@ -30,7 +30,7 @@ func cuerpoValidacionHistMstCotizacion(t *testing.T) map[string]interface{} {
 		FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

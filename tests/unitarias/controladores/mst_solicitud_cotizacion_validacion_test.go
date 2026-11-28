@@ -20,7 +20,7 @@ const rutaValidacionMstSolicitudCotizacion = "/v1/mst_solicitud_cotizacion"
 func cuerpoValidacionMstSolicitudCotizacion(t *testing.T) map[string]interface{} {
 	t.Helper()
 	return helpers.AMapa(t, &models.MstSolicitudCotizacion{
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

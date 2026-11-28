@@ -48,7 +48,7 @@ func cuerpoValidacionHistMstSolicitudCotizacion(t *testing.T) map[string]interfa
 		CriterioSeleccion:        helpers.Ptr("Prueba"),
 		PlazoEjecucion:           helpers.Ptr("Prueba"),
 		RegistroActual:           true,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }

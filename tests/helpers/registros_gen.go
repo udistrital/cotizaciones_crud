@@ -25,7 +25,7 @@ func NuevoCargueMasivo(t *testing.T) *models.CargueMasivo {
 		Aceptados:                    Ptr(1),
 		Rechazados:                   Ptr(1),
 		Respuesta:                    Ptr("{\"prueba\": true}"),
-		UsuarioCreacionId:            1,
+		UsuarioCreacionId:            Ptr(1),
 		UsuarioModificacionId:        1,
 	}
 }
@@ -49,7 +49,7 @@ func NuevoDecisionSolicitante(t *testing.T) *models.DecisionSolicitante {
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: CrearRelSolicitudCotizacionProveedor(t).Id},
 		MensajeAProveedor:                 "Prueba",
 		ResultadoId:                       1,
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 Ptr(1),
 		UsuarioModificacionId:             1,
 	}
 }
@@ -74,7 +74,7 @@ func NuevoFormaPago(t *testing.T) *models.FormaPago {
 		TipoFormaPagoId:          1,
 		Condicion:                "Prueba",
 		PorcentajePago:           1.5,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -102,7 +102,7 @@ func NuevoHistDetCotizacion(t *testing.T) *models.HistDetCotizacion {
 		Iva:                      1.5,
 		FichaTecnica:             "Prueba",
 		RegistroActual:           true,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -132,7 +132,7 @@ func NuevoHistDetSolicitudCotizacion(t *testing.T) *models.HistDetSolicitudCotiz
 		Cantidad:                 1.5,
 		RegistroActual:           true,
 		TipoRegistro:             "Prueba",
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -162,7 +162,7 @@ func NuevoHistMstCotizacion(t *testing.T) *models.HistMstCotizacion {
 		FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -210,7 +210,7 @@ func NuevoHistMstSolicitudCotizacion(t *testing.T) *models.HistMstSolicitudCotiz
 		CriterioSeleccion:        Ptr("Prueba"),
 		PlazoEjecucion:           Ptr("Prueba"),
 		RegistroActual:           true,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -235,7 +235,7 @@ func NuevoHistMstSolicitudCotizacionEstadoHist(t *testing.T) *models.HistMstSoli
 		Justificacion:                "Prueba",
 		EstadoHistId:                 1,
 		HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: CrearHistMstSolicitudCotizacion(t).Id},
-		UsuarioCreacionId:            1,
+		UsuarioCreacionId:            Ptr(1),
 		UsuarioModificacionId:        1,
 	}
 }
@@ -257,7 +257,7 @@ func NuevoMstCotizacion(t *testing.T) *models.MstCotizacion {
 	t.Helper()
 	return &models.MstCotizacion{
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: CrearRelSolicitudCotizacionProveedor(t).Id},
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 Ptr(1),
 		UsuarioModificacionId:             1,
 	}
 }
@@ -278,7 +278,7 @@ func CrearMstCotizacion(t *testing.T) *models.MstCotizacion {
 func NuevoMstSolicitudCotizacion(t *testing.T) *models.MstSolicitudCotizacion {
 	t.Helper()
 	return &models.MstSolicitudCotizacion{
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -302,7 +302,7 @@ func NuevoNotificacion(t *testing.T) *models.Notificacion {
 		ProveedorNotificadoId: 1,
 		TerceroNotificaId:     1,
 		EstadoEnvioId:         1,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -325,7 +325,7 @@ func NuevoRelHistMstDetCotizacion(t *testing.T) *models.RelHistMstDetCotizacion 
 	return &models.RelHistMstDetCotizacion{
 		MaestroId:             &models.HistMstCotizacion{Id: CrearHistMstCotizacion(t).Id},
 		DetalleId:             &models.HistDetCotizacion{Id: CrearHistDetCotizacion(t).Id},
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -348,7 +348,7 @@ func NuevoRelHistMstDetSolicitudCotizacion(t *testing.T) *models.RelHistMstDetSo
 	return &models.RelHistMstDetSolicitudCotizacion{
 		MaestroId:             &models.HistMstSolicitudCotizacion{Id: CrearHistMstSolicitudCotizacion(t).Id},
 		DetalleId:             &models.HistDetSolicitudCotizacion{Id: CrearHistDetSolicitudCotizacion(t).Id},
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -372,7 +372,7 @@ func NuevoRelSolicitudCotizacionProveedor(t *testing.T) *models.RelSolicitudCoti
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		ProveedorId:              1,
 		NotificacionId:           &models.Notificacion{Id: CrearNotificacion(t).Id},
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -395,7 +395,7 @@ func NuevoSolicitudCotizacionActividadEconomica(t *testing.T) *models.SolicitudC
 	return &models.SolicitudCotizacionActividadEconomica{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		ActividadEconomicaId:     1,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -418,7 +418,7 @@ func NuevoSolicitudCotizacionEspecificacionTecnica(t *testing.T) *models.Solicit
 	return &models.SolicitudCotizacionEspecificacionTecnica{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		Enlace:                   "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -441,7 +441,7 @@ func NuevoSolicitudCotizacionNucleoBasico(t *testing.T) *models.SolicitudCotizac
 	return &models.SolicitudCotizacionNucleoBasico{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		NucleoBasicoId:           1,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }
@@ -466,7 +466,7 @@ func NuevoSolicitudCotizacionObservacionProveedor(t *testing.T) *models.Solicitu
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: CrearRelSolicitudCotizacionProveedor(t).Id},
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-		UsuarioCreacionId:                 1,
+		UsuarioCreacionId:                 Ptr(1),
 		UsuarioModificacionId:             1,
 	}
 }
@@ -489,7 +489,7 @@ func NuevoSolicitudCotizacionObservacionProveedorRespuesta(t *testing.T) *models
 	return &models.SolicitudCotizacionObservacionProveedorRespuesta{
 		ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: CrearSolicitudCotizacionObservacionProveedor(t).Id},
 		Texto:                 "Prueba",
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -512,7 +512,7 @@ func NuevoValidacionOrdenador(t *testing.T) *models.ValidacionOrdenador {
 	return &models.ValidacionOrdenador{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		Observaciones:            "Prueba",
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        Ptr(1),
 		UsuarioModificacionId:    1,
 	}
 }

@@ -141,3 +141,33 @@ func TestRelHistMstDetCotizacionDetalleIdInexistente(t *testing.T) {
 	helpers.ProbarPutFKInexistente(t, rutaRelHistMstDetCotizacion, tablaRelHistMstDetCotizacion, creado.Id, "DetalleId")
 	t.Log("TestRelHistMstDetCotizacionDetalleIdInexistente Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestRelHistMstDetCotizacionUsuarioCreacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostRelHistMstDetCotizacion(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	id := helpers.CrearPorPost(t, rutaRelHistMstDetCotizacion, tablaRelHistMstDetCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaRelHistMstDetCotizacion, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al omitirlo y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaRelHistMstDetCotizacion, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al omitir UsuarioCreacionId y se obtuvo", valor)
+	}
+	t.Log("TestRelHistMstDetCotizacionUsuarioCreacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestRelHistMstDetCotizacionUsuarioCreacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostRelHistMstDetCotizacion(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaRelHistMstDetCotizacion, tablaRelHistMstDetCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaRelHistMstDetCotizacion, id); dato["UsuarioCreacionId"] != nil {
+		t.Error("Se esperaba UsuarioCreacionId nulo al enviar null y se obtuvo", dato["UsuarioCreacionId"])
+	}
+	if valor := helpers.Fila(t, tablaRelHistMstDetCotizacion, id)["usuario_creacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestRelHistMstDetCotizacionUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

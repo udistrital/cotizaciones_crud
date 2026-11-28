@@ -28,7 +28,7 @@ func ejemploHistMstCotizacion() *models.HistMstCotizacion {
 		FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	}
 }
@@ -45,11 +45,13 @@ func TestPostHistMstCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "InformacionEntrega")
 	delete(cuerpo, "Descuentos")
 	delete(cuerpo, "Observaciones")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPostOpcionales(t, rutaHistMstCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Descripcion", Columna: "descripcion", Valor: nil},
 		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil},
 		{Campo: "Descuentos", Columna: "descuentos", Valor: nil},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -60,11 +62,13 @@ func TestPostHistMstCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["InformacionEntrega"] = nil
 	cuerpo["Descuentos"] = nil
 	cuerpo["Observaciones"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaHistMstCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Descripcion", Columna: "descripcion", Valor: nil},
 		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil},
 		{Campo: "Descuentos", Columna: "descuentos", Valor: nil},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -76,6 +80,7 @@ func TestPostHistMstCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: helpers.Desreferenciar(ejemplo.InformacionEntrega)},
 		{Campo: "Descuentos", Columna: "descuentos", Valor: helpers.Desreferenciar(ejemplo.Descuentos)},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: helpers.Desreferenciar(ejemplo.Observaciones)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
 
@@ -86,6 +91,7 @@ func TestGetHistMstCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil},
 		{Campo: "Descuentos", Columna: "descuentos", Valor: nil},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -97,8 +103,11 @@ func TestGetHistMstCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: helpers.Desreferenciar(ejemplo.InformacionEntrega)},
 		{Campo: "Descuentos", Columna: "descuentos", Valor: helpers.Desreferenciar(ejemplo.Descuentos)},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: helpers.Desreferenciar(ejemplo.Observaciones)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }
+
+// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
 
 // TestPutHistMstCotizacionOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutHistMstCotizacionOpcionalesOmitidos(t *testing.T) {

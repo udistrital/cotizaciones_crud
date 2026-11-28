@@ -22,7 +22,7 @@ func cuerpoValidacionRelHistMstDetCotizacion(t *testing.T) map[string]interface{
 	return helpers.AMapa(t, &models.RelHistMstDetCotizacion{
 		MaestroId:             &models.HistMstCotizacion{Id: 1},
 		DetalleId:             &models.HistDetCotizacion{Id: 1},
-		UsuarioCreacionId:     1,
+		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	})
 }

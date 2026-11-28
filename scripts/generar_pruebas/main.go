@@ -54,6 +54,10 @@ const (
 // Campos administrados por el servicio: no se incluyen en los datos de ejemplo.
 var camposServicio = map[string]bool{"Id": true, "Activo": true, "FechaCreacion": true, "FechaModificacion": true}
 
+// Campos que el PUT no actualiza (conserva el valor guardado): sus pruebas de opcionalidad
+// solo aplican al POST y al GET.
+var camposNoActualizables = map[string]bool{"UsuarioCreacionId": true}
+
 // columnaSQL describe una columna de database/agora_cotizaciones.sql.
 type columnaSQL struct {
 	Tipo     string
@@ -69,35 +73,37 @@ type tablaSQL struct {
 
 // Campo describe un campo de un modelo.
 type Campo struct {
-	Nombre    string
-	Tipo      string // string, int, float64, bool, time.Time o el modelo relacionado
-	Columna   string
-	Relacion  string // modelo relacionado cuando es rel(fk)
-	Nulo      bool   // etiqueta orm null
-	UUID      bool   // etiqueta orm type(uuid)
-	Ejemplo   string // literal Go del valor de ejemplo
-	Requerido bool   // llave foránea obligatoria
-	Puntero   bool   // escalar declarado como puntero (campo opcional no-FK)
-	Externo   string // literal de ejemplo para paquetes de prueba fuera de helpers; referencias a otros modelos usan Id 1
+	Nombre       string
+	Tipo         string // string, int, float64, bool, time.Time o el modelo relacionado
+	Columna      string
+	Relacion     string // modelo relacionado cuando es rel(fk)
+	Nulo         bool   // etiqueta orm null
+	UUID         bool   // etiqueta orm type(uuid)
+	Ejemplo      string // literal Go del valor de ejemplo
+	Requerido    bool   // llave foránea obligatoria
+	Puntero      bool   // escalar declarado como puntero (campo opcional no-FK)
+	Actualizable bool   // el PUT actualiza el campo (no está en camposNoActualizables)
+	Externo      string // literal de ejemplo para paquetes de prueba fuera de helpers; referencias a otros modelos usan Id 1
 }
 
 // Entidad describe un modelo, su tabla y su controlador.
 type Entidad struct {
-	Nombre        string
-	Tabla         string
-	Ruta          string
-	Archivo       string // nombre del archivo del controlador sin .go
-	Campos        []Campo
-	IdCompartido  string // modelo cuyo Id comparte (relación 1:1), si aplica
-	CampoPut      Campo  // campo que se modifica en la prueba de PUT
-	ValorPut      string // literal Go del nuevo valor
-	Relaciones    []Campo
-	RelacionesReq []Campo
-	RelacionesOpc []Campo
-	EscalaresOpc  []Campo // escalares puntero (opcionales no-FK) con Ejemplo ya envuelto en Ptr
-	EscalaresReq  []Campo // escalares no-FK cuya columna es NOT NULL en el SQL (obligatorios)
-	CerosReq      bool    // algún escalar obligatorio es numérico o booleano (admite 0 o false)
-	Fechas        []Campo // campos date (models.Fecha): solo el día en el JSON
+	Nombre          string
+	Tabla           string
+	Ruta            string
+	Archivo         string // nombre del archivo del controlador sin .go
+	Campos          []Campo
+	IdCompartido    string // modelo cuyo Id comparte (relación 1:1), si aplica
+	CampoPut        Campo  // campo que se modifica en la prueba de PUT
+	ValorPut        string // literal Go del nuevo valor
+	Relaciones      []Campo
+	RelacionesReq   []Campo
+	RelacionesOpc   []Campo
+	EscalaresOpc    []Campo // escalares puntero (opcionales no-FK) con Ejemplo ya envuelto en Ptr
+	EscalaresOpcPut []Campo // escalares opcionales que el PUT actualiza
+	EscalaresReq    []Campo // escalares no-FK cuya columna es NOT NULL en el SQL (obligatorios)
+	CerosReq        bool    // algún escalar obligatorio es numérico o booleano (admite 0 o false)
+	Fechas          []Campo // campos date (models.Fecha): solo el día en el JSON
 }
 
 func main() {
@@ -321,7 +327,11 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 		if c.Puntero && c.Ejemplo != "" {
 			c.Externo = "helpers.Ptr(" + c.Ejemplo + ")"
 			c.Ejemplo = "Ptr(" + c.Ejemplo + ")"
+			c.Actualizable = !camposNoActualizables[c.Nombre]
 			e.EscalaresOpc = append(e.EscalaresOpc, *c)
+			if c.Actualizable {
+				e.EscalaresOpcPut = append(e.EscalaresOpcPut, *c)
+			}
 		}
 		if base == "Fecha" {
 			e.Fechas = append(e.Fechas, *c)

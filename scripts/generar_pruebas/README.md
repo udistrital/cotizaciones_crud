@@ -40,6 +40,7 @@ Si un modelo no tiene controlador ni ruta, se omite.
 
 - **Campo opcional (escalar puntero).** Un campo cuyo tipo en el modelo es puntero (`*string`, `*int`, `*float64`...) y **no** es llave foránea. Representa una columna que admite `NULL`. El generador produce pruebas específicas de opcionalidad para cada uno de estos campos. Los produce el migrador `scripts/migrar_opcionales`.
 - **Llave foránea (`rel(fk)`).** Campo que referencia a otro modelo. Es obligatoria cuando no tiene `null`, opcional cuando sí.
+- **Campos no actualizables.** `UsuarioCreacionId` es opcional (admite `NULL` para migrar los datos del modelo anterior), pero el PUT no lo actualiza: conserva el valor guardado. Por eso sus pruebas de opcionalidad cubren el POST y el GET, y no el PUT ni `Update<E>ById` (lista `camposNoActualizables` en `main.go`). Que el PUT lo conserva lo comprueba `ProbarPut` en integración.
 - **Campos de servicio.** `Id`, `Activo`, `FechaCreacion`, `FechaModificacion`. Los administra el servicio y no se incluyen en los datos de ejemplo.
 - **Relación 1:1.** Cuando la columna `id` de la tabla es a su vez llave foránea a otra tabla, el `Id` no es autoincremental sino el `Id` del padre.
 - **Valores de ejemplo.** Según el tipo: UUID fijo para `type(uuid)`, `{"prueba": true}` para columnas `json`/`jsonb`, `"Prueba"` (recortado a la longitud de la columna) para texto, `1` para `int`, `int16(2026)`, una fecha fija para `time.Time`, `models.NuevaFecha(2026, time.January, 15)` para `models.Fecha` (columnas `date`), `1.5` para `float64`, `true` para `bool`. Las llaves foráneas usan un registro recién creado (en integración) o `{Id: 1}` (en unitarias).
@@ -235,7 +236,7 @@ Un archivo por entidad **con campos opcionales**. Ejercen el POST/GET/PUT del co
 | `TestPost<E>OpcionalesConValor` | POST con los campos opcionales con su valor. | Cuerpo con los valores de ejemplo. | El INSERT envía el valor y la respuesta lo devuelve igual. |
 | `TestGet<E>OpcionalesNull` | GET cuando la base falsa devuelve `NULL`. | Fila falsa con las columnas en `NULL`. | La respuesta trae los campos `null`. |
 | `TestGet<E>OpcionalesConValor` | GET cuando la base falsa devuelve valores. | Fila falsa con los valores. | La respuesta devuelve esos valores. |
-| `TestPut<E>OpcionalesOmitidos` | PUT sin los campos opcionales. | Cuerpo sin esos campos. | El UPDATE envía `NULL` y la respuesta los trae `null`. |
+| `TestPut<E>OpcionalesOmitidos` | PUT sin los campos opcionales que el PUT actualiza (no aplica a los campos no actualizables; se omite si la entidad no tiene otros). | Cuerpo sin esos campos. | El UPDATE envía `NULL` y la respuesta los trae `null`. |
 | `TestPut<E>OpcionalesNull` | PUT con los campos en `null`. | Cuerpo con los campos en `null`. | Igual que el anterior. |
 | `TestPut<E>OpcionalesConValor` | PUT con los campos con su valor. | Cuerpo con los valores. | El UPDATE envía el valor y la respuesta lo devuelve. |
 
@@ -247,7 +248,7 @@ Un archivo por entidad **con campos opcionales**. Verifican directamente el SQL 
 | -- | -- | -- | -- |
 | `Test<E><Campo>` (sobre `Add<E>`) | `omitido`, `null`, `valor` | Valor que el **INSERT** envía para la columna según cómo venga el campo. | `omitido`/`null` → la columna va `NULL`; `valor` → va el valor. |
 | `Test<E><Campo>Get` (sobre `Get<E>ById`) | `null`, `valor` | Lectura de la columna desde la base falsa. | `NULL` llega como `nil`; un valor llega igual. |
-| `Test<E><Campo>Update` (sobre `Update<E>ById`) | `omitido`, `null`, `valor` | Valor que el **UPDATE** envía para la columna. | `omitido`/`null` → la columna va `NULL`; `valor` → va el valor. |
+| `Test<E><Campo>Update` (sobre `Update<E>ById`) | `omitido`, `null`, `valor` | Valor que el **UPDATE** envía para la columna. Solo para campos actualizables. | `omitido`/`null` → la columna va `NULL`; `valor` → va el valor. |
 
 En las tres, el campo bajo prueba se omite, se pone en `nil` o se asigna su valor, manteniendo el resto de los campos con sus ejemplos. La verificación usa `VerificarColumnaEnviada` (para INSERT/UPDATE) o `VerificarValorLeido` (para GET).
 
@@ -276,8 +277,6 @@ Para las entidades con columnas `date` (campos `models.Fecha`, definido en `mode
 | -- | -- | -- |
 | `Test<E>GetFechasSoloDia` | La base falsa devuelve cada columna `date` como la entrega `lib/pq`. | El JSON trae `2026-01-15`. |
 | `Test<E>Post<Campo>SoloDia` | POST con `2026-01-15`, `2026-01-15T00:00:00Z` y `2026-01-15T23:30:00-05:00`; y con formatos inválidos. | 201, el INSERT envía `2026-01-15` y la respuesta trae `2026-01-15`; 400 sin consulta ante formatos inválidos. |
-
-Los campos `timestamp` no se prueban aquí: el desplazamiento de 5 horas al leerlos queda pendiente de definir junto con la migración de datos.
 
 ## Pruebas de errores de persistencia
 

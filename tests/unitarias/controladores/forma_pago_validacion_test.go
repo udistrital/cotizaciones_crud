@@ -24,7 +24,7 @@ func cuerpoValidacionFormaPago(t *testing.T) map[string]interface{} {
 		TipoFormaPagoId:          1,
 		Condicion:                "Prueba",
 		PorcentajePago:           1.5,
-		UsuarioCreacionId:        1,
+		UsuarioCreacionId:        helpers.Ptr(1),
 		UsuarioModificacionId:    1,
 	})
 }
