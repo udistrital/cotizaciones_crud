@@ -51,11 +51,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Post() {
 		// El Id lo asigna la base de datos (serial): se ignora el enviado por el cliente
 		v.Id = 0
 		v.Activo = true
-		// usuario_creacion_id es obligatorio en el POST; no lo asigna el servidor
-		if v.UsuarioCreacionId <= 0 {
-			c.Data["message"] = "Error service POST: usuario_creacion_id is required"
-			c.Abort("400")
-		}
+		// usuario_creacion_id es opcional (admite null para migrar los datos del modelo anterior)
 		v.FechaCreacion = time_bogota.Tiempo_bogota()
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if _, err := models.AddSolicitudCotizacionEspecificacionTecnica(&v); err == nil {

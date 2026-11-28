@@ -15,7 +15,7 @@ type SolicitudCotizacionActividadEconomica struct {
 	ActividadEconomicaId     int                     `orm:"column(actividad_economica_id)"`
 	Activo                   bool                    `orm:"column(activo)"`
 	FechaCreacion            time.Time               `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId        int                     `orm:"column(usuario_creacion_id);null"`
+	UsuarioCreacionId        *int                    `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion        time.Time               `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
 	UsuarioModificacionId    int                     `orm:"column(usuario_modificacion_id);null"`
 }
