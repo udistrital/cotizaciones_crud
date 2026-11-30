@@ -207,15 +207,13 @@ func (c *FormaPagoController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
-		// usuario_creacion_id no se modifica en PUT: se conserva el valor almacenado
-		actual, errActual := models.GetFormaPagoById(id)
+		_, errActual := models.GetFormaPagoById(id)
 		if errActual != nil {
 			beeLogger.Log.Error(errActual.Error())
 			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
 			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
 			c.Abort("404")
 		}
-		v.UsuarioCreacionId = actual.UsuarioCreacionId
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if err := models.UpdateFormaPagoById(&v); err == nil {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
