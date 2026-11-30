@@ -188,22 +188,8 @@ func TestGet{{.Nombre}}OpcionalesConValor(t *testing.T) {
 	})
 }
 
-{{range .EscalaresOpc}}{{if eq .Nombre "UsuarioCreacionId"}}
-// TestPut{{$.Nombre}}UsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPut{{$.Nombre}}UsuarioCreacionIdInmutable(t *testing.T) {
-	cuerpo := cuerpo{{$.Nombre}}(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, ruta{{$.Nombre}}+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
-}
-{{end}}{{end}}
-
 {{if .EscalaresOpcPut}}
-// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPut{{.Nombre}}OpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPut{{.Nombre}}OpcionalesOmitidos(t *testing.T) {

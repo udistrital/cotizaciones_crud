@@ -40,7 +40,7 @@ Si un modelo no tiene controlador ni ruta, se omite.
 
 - **Campo opcional (escalar puntero).** Un campo cuyo tipo en el modelo es puntero (`*string`, `*int`, `*float64`...) y **no** es llave foránea. Representa una columna que admite `NULL`. El generador produce pruebas específicas de opcionalidad para cada uno de estos campos. Los produce el migrador `scripts/migrar_opcionales`.
 - **Llave foránea (`rel(fk)`).** Campo que referencia a otro modelo. Es obligatoria cuando no tiene `null`, opcional cuando sí.
-- **Inmutabilidad de `UsuarioCreacionId` en el API.** El PUT del controlador conserva el valor guardado aunque el cliente envíe otro. En cambio, `Update<E>ById` incluye el campo entre sus columnas actualizables por defecto; las pruebas unitarias de modelo comprueban que se envía en el `UPDATE`, y `ProbarPut` en integración comprueba que el controlador mantiene la inmutabilidad.
+- **`UsuarioCreacionId` actualizable.** El PUT acepta el campo y permite cambiarlo a un valor o a `null`. `Update<E>ById` lo incluye entre sus columnas actualizables por defecto. Las pruebas unitarias comprueban que el controlador y el modelo envían los valores, y `ProbarPut` en integración comprueba que el valor persistido coincide con el enviado.
 - **Campos de servicio.** `Id`, `Activo`, `FechaCreacion`, `FechaModificacion`. Los administra el servicio y no se incluyen en los datos de ejemplo.
 - **Relación 1:1.** Cuando la columna `id` de la tabla es a su vez llave foránea a otra tabla, el `Id` no es autoincremental sino el `Id` del padre.
 - **Valores de ejemplo.** Según el tipo: UUID fijo para `type(uuid)`, `{"prueba": true}` para columnas `json`/`jsonb`, `"Prueba"` (recortado a la longitud de la columna) para texto, `1` para `int`, `int16(2026)`, una fecha fija para `time.Time`, `models.NuevaFecha(2026, time.January, 15)` para `models.Fecha` (columnas `date`), `1.5` para `float64`, `true` para `bool`. Las llaves foráneas usan un registro recién creado (en integración) o `{Id: 1}` (en unitarias).
@@ -52,7 +52,7 @@ El generador emite tres capas, cada una en su carpeta, más una capa de helpers 
 | Capa | Carpeta | Base de datos | Qué prueba |
 | -- | -- | -- | -- |
 | Integración | `tests/integracion` | PostgreSQL real (variables `COTIZACIONES_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
-| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, que PUT acepte `UsuarioCreacionId` sin modificarlo, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
+| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluyendo la modificación de `UsuarioCreacionId` a valor, omitido o `null`, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
 | Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, y el SQL y los errores del ordenamiento de `GetAll<E>`. |
 | Helpers | `tests/helpers` | — | Utilidades compartidas por todas las capas. |
 
@@ -118,7 +118,7 @@ Pruebas CRUD de alto nivel usadas por la capa de integración.
 | `ContieneId(lista, id)` | Indica si la lista contiene un objeto con ese Id. |
 | `ProbarGetAll(t, ruta, tabla, id)` | Prueba el GetAll completo: filtro por Id, lista vacía, `Total`, `limit`/`offset`, `order` asc/desc, `fields`, `sortby` sin `order` (igual que asc), y 400 ante `sortby` inexistente, `order` inválido o filtros mal formados. |
 | `VerificarFKExpandida(t, dato, campo, relacionado)` | Comprueba que la llave foránea venga expandida con los datos del relacionado (anidados solo por Id). |
-| `ProbarPut(t, ruta, tabla, id, campo, valor, columna)` | Prueba el PUT: actualiza el campo, conserva `fecha_creacion`/`usuario_creacion_id`, actualiza `fecha_modificacion`, y 400/404 ante Id distinto, JSON inválido, Id inexistente o Id no numérico. |
+| `ProbarPut(t, ruta, tabla, id, campo, valor, columna)` | Prueba el PUT: actualiza el campo y `usuario_creacion_id` con el valor enviado, conserva `fecha_creacion`, actualiza `fecha_modificacion`, y 400/404 ante Id distinto, JSON inválido, Id inexistente o Id no numérico. |
 | `ProbarDelete(t, ruta, tabla, id)` | Prueba el borrado lógico: 200, `activo=false`, `fecha_modificacion` actualizada, demás columnas intactas, registro aún consultable y 404 ante Id inexistente o no numérico. |
 
 ### `validacion.go` (copiado)

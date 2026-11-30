@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -74,14 +73,30 @@ func TestGetHistMstSolicitudCotizacionEstadoHistOpcionalesConValor(t *testing.T)
 	})
 }
 
-// TestPutHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdInmutable(t *testing.T) {
+// Las pruebas de PUT cubren los campos escalares opcionales.
+
+// TestPutHistMstSolicitudCotizacionEstadoHistOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPutHistMstSolicitudCotizacionEstadoHistOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoHistMstSolicitudCotizacionEstadoHist(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaHistMstSolicitudCotizacionEstadoHist+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacionEstadoHist, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutHistMstSolicitudCotizacionEstadoHistOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPutHistMstSolicitudCotizacionEstadoHistOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoHistMstSolicitudCotizacionEstadoHist(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacionEstadoHist, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutHistMstSolicitudCotizacionEstadoHistOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPutHistMstSolicitudCotizacionEstadoHistOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploHistMstSolicitudCotizacionEstadoHist()
+	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacionEstadoHist, cuerpoHistMstSolicitudCotizacionEstadoHist(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
 }

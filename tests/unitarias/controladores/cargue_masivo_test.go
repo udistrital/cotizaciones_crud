@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -112,19 +111,7 @@ func TestGetCargueMasivoOpcionalesConValor(t *testing.T) {
 	})
 }
 
-// TestPutCargueMasivoUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutCargueMasivoUsuarioCreacionIdInmutable(t *testing.T) {
-	cuerpo := cuerpoCargueMasivo(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaCargueMasivo+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
-}
-
-// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutCargueMasivoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutCargueMasivoOpcionalesOmitidos(t *testing.T) {
@@ -134,12 +121,14 @@ func TestPutCargueMasivoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Aceptados")
 	delete(cuerpo, "Rechazados")
 	delete(cuerpo, "Respuesta")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
 		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
 		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
 		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -151,12 +140,14 @@ func TestPutCargueMasivoOpcionalesNull(t *testing.T) {
 	cuerpo["Aceptados"] = nil
 	cuerpo["Rechazados"] = nil
 	cuerpo["Respuesta"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
 		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
 		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
 		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -169,5 +160,6 @@ func TestPutCargueMasivoOpcionalesConValor(t *testing.T) {
 		{Campo: "Aceptados", Columna: "aceptados", Valor: helpers.Desreferenciar(ejemplo.Aceptados)},
 		{Campo: "Rechazados", Columna: "rechazados", Valor: helpers.Desreferenciar(ejemplo.Rechazados)},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: helpers.Desreferenciar(ejemplo.Respuesta)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

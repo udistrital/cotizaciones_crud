@@ -263,7 +263,11 @@ func ProbarGetOpcionales(t *testing.T, ruta string, campos []CampoOpcional) {
 // Comprueba el valor que llega en el UPDATE y el que devuelve la respuesta.
 func ProbarPutOpcionales(t *testing.T, ruta string, cuerpo map[string]interface{}, campos []CampoOpcional) {
 	t.Helper()
-	DefinirFila(nil)
+	fila := map[string]interface{}{}
+	for _, c := range campos {
+		fila[c.Columna] = nil
+	}
+	DefinirFila(fila)
 	cuerpo["Id"] = 1
 	r := VerificarExito(t, Peticion(http.MethodPut, ruta+"/1", JSON(t, cuerpo)), http.StatusOK)
 	for _, c := range campos {

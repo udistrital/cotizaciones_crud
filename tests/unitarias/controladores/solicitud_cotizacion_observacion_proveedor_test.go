@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 	"time"
 
@@ -89,28 +88,18 @@ func TestGetSolicitudCotizacionObservacionProveedorOpcionalesConValor(t *testing
 	})
 }
 
-// TestPutSolicitudCotizacionObservacionProveedorUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutSolicitudCotizacionObservacionProveedorUsuarioCreacionIdInmutable(t *testing.T) {
-	cuerpo := cuerpoSolicitudCotizacionObservacionProveedor(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
-}
-
-// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutSolicitudCotizacionObservacionProveedorOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutSolicitudCotizacionObservacionProveedorOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedor(t)
 	delete(cuerpo, "Texto")
 	delete(cuerpo, "FechaVistoSolicitante")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: nil},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -119,9 +108,11 @@ func TestPutSolicitudCotizacionObservacionProveedorOpcionalesNull(t *testing.T) 
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedor(t)
 	cuerpo["Texto"] = nil
 	cuerpo["FechaVistoSolicitante"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo, []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: nil},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -131,5 +122,6 @@ func TestPutSolicitudCotizacionObservacionProveedorOpcionalesConValor(t *testing
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpoSolicitudCotizacionObservacionProveedor(t), []helpers.CampoOpcional{
 		{Campo: "Texto", Columna: "texto", Valor: helpers.Desreferenciar(ejemplo.Texto)},
 		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: helpers.Desreferenciar(ejemplo.FechaVistoSolicitante)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

@@ -546,9 +546,9 @@ func soloIdAnidados(m map[string]interface{}) map[string]interface{} {
 	return copia
 }
 
-// ProbarPut verifica el servicio PUT: actualiza el campo indicado, conserva
-// fecha_creacion y usuario_creacion_id (aunque el cliente envíe otro valor)
-// tras dos actualizaciones, actualiza fecha_modificacion, responde 400 ante
+// ProbarPut verifica el servicio PUT: actualiza el campo indicado y
+// usuario_creacion_id (aunque el cliente envíe otro valor), conserva
+// fecha_creacion tras dos actualizaciones, actualiza fecha_modificacion, responde 400 ante
 // Id distinto o JSON inválido y 404 ante un Id inexistente o no numérico.
 func ProbarPut(t *testing.T, ruta, tabla string, id int, campo string, valor interface{}, columna string) {
 	t.Helper()
@@ -568,7 +568,8 @@ func ProbarPut(t *testing.T, ruta, tabla string, id int, campo string, valor int
 	despues := Fila(t, tabla, id)
 	VerificarIgual(t, "Columna "+columna+" actualizada", fmt.Sprint(despues[columna]), fmt.Sprint(valor))
 	VerificarIgual(t, "fecha_creacion se conserva tras el PUT", despues["fecha_creacion"], antes["fecha_creacion"])
-	VerificarIgual(t, "usuario_creacion_id se conserva tras el PUT", despues["usuario_creacion_id"], antes["usuario_creacion_id"])
+	VerificarIgual(t, "usuario_creacion_id se actualiza con el valor enviado",
+		fmt.Sprint(despues["usuario_creacion_id"]), fmt.Sprint(cuerpo["UsuarioCreacionId"]))
 	if despues["fecha_modificacion"] == nil || despues["fecha_modificacion"] == antes["fecha_modificacion"] {
 		t.Error("Se esperaba fecha_modificacion actualizada y se obtuvo", despues["fecha_modificacion"])
 	}
@@ -1121,7 +1122,11 @@ func ProbarGetOpcionales(t *testing.T, ruta string, campos []CampoOpcional) {
 // Comprueba el valor que llega en el UPDATE y el que devuelve la respuesta.
 func ProbarPutOpcionales(t *testing.T, ruta string, cuerpo map[string]interface{}, campos []CampoOpcional) {
 	t.Helper()
-	DefinirFila(nil)
+	fila := map[string]interface{}{}
+	for _, c := range campos {
+		fila[c.Columna] = nil
+	}
+	DefinirFila(fila)
 	cuerpo["Id"] = 1
 	r := VerificarExito(t, Peticion(http.MethodPut, ruta+"/1", JSON(t, cuerpo)), http.StatusOK)
 	for _, c := range campos {

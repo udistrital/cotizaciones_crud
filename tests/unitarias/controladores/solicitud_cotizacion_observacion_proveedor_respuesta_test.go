@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -72,14 +71,30 @@ func TestGetSolicitudCotizacionObservacionProveedorRespuestaOpcionalesConValor(t
 	})
 }
 
-// TestPutSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdInmutable(t *testing.T) {
+// Las pruebas de PUT cubren los campos escalares opcionales.
+
+// TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedorRespuesta(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedorRespuesta+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoSolicitudCotizacionObservacionProveedorRespuesta(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploSolicitudCotizacionObservacionProveedorRespuesta()
+	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, cuerpoSolicitudCotizacionObservacionProveedorRespuesta(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
 }

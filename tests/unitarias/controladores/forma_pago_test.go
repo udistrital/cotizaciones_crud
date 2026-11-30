@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -74,14 +73,30 @@ func TestGetFormaPagoOpcionalesConValor(t *testing.T) {
 	})
 }
 
-// TestPutFormaPagoUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutFormaPagoUsuarioCreacionIdInmutable(t *testing.T) {
+// Las pruebas de PUT cubren los campos escalares opcionales.
+
+// TestPutFormaPagoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPutFormaPagoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoFormaPago(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaFormaPago+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPutOpcionales(t, rutaFormaPago, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutFormaPagoOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPutFormaPagoOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoFormaPago(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPutOpcionales(t, rutaFormaPago, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutFormaPagoOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPutFormaPagoOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploFormaPago()
+	helpers.ProbarPutOpcionales(t, rutaFormaPago, cuerpoFormaPago(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
 }

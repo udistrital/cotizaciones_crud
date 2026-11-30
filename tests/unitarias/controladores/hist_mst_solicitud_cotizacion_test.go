@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 	"time"
 
@@ -161,19 +160,7 @@ func TestGetHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 	})
 }
 
-// TestPutHistMstSolicitudCotizacionUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutHistMstSolicitudCotizacionUsuarioCreacionIdInmutable(t *testing.T) {
-	cuerpo := cuerpoHistMstSolicitudCotizacion(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaHistMstSolicitudCotizacion+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
-}
-
-// Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.
+// Las pruebas de PUT cubren los campos escalares opcionales.
 
 // TestPutHistMstSolicitudCotizacionOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
 func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
@@ -187,6 +174,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "TipoContratoId")
 	delete(cuerpo, "CriterioSeleccion")
 	delete(cuerpo, "PlazoEjecucion")
+	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NumeroSolicitud", Columna: "numero_solicitud", Valor: nil},
 		{Campo: "Vigencia", Columna: "vigencia", Valor: nil},
@@ -197,6 +185,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 		{Campo: "TipoContratoId", Columna: "tipo_contrato_id", Valor: nil},
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -212,6 +201,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["TipoContratoId"] = nil
 	cuerpo["CriterioSeleccion"] = nil
 	cuerpo["PlazoEjecucion"] = nil
+	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NumeroSolicitud", Columna: "numero_solicitud", Valor: nil},
 		{Campo: "Vigencia", Columna: "vigencia", Valor: nil},
@@ -222,6 +212,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "TipoContratoId", Columna: "tipo_contrato_id", Valor: nil},
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
 	})
 }
 
@@ -238,5 +229,6 @@ func TestPutHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "TipoContratoId", Columna: "tipo_contrato_id", Valor: helpers.Desreferenciar(ejemplo.TipoContratoId)},
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: helpers.Desreferenciar(ejemplo.CriterioSeleccion)},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: helpers.Desreferenciar(ejemplo.PlazoEjecucion)},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
 }

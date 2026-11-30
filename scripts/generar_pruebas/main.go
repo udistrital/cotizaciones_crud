@@ -54,10 +54,6 @@ const (
 // Campos administrados por el servicio: no se incluyen en los datos de ejemplo.
 var camposServicio = map[string]bool{"Id": true, "Activo": true, "FechaCreacion": true, "FechaModificacion": true}
 
-// Campos que el controlador no modifica en PUT, aunque el modelo permita
-// actualizarlos explícitamente.
-var camposInmutablesAPI = map[string]bool{"UsuarioCreacionId": true}
-
 // columnaSQL describe una columna de database/agora_cotizaciones.sql.
 type columnaSQL struct {
 	Tipo     string
@@ -329,9 +325,7 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 			c.Ejemplo = "Ptr(" + c.Ejemplo + ")"
 			c.Actualizable = true
 			e.EscalaresOpc = append(e.EscalaresOpc, *c)
-			if !camposInmutablesAPI[c.Nombre] {
-				e.EscalaresOpcPut = append(e.EscalaresOpcPut, *c)
-			}
+			e.EscalaresOpcPut = append(e.EscalaresOpcPut, *c)
 		}
 		if base == "Fecha" {
 			e.Fechas = append(e.Fechas, *c)

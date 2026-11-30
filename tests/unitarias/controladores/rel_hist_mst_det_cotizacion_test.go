@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -72,14 +71,30 @@ func TestGetRelHistMstDetCotizacionOpcionalesConValor(t *testing.T) {
 	})
 }
 
-// TestPutRelHistMstDetCotizacionUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutRelHistMstDetCotizacionUsuarioCreacionIdInmutable(t *testing.T) {
+// Las pruebas de PUT cubren los campos escalares opcionales.
+
+// TestPutRelHistMstDetCotizacionOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPutRelHistMstDetCotizacionOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoRelHistMstDetCotizacion(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaRelHistMstDetCotizacion+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPutOpcionales(t, rutaRelHistMstDetCotizacion, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutRelHistMstDetCotizacionOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPutRelHistMstDetCotizacionOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoRelHistMstDetCotizacion(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPutOpcionales(t, rutaRelHistMstDetCotizacion, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutRelHistMstDetCotizacionOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPutRelHistMstDetCotizacionOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploRelHistMstDetCotizacion()
+	helpers.ProbarPutOpcionales(t, rutaRelHistMstDetCotizacion, cuerpoRelHistMstDetCotizacion(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
 }

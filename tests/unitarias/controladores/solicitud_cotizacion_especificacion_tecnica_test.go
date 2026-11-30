@@ -4,7 +4,6 @@
 package controladores
 
 import (
-	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -72,14 +71,30 @@ func TestGetSolicitudCotizacionEspecificacionTecnicaOpcionalesConValor(t *testin
 	})
 }
 
-// TestPutSolicitudCotizacionEspecificacionTecnicaUsuarioCreacionIdInmutable acepta un valor enviado por el
-// cliente, pero conserva el valor previamente almacenado.
-func TestPutSolicitudCotizacionEspecificacionTecnicaUsuarioCreacionIdInmutable(t *testing.T) {
+// Las pruebas de PUT cubren los campos escalares opcionales.
+
+// TestPutSolicitudCotizacionEspecificacionTecnicaOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPutSolicitudCotizacionEspecificacionTecnicaOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionEspecificacionTecnica(t)
-	cuerpo["Id"] = 1
-	cuerpo["UsuarioCreacionId"] = 2
-	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
-	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionEspecificacionTecnica+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
-	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
-	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionEspecificacionTecnica, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutSolicitudCotizacionEspecificacionTecnicaOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPutSolicitudCotizacionEspecificacionTecnicaOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoSolicitudCotizacionEspecificacionTecnica(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionEspecificacionTecnica, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutSolicitudCotizacionEspecificacionTecnicaOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPutSolicitudCotizacionEspecificacionTecnicaOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploSolicitudCotizacionEspecificacionTecnica()
+	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionEspecificacionTecnica, cuerpoSolicitudCotizacionEspecificacionTecnica(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
 }
