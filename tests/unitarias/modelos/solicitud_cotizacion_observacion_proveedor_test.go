@@ -338,3 +338,58 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdGet(t *testing.
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Id:                                1,
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioModificacionId:             1,
+		}
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Id:                                1,
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioModificacionId:             1,
+			UsuarioCreacionId:                 nil,
+		}
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Id:                                1,
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

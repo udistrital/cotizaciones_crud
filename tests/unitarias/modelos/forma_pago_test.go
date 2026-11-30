@@ -83,3 +83,58 @@ func TestFormaPagoUsuarioCreacionIdGet(t *testing.T) {
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestFormaPagoUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestFormaPagoUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.FormaPago{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			TipoFormaPagoId:          1,
+			Condicion:                "Prueba",
+			PorcentajePago:           1.5,
+			UsuarioModificacionId:    1,
+		}
+		if err := models.UpdateFormaPagoById(m); err != nil {
+			t.Fatal("No se pudo actualizar FormaPago:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.FormaPago{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			TipoFormaPagoId:          1,
+			Condicion:                "Prueba",
+			PorcentajePago:           1.5,
+			UsuarioModificacionId:    1,
+			UsuarioCreacionId:        nil,
+		}
+		if err := models.UpdateFormaPagoById(m); err != nil {
+			t.Fatal("No se pudo actualizar FormaPago:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.FormaPago{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			TipoFormaPagoId:          1,
+			Condicion:                "Prueba",
+			PorcentajePago:           1.5,
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateFormaPagoById(m); err != nil {
+			t.Fatal("No se pudo actualizar FormaPago:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

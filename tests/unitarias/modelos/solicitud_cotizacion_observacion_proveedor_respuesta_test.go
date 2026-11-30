@@ -77,3 +77,52 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdGet(t 
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedorRespuesta{
+			Id:                    1,
+			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
+			Texto:                 "Prueba",
+			UsuarioModificacionId: 1,
+		}
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorRespuestaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedorRespuesta:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedorRespuesta{
+			Id:                    1,
+			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
+			Texto:                 "Prueba",
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorRespuestaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedorRespuesta:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedorRespuesta{
+			Id:                    1,
+			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
+			Texto:                 "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorRespuestaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedorRespuesta:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

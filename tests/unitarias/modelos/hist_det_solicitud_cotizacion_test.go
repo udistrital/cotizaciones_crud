@@ -98,3 +98,73 @@ func TestHistDetSolicitudCotizacionUsuarioCreacionIdGet(t *testing.T) {
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestHistDetSolicitudCotizacionUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestHistDetSolicitudCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.HistDetSolicitudCotizacion{
+			Id:                       1,
+			DetSolicitudCotizacionId: 1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Nombre:                   "Prueba",
+			Descripcion:              "Prueba",
+			TipoBienServicioId:       1,
+			UnidadMedidaId:           1,
+			Cantidad:                 1.5,
+			RegistroActual:           true,
+			TipoRegistro:             "Prueba",
+			UsuarioModificacionId:    1,
+		}
+		if err := models.UpdateHistDetSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistDetSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.HistDetSolicitudCotizacion{
+			Id:                       1,
+			DetSolicitudCotizacionId: 1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Nombre:                   "Prueba",
+			Descripcion:              "Prueba",
+			TipoBienServicioId:       1,
+			UnidadMedidaId:           1,
+			Cantidad:                 1.5,
+			RegistroActual:           true,
+			TipoRegistro:             "Prueba",
+			UsuarioModificacionId:    1,
+			UsuarioCreacionId:        nil,
+		}
+		if err := models.UpdateHistDetSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistDetSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.HistDetSolicitudCotizacion{
+			Id:                       1,
+			DetSolicitudCotizacionId: 1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Nombre:                   "Prueba",
+			Descripcion:              "Prueba",
+			TipoBienServicioId:       1,
+			UnidadMedidaId:           1,
+			Cantidad:                 1.5,
+			RegistroActual:           true,
+			TipoRegistro:             "Prueba",
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateHistDetSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistDetSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

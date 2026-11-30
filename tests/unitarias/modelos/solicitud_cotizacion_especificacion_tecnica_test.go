@@ -77,3 +77,52 @@ func TestSolicitudCotizacionEspecificacionTecnicaUsuarioCreacionIdGet(t *testing
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestSolicitudCotizacionEspecificacionTecnicaUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestSolicitudCotizacionEspecificacionTecnicaUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionEspecificacionTecnica{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Enlace:                   "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			UsuarioModificacionId:    1,
+		}
+		if err := models.UpdateSolicitudCotizacionEspecificacionTecnicaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionEspecificacionTecnica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionEspecificacionTecnica{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Enlace:                   "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			UsuarioModificacionId:    1,
+			UsuarioCreacionId:        nil,
+		}
+		if err := models.UpdateSolicitudCotizacionEspecificacionTecnicaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionEspecificacionTecnica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionEspecificacionTecnica{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Enlace:                   "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateSolicitudCotizacionEspecificacionTecnicaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionEspecificacionTecnica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

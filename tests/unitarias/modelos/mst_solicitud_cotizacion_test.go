@@ -71,3 +71,46 @@ func TestMstSolicitudCotizacionUsuarioCreacionIdGet(t *testing.T) {
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestMstSolicitudCotizacionUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestMstSolicitudCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.MstSolicitudCotizacion{
+			Id:                    1,
+			UsuarioModificacionId: 1,
+		}
+		if err := models.UpdateMstSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar MstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.MstSolicitudCotizacion{
+			Id:                    1,
+			UsuarioModificacionId: 1,
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.UpdateMstSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar MstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.MstSolicitudCotizacion{
+			Id:                    1,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: 1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateMstSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar MstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

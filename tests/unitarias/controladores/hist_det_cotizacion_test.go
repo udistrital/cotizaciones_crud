@@ -4,6 +4,7 @@
 package controladores
 
 import (
+	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -81,6 +82,18 @@ func TestGetHistDetCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: helpers.Desreferenciar(ejemplo.ValorUnitario)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
+}
+
+// TestPutHistDetCotizacionUsuarioCreacionIdInmutable acepta un valor enviado por el
+// cliente, pero conserva el valor previamente almacenado.
+func TestPutHistDetCotizacionUsuarioCreacionIdInmutable(t *testing.T) {
+	cuerpo := cuerpoHistDetCotizacion(t)
+	cuerpo["Id"] = 1
+	cuerpo["UsuarioCreacionId"] = 2
+	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
+	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaHistDetCotizacion+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
+	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
+	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
 }
 
 // Las pruebas de PUT solo cubren los campos opcionales que el PUT actualiza.

@@ -54,9 +54,9 @@ const (
 // Campos administrados por el servicio: no se incluyen en los datos de ejemplo.
 var camposServicio = map[string]bool{"Id": true, "Activo": true, "FechaCreacion": true, "FechaModificacion": true}
 
-// Campos que el PUT no actualiza (conserva el valor guardado): sus pruebas de opcionalidad
-// solo aplican al POST y al GET.
-var camposNoActualizables = map[string]bool{"UsuarioCreacionId": true}
+// Campos que el controlador no modifica en PUT, aunque el modelo permita
+// actualizarlos explícitamente.
+var camposInmutablesAPI = map[string]bool{"UsuarioCreacionId": true}
 
 // columnaSQL describe una columna de database/agora_cotizaciones.sql.
 type columnaSQL struct {
@@ -82,7 +82,7 @@ type Campo struct {
 	Ejemplo      string // literal Go del valor de ejemplo
 	Requerido    bool   // llave foránea obligatoria
 	Puntero      bool   // escalar declarado como puntero (campo opcional no-FK)
-	Actualizable bool   // el PUT actualiza el campo (no está en camposNoActualizables)
+	Actualizable bool   // Update<Modelo>ById incluye el campo por defecto
 	Externo      string // literal de ejemplo para paquetes de prueba fuera de helpers; referencias a otros modelos usan Id 1
 }
 
@@ -100,7 +100,7 @@ type Entidad struct {
 	RelacionesReq   []Campo
 	RelacionesOpc   []Campo
 	EscalaresOpc    []Campo // escalares puntero (opcionales no-FK) con Ejemplo ya envuelto en Ptr
-	EscalaresOpcPut []Campo // escalares opcionales que el PUT actualiza
+	EscalaresOpcPut []Campo // escalares opcionales que el controlador PUT actualiza
 	EscalaresReq    []Campo // escalares no-FK cuya columna es NOT NULL en el SQL (obligatorios)
 	CerosReq        bool    // algún escalar obligatorio es numérico o booleano (admite 0 o false)
 	Fechas          []Campo // campos date (models.Fecha): solo el día en el JSON
@@ -327,9 +327,9 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 		if c.Puntero && c.Ejemplo != "" {
 			c.Externo = "helpers.Ptr(" + c.Ejemplo + ")"
 			c.Ejemplo = "Ptr(" + c.Ejemplo + ")"
-			c.Actualizable = !camposNoActualizables[c.Nombre]
+			c.Actualizable = true
 			e.EscalaresOpc = append(e.EscalaresOpc, *c)
-			if c.Actualizable {
+			if !camposInmutablesAPI[c.Nombre] {
 				e.EscalaresOpcPut = append(e.EscalaresOpcPut, *c)
 			}
 		}

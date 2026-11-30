@@ -817,3 +817,67 @@ func TestCargueMasivoUsuarioCreacionIdGet(t *testing.T) {
 		helpers.VerificarValorLeido(t, "UsuarioCreacionId", esperado, helpers.Desreferenciar(v.UsuarioCreacionId))
 	})
 }
+
+// TestCargueMasivoUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
+// para los tres casos del campo UsuarioCreacionId.
+func TestCargueMasivoUsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.CargueMasivo{
+			Id:                           1,
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioModificacionId:        1,
+		}
+		if err := models.UpdateCargueMasivoById(m); err != nil {
+			t.Fatal("No se pudo actualizar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.CargueMasivo{
+			Id:                           1,
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioModificacionId:        1,
+			UsuarioCreacionId:            nil,
+		}
+		if err := models.UpdateCargueMasivoById(m); err != nil {
+			t.Fatal("No se pudo actualizar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.CargueMasivo{
+			Id:                           1,
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+			UsuarioModificacionId:        1,
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
+		if err := models.UpdateCargueMasivoById(m); err != nil {
+			t.Fatal("No se pudo actualizar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+	})
+}

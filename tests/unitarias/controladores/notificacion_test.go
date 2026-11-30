@@ -4,6 +4,7 @@
 package controladores
 
 import (
+	"net/http"
 	"testing"
 
 	"github.com/udistrital/cotizaciones_crud/models"
@@ -70,4 +71,16 @@ func TestGetNotificacionOpcionalesConValor(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaNotificacion, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
 	})
+}
+
+// TestPutNotificacionUsuarioCreacionIdInmutable acepta un valor enviado por el
+// cliente, pero conserva el valor previamente almacenado.
+func TestPutNotificacionUsuarioCreacionIdInmutable(t *testing.T) {
+	cuerpo := cuerpoNotificacion(t)
+	cuerpo["Id"] = 1
+	cuerpo["UsuarioCreacionId"] = 2
+	helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 1})
+	respuesta := helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaNotificacion+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
+	helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 1)
+	helpers.VerificarIgual(t, "La respuesta conserva UsuarioCreacionId", respuesta.Dato(t)["UsuarioCreacionId"], float64(1))
 }
