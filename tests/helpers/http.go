@@ -1,9 +1,13 @@
+// Código generado por scripts/generar_pruebas. NO EDITAR.
+// Para regenerar: go run ./scripts/generar_pruebas
+
 package helpers
 
 import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"strconv"
 	"strings"
 	"testing"
@@ -11,18 +15,17 @@ import (
 	beego "github.com/beego/beego/v2/server/web"
 )
 
-// Respuesta representa el cuerpo JSON que retornan los controladores, tanto
-// en las respuestas exitosas como en las de error (customerror).
+// Respuesta representa la estructura institucional que retornan los servicios.
 type Respuesta struct {
 	Success bool
 	Status  string
 	Message string
-	Total   *int64 // solo en las respuestas de GetAll
 	Data    interface{}
+	Total   interface{} // solo en GetAll
 }
 
-// Peticion envía una petición HTTP al enrutador de beego y retorna la
-// respuesta. Requiere que el paquete routers haya sido importado.
+// Peticion envía una petición HTTP al enrutador de beego (sin levantar el
+// servidor) y retorna la respuesta. Requiere importar el paquete routers.
 func Peticion(metodo, ruta, cuerpo string) *httptest.ResponseRecorder {
 	r := httptest.NewRequest(metodo, ruta, strings.NewReader(cuerpo))
 	r.Header.Set("Content-Type", "application/json")
@@ -41,51 +44,71 @@ func JSON(t *testing.T, v interface{}) string {
 	return string(b)
 }
 
-// decodificar verifica el código HTTP y decodifica el cuerpo de la respuesta.
-func decodificar(t *testing.T, w *httptest.ResponseRecorder, estadoEsperado int) *Respuesta {
+// AMapa convierte v (p. ej. un modelo) en un mapa con la misma forma que
+// tiene en las respuestas JSON del API.
+func AMapa(t *testing.T, v interface{}) map[string]interface{} {
 	t.Helper()
-	if w.Code != estadoEsperado {
-		t.Fatalf("Se esperaba el estado %d y se obtuvo %d: %s", estadoEsperado, w.Code, w.Body.String())
+	m := map[string]interface{}{}
+	if err := json.Unmarshal([]byte(JSON(t, v)), &m); err != nil {
+		t.Fatal("No se pudo convertir a mapa:", err)
 	}
+	return m
+}
+
+// leer decodifica la respuesta con la estructura institucional.
+func leer(t *testing.T, w *httptest.ResponseRecorder) *Respuesta {
+	t.Helper()
 	var r Respuesta
 	if err := json.Unmarshal(w.Body.Bytes(), &r); err != nil {
-		t.Fatal("La respuesta no es un JSON válido:", err, w.Body.String())
-	}
-	if r.Status != strconv.Itoa(estadoEsperado) {
-		t.Error("Se esperaba Status", estadoEsperado, "y se obtuvo", r.Status)
+		t.Fatalf("La respuesta no tiene la estructura institucional (JSON inválido): %v\n%s", err, w.Body.String())
 	}
 	return &r
 }
 
-// VerificarRespuesta comprueba que la respuesta sea exitosa con el código
-// HTTP esperado y retorna su cuerpo.
-func VerificarRespuesta(t *testing.T, w *httptest.ResponseRecorder, estadoEsperado int) *Respuesta {
+// VerificarExito comprueba el código HTTP de una respuesta exitosa y que el
+// cuerpo tenga Success=true y Status igual al código.
+func VerificarExito(t *testing.T, w *httptest.ResponseRecorder, estado int) *Respuesta {
 	t.Helper()
-	r := decodificar(t, w, estadoEsperado)
-	if !r.Success {
-		t.Error("Se esperaba Success=true y se obtuvo", r.Success)
+	if w.Code != estado {
+		t.Fatalf("Se esperaba el estado %d y se obtuvo %d: %s", estado, w.Code, w.Body.String())
+	}
+	r := leer(t, w)
+	if !r.Success || r.Status != strconv.Itoa(estado) {
+		t.Errorf("Se esperaba Success=true y Status=%d y se obtuvo Success=%v Status=%s", estado, r.Success, r.Status)
 	}
 	return r
 }
 
-// VerificarError comprueba que la respuesta sea un error con el código HTTP
-// esperado, con la estructura de customerror y con un mensaje que contenga
-// mensajeEsperado.
-func VerificarError(t *testing.T, w *httptest.ResponseRecorder, estadoEsperado int, mensajeEsperado string) {
+// VerificarError comprueba el código HTTP de una respuesta de error y que el
+// cuerpo tenga la estructura institucional con Success=false.
+func VerificarError(t *testing.T, w *httptest.ResponseRecorder, estado int) *Respuesta {
 	t.Helper()
-	if estadoEsperado < http.StatusBadRequest {
-		t.Fatal("VerificarError solo aplica a códigos de error, se recibió", estadoEsperado)
+	if w.Code != estado {
+		t.Fatalf("Se esperaba el estado %d y se obtuvo %d: %s", estado, w.Code, w.Body.String())
 	}
-	r := decodificar(t, w, estadoEsperado)
-	if r.Success || r.Data != nil {
-		t.Error("Se esperaba Success=false y Data=null y se obtuvo", r.Success, r.Data)
+	r := leer(t, w)
+	if r.Success || r.Status != strconv.Itoa(estado) {
+		t.Errorf("Se esperaba Success=false y Status=%d y se obtuvo Success=%v Status=%s", estado, r.Success, r.Status)
 	}
-	if !strings.Contains(r.Message, mensajeEsperado) {
-		t.Errorf("Se esperaba un mensaje que contenga %q y se obtuvo %q", mensajeEsperado, r.Message)
+	return r
+}
+
+// VerificarFiltroInvalido comprueba la respuesta de GetAll ante un parámetro
+// query mal formado: HTTP 400 con la estructura institucional, Data nulo y
+// un mensaje que explica el formato esperado.
+func VerificarFiltroInvalido(t *testing.T, ruta string) {
+	t.Helper()
+	w := Peticion(http.MethodGet, ruta, "")
+	r := VerificarError(t, w, http.StatusBadRequest)
+	if r.Data != nil {
+		t.Error("Se esperaba Data nulo y se obtuvo", r.Data)
+	}
+	if !strings.Contains(r.Message, "query=campo:valor") {
+		t.Error("Se esperaba un mensaje con el formato esperado (query=campo:valor) y se obtuvo:", r.Message)
 	}
 }
 
-// Dato retorna el campo Data de la respuesta como un mapa.
+// Dato retorna el campo Data de la respuesta como un objeto.
 func (r *Respuesta) Dato(t *testing.T) map[string]interface{} {
 	t.Helper()
 	m, ok := r.Data.(map[string]interface{})
@@ -95,14 +118,22 @@ func (r *Respuesta) Dato(t *testing.T) map[string]interface{} {
 	return m
 }
 
-// Lista retorna el campo Data de la respuesta como una lista.
-func (r *Respuesta) Lista(t *testing.T) []interface{} {
+// Lista retorna el campo Data de la respuesta como una lista de objetos.
+func (r *Respuesta) Lista(t *testing.T) []map[string]interface{} {
 	t.Helper()
 	l, ok := r.Data.([]interface{})
 	if !ok {
 		t.Fatal("Se esperaba una lista en Data y se obtuvo", r.Data)
 	}
-	return l
+	lista := make([]map[string]interface{}, 0, len(l))
+	for _, e := range l {
+		m, ok := e.(map[string]interface{})
+		if !ok {
+			t.Fatal("Se esperaba una lista de objetos y se obtuvo", r.Data)
+		}
+		lista = append(lista, m)
+	}
+	return lista
 }
 
 // IdDato retorna el Id del objeto contenido en Data.
@@ -113,4 +144,23 @@ func (r *Respuesta) IdDato(t *testing.T) int {
 		t.Fatal("La respuesta no contiene Id:", r.Data)
 	}
 	return int(id)
+}
+
+// VerificarIgual compara dos valores y reporta la diferencia.
+func VerificarIgual(t *testing.T, descripcion string, obtenido, esperado interface{}) {
+	t.Helper()
+	if !reflect.DeepEqual(obtenido, esperado) {
+		t.Errorf("%s\n  esperado: %v\n  obtenido: %v", descripcion, esperado, obtenido)
+	}
+}
+
+// TotalLista retorna el campo Total de una respuesta de GetAll. Falla si no
+// existe o no es numérico.
+func (r *Respuesta) TotalLista(t *testing.T) int {
+	t.Helper()
+	total, ok := r.Total.(float64)
+	if !ok {
+		t.Fatal("Se esperaba el campo Total numérico en la respuesta de GetAll y se obtuvo", r.Total)
+	}
+	return int(total)
 }
