@@ -103,7 +103,7 @@ func GetAllNotificacion(query map[string]string, fields []string, sortby []strin
 
 // UpdateNotificacion updates Notificacion by Id and returns error if
 // the record to be updated doesn't exist
-// columnas limits the updated columns; by default all except Id, FechaCreacion and UsuarioCreacionId
+// columnas limits the updated columns; by default all except Id and FechaCreacion
 func UpdateNotificacionById(m *Notificacion, columnas ...string) (err error) {
 	o := orm.NewOrm()
 	v := Notificacion{Id: m.Id}
@@ -112,7 +112,7 @@ func UpdateNotificacionById(m *Notificacion, columnas ...string) (err error) {
 		var num int64
 		if len(columnas) == 0 {
 			columnas = []string{"ProveedorNotificadoId", "TerceroNotificaId",
-				"EstadoEnvioId", "Activo", "FechaModificacion", "UsuarioModificacionId"}
+				"EstadoEnvioId", "Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)

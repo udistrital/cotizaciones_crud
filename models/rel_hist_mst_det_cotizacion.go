@@ -102,7 +102,7 @@ func GetAllRelHistMstDetCotizacion(query map[string]string, fields []string, sor
 
 // UpdateRelHistMstDetCotizacion updates RelHistMstDetCotizacion by Id and returns error if
 // the record to be updated doesn't exist
-// columnas limits the updated columns; by default all except Id, FechaCreacion and UsuarioCreacionId
+// columnas limits the updated columns; by default all except Id and FechaCreacion
 func UpdateRelHistMstDetCotizacionById(m *RelHistMstDetCotizacion, columnas ...string) (err error) {
 	o := orm.NewOrm()
 	v := RelHistMstDetCotizacion{Id: m.Id}
@@ -110,7 +110,7 @@ func UpdateRelHistMstDetCotizacionById(m *RelHistMstDetCotizacion, columnas ...s
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if len(columnas) == 0 {
-			columnas = []string{"MaestroId", "DetalleId", "Activo", "FechaModificacion", "UsuarioModificacionId"}
+			columnas = []string{"MaestroId", "DetalleId", "Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)

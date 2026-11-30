@@ -107,7 +107,7 @@ func GetAllCargueMasivo(query map[string]string, fields []string, sortby []strin
 
 // UpdateCargueMasivo updates CargueMasivo by Id and returns error if
 // the record to be updated doesn't exist
-// columnas limits the updated columns; by default all except Id, FechaCreacion and UsuarioCreacionId
+// columnas limits the updated columns; by default all except Id and FechaCreacion
 func UpdateCargueMasivoById(m *CargueMasivo, columnas ...string) (err error) {
 	o := orm.NewOrm()
 	v := CargueMasivo{Id: m.Id}
@@ -117,7 +117,7 @@ func UpdateCargueMasivoById(m *CargueMasivo, columnas ...string) (err error) {
 		if len(columnas) == 0 {
 			columnas = []string{"HistMstSolicitudCotizacionId", "EnlacePlantilla", "CargadoPorTerceroId",
 				"TotalRegistros", "Aceptados", "Rechazados", "Respuesta", "Activo", "FechaModificacion",
-				"UsuarioModificacionId"}
+				"UsuarioModificacionId", "UsuarioCreacionId"}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)
