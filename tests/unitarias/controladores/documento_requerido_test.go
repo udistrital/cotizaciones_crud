@@ -80,7 +80,7 @@ func TestPutDocumentoRequeridoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDocumentoRequerido(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaDocumentoRequerido, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -89,7 +89,7 @@ func TestPutDocumentoRequeridoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDocumentoRequerido(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaDocumentoRequerido, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

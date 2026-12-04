@@ -78,7 +78,7 @@ func TestPutValidacionOrdenadorOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoValidacionOrdenador(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaValidacionOrdenador, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -87,7 +87,7 @@ func TestPutValidacionOrdenadorOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoValidacionOrdenador(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaValidacionOrdenador, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

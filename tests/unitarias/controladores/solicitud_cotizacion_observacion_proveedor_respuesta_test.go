@@ -79,7 +79,7 @@ func TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesOmitidos(t
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedorRespuesta(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -88,7 +88,7 @@ func TestPutSolicitudCotizacionObservacionProveedorRespuestaOpcionalesNull(t *te
 	cuerpo := cuerpoSolicitudCotizacionObservacionProveedorRespuesta(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

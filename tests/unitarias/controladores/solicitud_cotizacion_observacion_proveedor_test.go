@@ -97,9 +97,9 @@ func TestPutSolicitudCotizacionObservacionProveedorOpcionalesOmitidos(t *testing
 	delete(cuerpo, "FechaVistoSolicitante")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "Texto", Columna: "texto", Valor: nil},
-		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "Texto", Columna: "texto", Valor: nil, NoEnviada: false},
+		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -110,9 +110,9 @@ func TestPutSolicitudCotizacionObservacionProveedorOpcionalesNull(t *testing.T) 
 	cuerpo["FechaVistoSolicitante"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "Texto", Columna: "texto", Valor: nil},
-		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "Texto", Columna: "texto", Valor: nil, NoEnviada: false},
+		{Campo: "FechaVistoSolicitante", Columna: "fecha_visto_solicitante", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

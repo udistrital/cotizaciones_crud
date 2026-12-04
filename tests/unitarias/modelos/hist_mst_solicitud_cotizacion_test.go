@@ -6119,11 +6119,11 @@ func TestHistMstSolicitudCotizacionUsuarioCreacionIdGet(t *testing.T) {
 	})
 }
 
-// TestHistMstSolicitudCotizacionUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
-// para los tres casos del campo UsuarioCreacionId.
+// TestHistMstSolicitudCotizacionUsuarioCreacionIdUpdate verifica cuándo el UPDATE incluye usuario_creacion_id:
+// solo si el almacenado es null y el modelo trae un valor (D1); nunca si el almacenado ya tiene valor (D2).
 func TestHistMstSolicitudCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 	t.Run("omitido", func(t *testing.T) {
-		helpers.DefinirFila(nil)
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
 		m := &models.HistMstSolicitudCotizacion{
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
@@ -6159,11 +6159,11 @@ func TestHistMstSolicitudCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstSolicitudCotizacion:", err)
 		}
-		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
 	})
 
 	t.Run("null", func(t *testing.T) {
-		helpers.DefinirFila(nil)
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
 		m := &models.HistMstSolicitudCotizacion{
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
@@ -6200,11 +6200,11 @@ func TestHistMstSolicitudCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstSolicitudCotizacion:", err)
 		}
-		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
 	})
 
 	t.Run("valor", func(t *testing.T) {
-		helpers.DefinirFila(nil)
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
 		m := &models.HistMstSolicitudCotizacion{
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
@@ -6235,13 +6235,53 @@ func TestHistMstSolicitudCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			PlazoEjecucion:           helpers.Ptr("Prueba"),
 			RegistroActual:           true,
 			AnteriorId:               &models.HistMstSolicitudCotizacion{Id: 1},
-			UsuarioCreacionId:        helpers.Ptr(1),
 			UsuarioModificacionId:    1,
+			UsuarioCreacionId:        helpers.Ptr(7),
 		}
-		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstSolicitudCotizacion:", err)
 		}
-		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 7)
+	})
+
+	t.Run("almacenado", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 5})
+		m := &models.HistMstSolicitudCotizacion{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			NumeroSolicitud:          helpers.Ptr("Prueba"),
+			Vigencia:                 helpers.Ptr(int16(2026)),
+			Consecutivo:              helpers.Ptr(1),
+			FechaProcesamiento:       helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			EstadoId:                 1,
+			UnidadEjecutoraId:        helpers.Ptr(1),
+			TipoNecesidadId:          helpers.Ptr(1),
+			Titulo:                   helpers.Ptr("Prueba"),
+			FechaApertura:            models.NuevaFecha(2026, time.January, 15),
+			FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+			Objetivo:                 helpers.Ptr("Prueba"),
+			Requisitos:               helpers.Ptr("Prueba"),
+			Observaciones:            helpers.Ptr("Prueba"),
+			OrdenadorGastoId:         helpers.Ptr(1),
+			DependenciaSolicitanteId: helpers.Ptr(1),
+			JustificacionSeleccion:   helpers.Ptr("Prueba"),
+			MedioPagoId:              helpers.Ptr(1),
+			PlanAccion:               helpers.Ptr("Prueba"),
+			ResponsableTerceroId:     helpers.Ptr(1),
+			MetodoSeleccionId:        helpers.Ptr(1),
+			NumeroNecesidad:          helpers.Ptr(1.5),
+			DependenciaDestinoId:     helpers.Ptr(1),
+			TipoContratoId:           helpers.Ptr(1),
+			CriterioSeleccion:        helpers.Ptr("Prueba"),
+			PlazoEjecucion:           helpers.Ptr("Prueba"),
+			RegistroActual:           true,
+			AnteriorId:               &models.HistMstSolicitudCotizacion{Id: 1},
+			UsuarioModificacionId:    1,
+			UsuarioCreacionId:        helpers.Ptr(9),
+		}
+		if err := models.UpdateHistMstSolicitudCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistMstSolicitudCotizacion:", err)
+		}
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
 	})
 }

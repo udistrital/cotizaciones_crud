@@ -40,7 +40,8 @@ Si un modelo no tiene controlador ni ruta, se omite.
 
 - **Campo opcional (escalar puntero).** Un campo cuyo tipo en el modelo es puntero (`*string`, `*int`, `*float64`...) y **no** es llave foránea. Representa una columna que admite `NULL`. El generador produce pruebas específicas de opcionalidad para cada uno de estos campos. Los produce el migrador `scripts/migrar_opcionales`.
 - **Llave foránea (`rel(fk)`).** Campo que referencia a otro modelo. Es obligatoria cuando no tiene `null`, opcional cuando sí.
-- **`UsuarioCreacionId` actualizable.** El PUT acepta el campo y permite cambiarlo a un valor o a `null`. `Update<E>ById` lo incluye entre sus columnas actualizables por defecto. Las pruebas unitarias comprueban que el controlador y el modelo envían los valores, y `ProbarPut` en integración comprueba que el valor persistido coincide con el enviado.
+- **`UsuarioCreacionId` inmutable cuando no es null.** Un PUT no cambia `usuario_creacion_id` si el registro ya tiene valor, y la respuesta conserva el valor almacenado. Si el valor almacenado es null, el PUT lo asigna. `Update<E>ById` solo incluye la columna cuando el almacenado es null y el modelo trae un valor. Las pruebas comprueban la sentencia UPDATE, y `ProbarPut` en integración comprueba el valor persistido.
+- **PUT conserva `Activo` y `UsuarioModificacionId`.** Si el cuerpo los omite, el PUT toma los valores almacenados. Las pruebas `Test<E>AuditoriaConservada` y `Test<E>AuditoriaConservadaIntegracion` lo verifican.
 - **Campos de servicio.** `Id`, `Activo`, `FechaCreacion`, `FechaModificacion`. Los administra el servicio y no se incluyen en los datos de ejemplo.
 - **Relación 1:1.** Cuando la columna `id` de la tabla es a su vez llave foránea a otra tabla, el `Id` no es autoincremental sino el `Id` del padre.
 - **Valores de ejemplo.** Según el tipo: UUID fijo para `type(uuid)`, `{"prueba": true}` para columnas `json`/`jsonb`, `"Prueba"` (recortado a la longitud de la columna) para texto, `1` para `int`, `int16(2026)`, una fecha fija para `time.Time`, `models.NuevaFecha(2026, time.January, 15)` para `models.Fecha` (columnas `date`), `1.5` para `float64`, `true` para `bool`. Las llaves foráneas usan un registro recién creado (en integración) o `{Id: 1}` (en unitarias).
@@ -52,7 +53,7 @@ El generador emite tres capas, cada una en su carpeta, más una capa de helpers 
 | Capa | Carpeta | Base de datos | Qué prueba |
 | -- | -- | -- | -- |
 | Integración | `tests/integracion` | PostgreSQL real (variables `COTIZACIONES_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
-| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluyendo la modificación de `UsuarioCreacionId` a valor, omitido o `null`, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
+| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluyendo `UsuarioCreacionId` (inmutable con valor, asignable cuando es null) y la conservación de `Activo` y `UsuarioModificacionId` en el PUT, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
 | Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, y el SQL y los errores del ordenamiento de `GetAll<E>`. |
 | Helpers | `tests/helpers` | — | Utilidades compartidas por todas las capas. |
 

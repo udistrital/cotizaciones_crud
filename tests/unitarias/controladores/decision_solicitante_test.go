@@ -79,7 +79,7 @@ func TestPutDecisionSolicitanteOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDecisionSolicitante(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaDecisionSolicitante, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -88,7 +88,7 @@ func TestPutDecisionSolicitanteOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDecisionSolicitante(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaDecisionSolicitante, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

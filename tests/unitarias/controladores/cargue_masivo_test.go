@@ -123,12 +123,12 @@ func TestPutCargueMasivoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Respuesta")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
-		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
-		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
-		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
-		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
-		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil, NoEnviada: false},
+		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil, NoEnviada: false},
+		{Campo: "Aceptados", Columna: "aceptados", Valor: nil, NoEnviada: false},
+		{Campo: "Rechazados", Columna: "rechazados", Valor: nil, NoEnviada: false},
+		{Campo: "Respuesta", Columna: "respuesta", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -142,12 +142,12 @@ func TestPutCargueMasivoOpcionalesNull(t *testing.T) {
 	cuerpo["Respuesta"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
-		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
-		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
-		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
-		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
-		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil, NoEnviada: false},
+		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil, NoEnviada: false},
+		{Campo: "Aceptados", Columna: "aceptados", Valor: nil, NoEnviada: false},
+		{Campo: "Rechazados", Columna: "rechazados", Valor: nil, NoEnviada: false},
+		{Campo: "Respuesta", Columna: "respuesta", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

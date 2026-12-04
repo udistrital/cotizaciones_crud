@@ -78,7 +78,7 @@ func TestPutRelMstSolicitudCotizacionDocumentoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoRelMstSolicitudCotizacionDocumento(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaRelMstSolicitudCotizacionDocumento, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -87,7 +87,7 @@ func TestPutRelMstSolicitudCotizacionDocumentoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoRelMstSolicitudCotizacionDocumento(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaRelMstSolicitudCotizacionDocumento, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

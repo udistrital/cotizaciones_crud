@@ -111,7 +111,11 @@ func UpdateSolicitudCotizacionActividadEconomicaById(m *SolicitudCotizacionActiv
 		var num int64
 		if len(columnas) == 0 {
 			columnas = []string{"MstSolicitudCotizacionId", "ActividadEconomicaId", "Activo",
-				"FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
+				"FechaModificacion", "UsuarioModificacionId"}
+			// usuario_creacion_id solo se asigna cuando el almacenado es null (D1); con valor no cambia (D2)
+			if v.UsuarioCreacionId == nil && m.UsuarioCreacionId != nil {
+				columnas = append(columnas, "UsuarioCreacionId")
+			}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)

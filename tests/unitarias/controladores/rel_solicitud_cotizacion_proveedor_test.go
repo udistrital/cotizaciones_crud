@@ -79,7 +79,7 @@ func TestPutRelSolicitudCotizacionProveedorOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoRelSolicitudCotizacionProveedor(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaRelSolicitudCotizacionProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -88,7 +88,7 @@ func TestPutRelSolicitudCotizacionProveedorOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoRelSolicitudCotizacionProveedor(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaRelSolicitudCotizacionProveedor, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

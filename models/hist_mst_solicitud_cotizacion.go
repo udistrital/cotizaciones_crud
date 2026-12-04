@@ -142,7 +142,11 @@ func UpdateHistMstSolicitudCotizacionById(m *HistMstSolicitudCotizacion, columna
 				"OrdenadorGastoId", "DependenciaSolicitanteId", "JustificacionSeleccion", "MedioPagoId",
 				"PlanAccion", "ResponsableTerceroId", "MetodoSeleccionId", "NumeroNecesidad",
 				"DependenciaDestinoId", "TipoContratoId", "CriterioSeleccion", "PlazoEjecucion", "RegistroActual",
-				"AnteriorId", "Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
+				"AnteriorId", "Activo", "FechaModificacion", "UsuarioModificacionId"}
+			// usuario_creacion_id solo se asigna cuando el almacenado es null (D1); con valor no cambia (D2)
+			if v.UsuarioCreacionId == nil && m.UsuarioCreacionId != nil {
+				columnas = append(columnas, "UsuarioCreacionId")
+			}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)

@@ -29,9 +29,10 @@ type Sentencia struct {
 // CampoOpcional describe un campo escalar opcional y el valor esperado. Valor nil
 // indica que se espera NULL en la base de datos y null en la respuesta.
 type CampoOpcional struct {
-	Campo   string      // nombre del campo en el modelo y en el JSON
-	Columna string      // nombre de la columna en la base de datos
-	Valor   interface{} // valor esperado, o nil
+	Campo     string      // nombre del campo en el modelo y en el JSON
+	Columna   string      // nombre de la columna en la base de datos
+	Valor     interface{} // valor esperado, o nil
+	NoEnviada bool        // la sentencia UPDATE no debe incluir la columna
 }
 
 const nombreFalso = "cotizaciones_falso"
@@ -184,6 +185,14 @@ func VerificarColumnaEnviada(t *testing.T, columna string, esperado interface{})
 	}
 }
 
+// VerificarColumnaNoEnviada comprueba que la última sentencia UPDATE no incluye la columna.
+func VerificarColumnaNoEnviada(t *testing.T, columna string) {
+	t.Helper()
+	if valor, ok := ValorColumna(UltimaSentencia(), columna); ok {
+		t.Errorf("La sentencia incluye la columna %s y no debía: %v", columna, valor)
+	}
+}
+
 // VerificarValorLeido compara el valor leído de un campo con el esperado. Un esperado
 // nil exige nil. Las fechas se comparan como instantes: beego las entrega en la zona
 // horaria de la sesión.
@@ -271,6 +280,10 @@ func ProbarPutOpcionales(t *testing.T, ruta string, cuerpo map[string]interface{
 	cuerpo["Id"] = 1
 	r := VerificarExito(t, Peticion(http.MethodPut, ruta+"/1", JSON(t, cuerpo)), http.StatusOK)
 	for _, c := range campos {
+		if c.NoEnviada {
+			VerificarColumnaNoEnviada(t, c.Columna)
+			continue
+		}
 		VerificarColumnaEnviada(t, c.Columna, c.Valor)
 	}
 	dato := r.Dato(t)

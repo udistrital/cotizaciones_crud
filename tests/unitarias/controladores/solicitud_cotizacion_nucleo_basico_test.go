@@ -78,7 +78,7 @@ func TestPutSolicitudCotizacionNucleoBasicoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionNucleoBasico(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionNucleoBasico, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -87,7 +87,7 @@ func TestPutSolicitudCotizacionNucleoBasicoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionNucleoBasico(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionNucleoBasico, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

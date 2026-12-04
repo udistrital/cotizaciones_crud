@@ -78,7 +78,7 @@ func TestPutSolicitudCotizacionActividadEconomicaOpcionalesOmitidos(t *testing.T
 	cuerpo := cuerpoSolicitudCotizacionActividadEconomica(t)
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -87,7 +87,7 @@ func TestPutSolicitudCotizacionActividadEconomicaOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionActividadEconomica(t)
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

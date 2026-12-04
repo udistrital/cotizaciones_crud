@@ -119,11 +119,11 @@ func TestPutHistMstCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Observaciones")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaHistMstCotizacion, cuerpo, []helpers.CampoOpcional{
-		{Campo: "Descripcion", Columna: "descripcion", Valor: nil},
-		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil},
-		{Campo: "Descuentos", Columna: "descuentos", Valor: nil},
-		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "Descripcion", Columna: "descripcion", Valor: nil, NoEnviada: false},
+		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil, NoEnviada: false},
+		{Campo: "Descuentos", Columna: "descuentos", Valor: nil, NoEnviada: false},
+		{Campo: "Observaciones", Columna: "observaciones", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -136,11 +136,11 @@ func TestPutHistMstCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["Observaciones"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaHistMstCotizacion, cuerpo, []helpers.CampoOpcional{
-		{Campo: "Descripcion", Columna: "descripcion", Valor: nil},
-		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil},
-		{Campo: "Descuentos", Columna: "descuentos", Valor: nil},
-		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "Descripcion", Columna: "descripcion", Valor: nil, NoEnviada: false},
+		{Campo: "InformacionEntrega", Columna: "informacion_entrega", Valor: nil, NoEnviada: false},
+		{Campo: "Descuentos", Columna: "descuentos", Valor: nil, NoEnviada: false},
+		{Campo: "Observaciones", Columna: "observaciones", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 

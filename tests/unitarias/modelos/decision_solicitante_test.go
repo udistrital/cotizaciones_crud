@@ -81,11 +81,11 @@ func TestDecisionSolicitanteUsuarioCreacionIdGet(t *testing.T) {
 	})
 }
 
-// TestDecisionSolicitanteUsuarioCreacionIdUpdate verifica el valor de usuario_creacion_id en el UPDATE
-// para los tres casos del campo UsuarioCreacionId.
+// TestDecisionSolicitanteUsuarioCreacionIdUpdate verifica cuándo el UPDATE incluye usuario_creacion_id:
+// solo si el almacenado es null y el modelo trae un valor (D1); nunca si el almacenado ya tiene valor (D2).
 func TestDecisionSolicitanteUsuarioCreacionIdUpdate(t *testing.T) {
 	t.Run("omitido", func(t *testing.T) {
-		helpers.DefinirFila(nil)
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
 		m := &models.DecisionSolicitante{
 			Id:                                1,
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
@@ -96,11 +96,11 @@ func TestDecisionSolicitanteUsuarioCreacionIdUpdate(t *testing.T) {
 		if err := models.UpdateDecisionSolicitanteById(m); err != nil {
 			t.Fatal("No se pudo actualizar DecisionSolicitante:", err)
 		}
-		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
 	})
 
 	t.Run("null", func(t *testing.T) {
-		helpers.DefinirFila(nil)
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
 		m := &models.DecisionSolicitante{
 			Id:                                1,
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
@@ -112,23 +112,38 @@ func TestDecisionSolicitanteUsuarioCreacionIdUpdate(t *testing.T) {
 		if err := models.UpdateDecisionSolicitanteById(m); err != nil {
 			t.Fatal("No se pudo actualizar DecisionSolicitante:", err)
 		}
-		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", nil)
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
 	})
 
 	t.Run("valor", func(t *testing.T) {
-		helpers.DefinirFila(nil)
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
 		m := &models.DecisionSolicitante{
 			Id:                                1,
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			MensajeAProveedor:                 "Prueba",
 			ResultadoId:                       1,
-			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             1,
+			UsuarioCreacionId:                 helpers.Ptr(7),
 		}
-		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if err := models.UpdateDecisionSolicitanteById(m); err != nil {
 			t.Fatal("No se pudo actualizar DecisionSolicitante:", err)
 		}
-		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", esperado)
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 7)
+	})
+
+	t.Run("almacenado", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 5})
+		m := &models.DecisionSolicitante{
+			Id:                                1,
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			MensajeAProveedor:                 "Prueba",
+			ResultadoId:                       1,
+			UsuarioModificacionId:             1,
+			UsuarioCreacionId:                 helpers.Ptr(9),
+		}
+		if err := models.UpdateDecisionSolicitanteById(m); err != nil {
+			t.Fatal("No se pudo actualizar DecisionSolicitante:", err)
+		}
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
 	})
 }

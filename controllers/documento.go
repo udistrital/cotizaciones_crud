@@ -206,12 +206,26 @@ func (c *DocumentoController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
-		_, errActual := models.GetDocumentoById(id)
+		almacenado, errActual := models.GetDocumentoById(id)
 		if errActual != nil {
 			beeLogger.Log.Error(errActual.Error())
 			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
 			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
 			c.Abort("404")
+		}
+		// Los campos que el cuerpo omite conservan su valor almacenado (D3); usuario_creacion_id
+		// con valor no cambia por PUT (D2)
+		v = *almacenado
+		// json escribe sobre los punteros existentes: se limpia usuario_creacion_id para no
+		// modificar el valor almacenado
+		v.UsuarioCreacionId = nil
+		if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err != nil {
+			beeLogger.Log.Error(err.Error())
+			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
+			c.Abort("400")
+		}
+		if almacenado.UsuarioCreacionId != nil {
+			v.UsuarioCreacionId = almacenado.UsuarioCreacionId
 		}
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if err := models.UpdateDocumentoById(&v); err == nil {

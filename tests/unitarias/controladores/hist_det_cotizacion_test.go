@@ -91,8 +91,8 @@ func TestPutHistDetCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "ValorUnitario")
 	delete(cuerpo, "UsuarioCreacionId")
 	helpers.ProbarPutOpcionales(t, rutaHistDetCotizacion, cuerpo, []helpers.CampoOpcional{
-		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
@@ -102,8 +102,8 @@ func TestPutHistDetCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["ValorUnitario"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaHistDetCotizacion, cuerpo, []helpers.CampoOpcional{
-		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "ValorUnitario", Columna: "valor_unitario", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
 	})
 }
 
