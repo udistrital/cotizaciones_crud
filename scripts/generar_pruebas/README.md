@@ -53,7 +53,7 @@ El generador emite tres capas, cada una en su carpeta, más una capa de helpers 
 | Capa | Carpeta | Base de datos | Qué prueba |
 | -- | -- | -- | -- |
 | Integración | `tests/integracion` | PostgreSQL real (variables `COTIZACIONES_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
-| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluyendo `UsuarioCreacionId` (inmutable con valor, asignable cuando es null) y la conservación de `Activo` y `UsuarioModificacionId` en el PUT, el ordenamiento del `GetAll`, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
+| Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluyendo `UsuarioCreacionId` (inmutable con valor, asignable cuando es null) y la conservación de `Activo` y `UsuarioModificacionId` en el PUT, el ordenamiento y la paginación del `GetAll`, la auditoría del PUT, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
 | Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, y el SQL y los errores del ordenamiento de `GetAll<E>`. |
 | Helpers | `tests/helpers` | — | Utilidades compartidas por todas las capas. |
 
@@ -119,7 +119,7 @@ Pruebas CRUD de alto nivel usadas por la capa de integración.
 | `ContieneId(lista, id)` | Indica si la lista contiene un objeto con ese Id. |
 | `ProbarGetAll(t, ruta, tabla, id)` | Prueba el GetAll completo: filtro por Id, lista vacía, `Total`, `limit`/`offset`, `order` asc/desc, `fields`, `sortby` sin `order` (igual que asc), y 400 ante `sortby` inexistente, `order` inválido o filtros mal formados. |
 | `VerificarFKExpandida(t, dato, campo, relacionado)` | Comprueba que la llave foránea venga expandida con los datos del relacionado (anidados solo por Id). |
-| `ProbarPut(t, ruta, tabla, id, campo, valor, columna)` | Prueba el PUT: actualiza el campo y `usuario_creacion_id` con el valor enviado, conserva `fecha_creacion`, actualiza `fecha_modificacion`, y 400/404 ante Id distinto, JSON inválido, Id inexistente o Id no numérico. |
+| `ProbarPut(t, ruta, tabla, id, campo, valor, columna)` | Prueba el PUT: actualiza el campo indicado, conserva `fecha_creacion`, actualiza `fecha_modificacion` y 400/404 ante Id distinto, JSON inválido, Id inexistente o Id no numérico. Sobre `usuario_creacion_id` verifica la regla vigente: si el registro ya tiene valor, no cambia; si es null, toma el valor enviado. |
 | `ProbarDelete(t, ruta, tabla, id)` | Prueba el borrado lógico: 200, `activo=false`, `fecha_modificacion` actualizada, demás columnas intactas, registro aún consultable y 404 ante Id inexistente o no numérico. |
 
 ### `validacion.go` (copiado)
@@ -156,7 +156,9 @@ Controlador (driver) falso de `database/sql`: registra cada sentencia SQL con su
 | `VerificarValorLeido(t, campo, esperado, obtenido)` | Compara valor leído con el esperado (fechas como instantes). |
 | `ProbarPostOpcionales(t, ruta, cuerpo, campos)` | POST por el falso: verifica 201, el valor que llega a la "base" y el que devuelve la respuesta. |
 | `ProbarGetOpcionales(t, ruta, campos)` | Fija una fila con esos valores, hace GET del registro 1 y verifica la respuesta. |
-| `ProbarPutOpcionales(t, ruta, cuerpo, campos)` | PUT por el falso al registro 1: verifica 200, el valor del UPDATE y el de la respuesta. |
+| `ProbarPutOpcionales(t, ruta, cuerpo, campos)` | PUT por el falso al registro 1: verifica 200, el valor del UPDATE y el de la respuesta. Un campo con `NoEnviada` verifica que el UPDATE no incluya la columna (`VerificarColumnaNoEnviada`). |
+| `VerificarColumnaNoEnviada(t, columna)` | Comprueba que la última sentencia no incluya la columna. Se usa para `usuario_creacion_id` cuando el registro ya tiene valor. |
+| `VerificarSQLAusente(t, fragmento)` | Comprueba que la sentencia SQL no contenga el fragmento. Se usa para verificar que `limit=0` no lleva `LIMIT`. |
 
 ### `fechas.go` (copiado)
 
@@ -324,6 +326,57 @@ Envían la petición HTTP al router con la base falsa.
 ### Integración
 
 El helper `ProbarGetAll`, usado por `Test<E>GetAll`, también verifica `sortby` sin `order` contra el orden ascendente real de la base, y los casos 400 de campo inexistente y `order` inválido.
+
+## Pruebas de paginación (`GetAll`)
+
+Generadas en `scripts/generar_pruebas/paginacion.go` para todas las entidades con controlador y ruta. Verifican la regla del grupo 3 del plan: `limit` y `offset` no válidos responden 400 sin consultar la base; sin parámetros se usan 10 y 0; `limit=0` significa sin límite.
+
+### Unitaria de controlador — `tests/unitarias/controladores/<entidad>_paginacion_test.go`
+
+| Prueba | Entrada | Salida esperada |
+| -- | -- | -- |
+| `Test<E>GetAllPaginacionInvalida` | `limit=-1`, `limit=abc`, `limit=1.5`, `offset=-1`, `offset=abc` (un subcaso por valor). | 400 institucional y sin consulta a la base. |
+| `Test<E>GetAllPaginacionPorDefecto` | Sin parámetros. | 200; SQL con `LIMIT 10`. |
+| `Test<E>GetAllPaginacionSinLimite` | `limit=0`. | 200; SQL sin `LIMIT`. |
+
+### Integración — `tests/integracion/<entidad>_paginacion_test.go`
+
+| Prueba | Entrada | Salida esperada |
+| -- | -- | -- |
+| `Test<E>GetAllLimitCero` | `limit=0`, con un registro creado. | El registro aparece en la lista: no hay límite de filas. |
+| `Test<E>GetAllLimitNegativo` | `limit=-1`. | 400 institucional. |
+
+## Pruebas de auditoría del PUT
+
+Generadas en `scripts/generar_pruebas/auditoria.go`. Verifican los grupos 1 y 2 del plan: `usuario_creacion_id` es inmutable cuando tiene valor (D2), se asigna cuando es null (D1), y el PUT conserva `activo` y `usuario_modificacion_id` cuando el cuerpo no los trae (D3).
+
+### Unitaria de modelo — `tests/unitarias/modelos/<entidad>_test.go`
+
+`Test<E>UsuarioCreacionIdUpdate` con los subcasos:
+
+| Subcaso | Entrada | Salida esperada |
+| -- | -- | -- |
+| `omitido` | El modelo no trae `UsuarioCreacionId`. | El UPDATE no incluye `usuario_creacion_id`. |
+| `null` | `UsuarioCreacionId` en nil. | El UPDATE no incluye `usuario_creacion_id`. |
+| `valor` | `UsuarioCreacionId` con 7, y el almacenado es null. | El UPDATE incluye 7. |
+| `almacenado` | `UsuarioCreacionId` con 9, y el almacenado tiene 5. | El UPDATE no incluye `usuario_creacion_id`. |
+
+### Unitaria de controlador — `tests/unitarias/controladores/<entidad>_auditoria_test.go`
+
+| Prueba | Entrada | Salida esperada |
+| -- | -- | -- |
+| `Test<E>UsuarioCreacionIdInmutable` | El almacenado tiene `usuario_creacion_id` 5; el cuerpo envía 999. | 200; el UPDATE no incluye la columna; la respuesta devuelve 5. |
+| `Test<E>UsuarioCreacionIdAsignaNull` | El almacenado es null; el cuerpo envía 999. | 200; el UPDATE incluye 999. |
+| `Test<E>AuditoriaConservada` | El almacenado tiene `activo=true` y `usuario_modificacion_id=7`; el cuerpo no los trae. | 200; el UPDATE incluye `true` y 7. |
+
+### Integración — `tests/integracion/<entidad>_auditoria_test.go`
+
+| Prueba | Salida esperada |
+| -- | -- |
+| `Test<E>UsuarioCreacionIdInmutable` | Tras un PUT con otro `UsuarioCreacionId`, el valor de la base no cambia. |
+| `Test<E>AuditoriaConservadaIntegracion` | Tras un PUT sin `Activo` ni `UsuarioModificacionId`, la base conserva ambos valores. |
+
+Las entidades con llave foránea a sí mismas (por ejemplo `solicitud_cotizacion_observacion_proveedor_respuesta.respuesta_a_id`) no tienen prueba de expansión de la FK ni de creación de la FK relacionada. El generador deja la FK en `nil` y registra una advertencia si la columna es NOT NULL.
 
 ## Resumen del flujo
 
