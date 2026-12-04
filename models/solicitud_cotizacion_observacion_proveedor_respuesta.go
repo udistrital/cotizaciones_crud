@@ -10,14 +10,15 @@ import (
 )
 
 type SolicitudCotizacionObservacionProveedorRespuesta struct {
-	Id                    int                                      `orm:"column(id);pk;auto"`
-	ObservacionId         *SolicitudCotizacionObservacionProveedor `orm:"column(observacion_id);rel(fk)"`
-	Texto                 string                                   `orm:"column(texto)"`
-	Activo                bool                                     `orm:"column(activo)"`
-	FechaCreacion         time.Time                                `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId     *int                                     `orm:"column(usuario_creacion_id);null"`
-	FechaModificacion     time.Time                                `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
-	UsuarioModificacionId int                                      `orm:"column(usuario_modificacion_id);null"`
+	Id                    int                                               `orm:"column(id);pk;auto"`
+	ObservacionId         *SolicitudCotizacionObservacionProveedor          `orm:"column(observacion_id);rel(fk)"`
+	Texto                 string                                            `orm:"column(texto)"`
+	RespuestaAId          *SolicitudCotizacionObservacionProveedorRespuesta `orm:"column(respuesta_a_id);rel(fk);null"`
+	Activo                bool                                              `orm:"column(activo)"`
+	FechaCreacion         time.Time                                         `orm:"column(fecha_creacion);type(timestamp without time zone)"`
+	UsuarioCreacionId     *int                                              `orm:"column(usuario_creacion_id);null"`
+	FechaModificacion     time.Time                                         `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
+	UsuarioModificacionId int                                               `orm:"column(usuario_modificacion_id);null"`
 }
 
 func (t *SolicitudCotizacionObservacionProveedorRespuesta) TableName() string {
@@ -110,7 +111,7 @@ func UpdateSolicitudCotizacionObservacionProveedorRespuestaById(m *SolicitudCoti
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if len(columnas) == 0 {
-			columnas = []string{"ObservacionId", "Texto", "Activo", "FechaModificacion",
+			columnas = []string{"ObservacionId", "RespuestaAId", "Texto", "Activo", "FechaModificacion",
 				"UsuarioModificacionId", "UsuarioCreacionId"}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {

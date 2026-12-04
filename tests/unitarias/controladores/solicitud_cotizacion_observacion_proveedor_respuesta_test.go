@@ -20,6 +20,7 @@ func ejemploSolicitudCotizacionObservacionProveedorRespuesta() *models.Solicitud
 	return &models.SolicitudCotizacionObservacionProveedorRespuesta{
 		ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 		Texto:                 "Prueba",
+		RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: 1,
 	}

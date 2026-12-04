@@ -13,13 +13,13 @@ import (
 	beego "github.com/beego/beego/v2/server/web"
 )
 
-// SolicitudCotizacionEspecificacionTecnicaController operations for SolicitudCotizacionEspecificacionTecnica
-type SolicitudCotizacionEspecificacionTecnicaController struct {
+// DocumentoRequeridoController operations for DocumentoRequerido
+type DocumentoRequeridoController struct {
 	beego.Controller
 }
 
 // URLMapping ...
-func (c *SolicitudCotizacionEspecificacionTecnicaController) URLMapping() {
+func (c *DocumentoRequeridoController) URLMapping() {
 	c.Mapping("Post", c.Post)
 	c.Mapping("GetOne", c.GetOne)
 	c.Mapping("GetAll", c.GetAll)
@@ -27,24 +27,26 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) URLMapping() {
 	c.Mapping("Delete", c.Delete)
 }
 
-// obligatoriosSolicitudCotizacionEspecificacionTecnica son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
+// obligatoriosDocumentoRequerido son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
 // no pueden faltar, ser null ni, si son texto, estar vacíos.
-var obligatoriosSolicitudCotizacionEspecificacionTecnica = []string{
-	"Enlace",
+var obligatoriosDocumentoRequerido = []string{
+	"TipoDocumentoId",
+	"Descripcion",
+	"Obligatorio",
 }
 
 // Post ...
 // @Title Post
-// @Description create SolicitudCotizacionEspecificacionTecnica
-// @Param	body		body 	models.SolicitudCotizacionEspecificacionTecnica	true		"body for SolicitudCotizacionEspecificacionTecnica content"
-// @Success 201 {int} models.SolicitudCotizacionEspecificacionTecnica
+// @Description create DocumentoRequerido
+// @Param	body		body 	models.DocumentoRequerido	true		"body for DocumentoRequerido content"
+// @Success 201 {int} models.DocumentoRequerido
 // @Failure 400 the request contains incorrect syntax
 // @router / [post]
-func (c *SolicitudCotizacionEspecificacionTecnicaController) Post() {
-	var v models.SolicitudCotizacionEspecificacionTecnica
+func (c *DocumentoRequeridoController) Post() {
+	var v models.DocumentoRequerido
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
 		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
-		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosSolicitudCotizacionEspecificacionTecnica...); err != nil {
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosDocumentoRequerido...); err != nil {
 			c.Data["message"] = "Error service POST: " + err.Error()
 			c.Abort("400")
 		}
@@ -54,7 +56,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Post() {
 		// usuario_creacion_id es opcional (admite null para migrar los datos del modelo anterior)
 		v.FechaCreacion = time_bogota.Tiempo_bogota()
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
-		if _, err := models.AddSolicitudCotizacionEspecificacionTecnica(&v); err == nil {
+		if _, err := models.AddDocumentoRequerido(&v); err == nil {
 			c.Ctx.Output.SetStatus(201)
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "201", "Message": "Registration successful", "Data": v}
 		} else {
@@ -73,12 +75,12 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Post() {
 
 // GetOne ...
 // @Title Get One
-// @Description get SolicitudCotizacionEspecificacionTecnica by id
+// @Description get DocumentoRequerido by id
 // @Param	id		path 	string	true		"The key for staticblock"
-// @Success 200 {object} models.SolicitudCotizacionEspecificacionTecnica
+// @Success 200 {object} models.DocumentoRequerido
 // @Failure 404 not found resource
 // @router /:id [get]
-func (c *SolicitudCotizacionEspecificacionTecnicaController) GetOne() {
+func (c *DocumentoRequeridoController) GetOne() {
 	idStr := c.Ctx.Input.Param(":id")
 	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
 	id, err := strconv.Atoi(idStr)
@@ -87,7 +89,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) GetOne() {
 		c.Data["message"] = "Error service GetOne: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	}
-	v, err := models.GetSolicitudCotizacionEspecificacionTecnicaById(id)
+	v, err := models.GetDocumentoRequeridoById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
 		abortarSiBaseNoDisponible(&c.Controller, "GetOne", err)
@@ -101,17 +103,17 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) GetOne() {
 
 // GetAll ...
 // @Title Get All
-// @Description get SolicitudCotizacionEspecificacionTecnica
+// @Description get DocumentoRequerido
 // @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ..."
 // @Param	fields	query	string	false	"Fields returned. e.g. col1,col2 ..."
 // @Param	sortby	query	string	false	"Sorted-by fields. e.g. col1,col2 ..."
 // @Param	order	query	string	false	"Order corresponding to each sortby field, if single value, apply to all sortby fields. e.g. desc,asc ..."
 // @Param	limit	query	string	false	"Limit the size of result set. Must be an integer"
 // @Param	offset	query	string	false	"Start position of result set. Must be an integer"
-// @Success 200 {object} models.SolicitudCotizacionEspecificacionTecnica
+// @Success 200 {object} models.DocumentoRequerido
 // @Failure 404 not found resource
 // @router / [get]
-func (c *SolicitudCotizacionEspecificacionTecnicaController) GetAll() {
+func (c *DocumentoRequeridoController) GetAll() {
 	var fields []string
 	var sortby []string
 	var order []string
@@ -154,7 +156,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) GetAll() {
 		}
 	}
 
-	l, total, err := models.GetAllSolicitudCotizacionEspecificacionTecnica(query, fields, sortby, order, offset, limit)
+	l, total, err := models.GetAllDocumentoRequerido(query, fields, sortby, order, offset, limit)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
 		abortarSiBaseNoDisponible(&c.Controller, "GetAll", err)
@@ -176,13 +178,13 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) GetAll() {
 
 // Put ...
 // @Title Put
-// @Description update the SolicitudCotizacionEspecificacionTecnica
+// @Description update the DocumentoRequerido
 // @Param	id		path 	string	true		"The id you want to update"
-// @Param	body		body 	models.SolicitudCotizacionEspecificacionTecnica	true		"body for SolicitudCotizacionEspecificacionTecnica content"
-// @Success 200 {object} models.SolicitudCotizacionEspecificacionTecnica
+// @Param	body		body 	models.DocumentoRequerido	true		"body for DocumentoRequerido content"
+// @Success 200 {object} models.DocumentoRequerido
 // @Failure 400 the request contains incorrect syntax
 // @router /:id [put]
-func (c *SolicitudCotizacionEspecificacionTecnicaController) Put() {
+func (c *DocumentoRequeridoController) Put() {
 	idStr := c.Ctx.Input.Param(":id")
 	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
 	id, err := strconv.Atoi(idStr)
@@ -191,10 +193,10 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Put() {
 		c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	}
-	v := models.SolicitudCotizacionEspecificacionTecnica{Id: id}
+	v := models.DocumentoRequerido{Id: id}
 	if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err == nil {
 		// Columnas NOT NULL que no son llave foránea: no pueden faltar, ser null ni estar vacías
-		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosSolicitudCotizacionEspecificacionTecnica...); err != nil {
+		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosDocumentoRequerido...); err != nil {
 			c.Data["message"] = "Error service Put: " + err.Error()
 			c.Abort("400")
 		}
@@ -205,7 +207,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
-		_, errActual := models.GetSolicitudCotizacionEspecificacionTecnicaById(id)
+		_, errActual := models.GetDocumentoRequeridoById(id)
 		if errActual != nil {
 			beeLogger.Log.Error(errActual.Error())
 			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
@@ -213,7 +215,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Put() {
 			c.Abort("404")
 		}
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
-		if err := models.UpdateSolicitudCotizacionEspecificacionTecnicaById(&v); err == nil {
+		if err := models.UpdateDocumentoRequeridoById(&v); err == nil {
 			c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 		} else {
 			beeLogger.Log.Error(err.Error())
@@ -231,12 +233,12 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Put() {
 
 // Delete ...
 // @Title Delete
-// @Description delete the SolicitudCotizacionEspecificacionTecnica
+// @Description delete the DocumentoRequerido
 // @Param	id		path 	string	true		"The id you want to delete"
 // @Success 200 {string} delete success!
 // @Failure 404 not found resource
 // @router /:id [delete]
-func (c *SolicitudCotizacionEspecificacionTecnicaController) Delete() {
+func (c *DocumentoRequeridoController) Delete() {
 	idStr := c.Ctx.Input.Param(":id")
 	// El Id de la ruta debe ser numérico: no se convierte en 0 ni se consulta la base
 	id, err := strconv.Atoi(idStr)
@@ -245,7 +247,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Delete() {
 		c.Data["message"] = "Error service Delete: The request contains an incorrect parameter or no record exists"
 		c.Abort("404")
 	}
-	v, err := models.GetSolicitudCotizacionEspecificacionTecnicaById(id)
+	v, err := models.GetDocumentoRequeridoById(id)
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
 		abortarSiBaseNoDisponible(&c.Controller, "Delete", err)
@@ -255,7 +257,7 @@ func (c *SolicitudCotizacionEspecificacionTecnicaController) Delete() {
 	v.Activo = false
 	v.FechaModificacion = time_bogota.Tiempo_bogota()
 	// Borrado lógico: solo cambian activo y fecha_modificacion
-	if err := models.UpdateSolicitudCotizacionEspecificacionTecnicaById(v, "Activo", "FechaModificacion"); err == nil {
+	if err := models.UpdateDocumentoRequeridoById(v, "Activo", "FechaModificacion"); err == nil {
 		c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Update successful", "Data": v}
 	} else {
 		beeLogger.Log.Error(err.Error())

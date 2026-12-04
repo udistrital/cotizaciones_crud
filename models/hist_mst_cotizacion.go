@@ -10,21 +10,22 @@ import (
 )
 
 type HistMstCotizacion struct {
-	Id                    int            `orm:"column(id);pk;auto"`
-	MstCotizacionId       *MstCotizacion `orm:"column(mst_cotizacion_id);rel(fk);null"`
-	FechaEnvio            time.Time      `orm:"column(fecha_envio);type(timestamp without time zone)"`
-	Descripcion           *string        `orm:"column(descripcion);null"`
-	InformacionEntrega    *string        `orm:"column(informacion_entrega);null"`
-	Descuentos            *string        `orm:"column(descuentos);null"`
-	Observaciones         *string        `orm:"column(observaciones);null"`
-	FechaVencimiento      time.Time      `orm:"column(fecha_vencimiento);type(timestamp without time zone)"`
-	SoporteCotizacion     string         `orm:"column(soporte_cotizacion);type(uuid)"`
-	RegistroActual        bool           `orm:"column(registro_actual)"`
-	Activo                bool           `orm:"column(activo)"`
-	FechaCreacion         time.Time      `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId     *int           `orm:"column(usuario_creacion_id);null"`
-	FechaModificacion     time.Time      `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
-	UsuarioModificacionId int            `orm:"column(usuario_modificacion_id);null"`
+	Id                    int                `orm:"column(id);pk;auto"`
+	MstCotizacionId       *MstCotizacion     `orm:"column(mst_cotizacion_id);rel(fk);null"`
+	FechaEnvio            time.Time          `orm:"column(fecha_envio);type(timestamp without time zone)"`
+	Descripcion           *string            `orm:"column(descripcion);null"`
+	InformacionEntrega    *string            `orm:"column(informacion_entrega);null"`
+	Descuentos            *string            `orm:"column(descuentos);null"`
+	Observaciones         *string            `orm:"column(observaciones);null"`
+	FechaVencimiento      time.Time          `orm:"column(fecha_vencimiento);type(timestamp without time zone)"`
+	SoporteCotizacion     string             `orm:"column(soporte_cotizacion);type(uuid)"`
+	RegistroActual        bool               `orm:"column(registro_actual)"`
+	AnteriorId            *HistMstCotizacion `orm:"column(anterior_id);rel(fk);null"`
+	Activo                bool               `orm:"column(activo)"`
+	FechaCreacion         time.Time          `orm:"column(fecha_creacion);type(timestamp without time zone)"`
+	UsuarioCreacionId     *int               `orm:"column(usuario_creacion_id);null"`
+	FechaModificacion     time.Time          `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
+	UsuarioModificacionId int                `orm:"column(usuario_modificacion_id);null"`
 }
 
 func (t *HistMstCotizacion) TableName() string {
@@ -117,7 +118,7 @@ func UpdateHistMstCotizacionById(m *HistMstCotizacion, columnas ...string) (err 
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if len(columnas) == 0 {
-			columnas = []string{"MstCotizacionId", "FechaEnvio", "Descripcion", "InformacionEntrega",
+			columnas = []string{"MstCotizacionId", "AnteriorId", "FechaEnvio", "Descripcion", "InformacionEntrega",
 				"Descuentos", "Observaciones", "FechaVencimiento", "SoporteCotizacion", "RegistroActual", "Activo",
 				"FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
 		}

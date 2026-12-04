@@ -19,6 +19,7 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionId(t *te
 		m := &models.SolicitudCotizacionObservacionProveedorRespuesta{
 			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 			Texto:                 "Prueba",
+			RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedorRespuesta(m); err != nil {
@@ -31,6 +32,7 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionId(t *te
 		m := &models.SolicitudCotizacionObservacionProveedorRespuesta{
 			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 			Texto:                 "Prueba",
+			RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 			UsuarioModificacionId: 1,
 			UsuarioCreacionId:     nil,
 		}
@@ -44,6 +46,7 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionId(t *te
 		m := &models.SolicitudCotizacionObservacionProveedorRespuesta{
 			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 			Texto:                 "Prueba",
+			RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -87,6 +90,7 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdUpdate
 			Id:                    1,
 			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 			Texto:                 "Prueba",
+			RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorRespuestaById(m); err != nil {
@@ -101,6 +105,7 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdUpdate
 			Id:                    1,
 			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 			Texto:                 "Prueba",
+			RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 			UsuarioModificacionId: 1,
 			UsuarioCreacionId:     nil,
 		}
@@ -116,6 +121,7 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdUpdate
 			Id:                    1,
 			ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: 1},
 			Texto:                 "Prueba",
+			RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}

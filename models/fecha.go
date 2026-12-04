@@ -34,6 +34,9 @@ func (f Fecha) String() string {
 
 // MarshalJSON escribe la fecha como "2006-01-02".
 func (f Fecha) MarshalJSON() ([]byte, error) {
+	if f.IsZero() {
+		return []byte("null"), nil
+	}
 	return json.Marshal(f.String())
 }
 
@@ -92,5 +95,8 @@ func (f *Fecha) SetRaw(valor interface{}) error {
 // RawValue retorna el valor que se guarda en la base de datos: el día como texto, sin
 // hora ni zona, para que no se corra al convertir zonas horarias.
 func (f *Fecha) RawValue() interface{} {
+	if f.IsZero() {
+		return nil
+	}
 	return f.String()
 }

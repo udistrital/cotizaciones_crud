@@ -284,12 +284,23 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 		case camposServicio[c.Nombre]:
 		case c.Relacion != "":
 			c.Ejemplo = fmt.Sprintf("&models.%s{Id: Crear%s(t).Id}", c.Relacion, c.Relacion)
+			if c.Relacion == e.Nombre {
+				// Llave foránea a la misma entidad: crear el registro exigiría crear otro igual sin fin.
+				// Si la columna admite null se usa nil; si es NOT NULL, la prueba de integración falla con la base real.
+				c.Ejemplo = "nil"
+				if !c.Nulo {
+					advertir("%s.%s: llave foránea NOT NULL a la misma tabla; el primer registro no se puede crear", e.Nombre, c.Nombre)
+				}
+			}
 			c.Requerido = !c.Nulo
-			e.Relaciones = append(e.Relaciones, *c)
-			if c.Requerido {
-				e.RelacionesReq = append(e.RelacionesReq, *c)
-			} else {
-				e.RelacionesOpc = append(e.RelacionesOpc, *c)
+			// Una llave foránea a la misma entidad no tiene registro relacionado que expandir ni que crear
+			if c.Relacion != e.Nombre {
+				e.Relaciones = append(e.Relaciones, *c)
+				if c.Requerido {
+					e.RelacionesReq = append(e.RelacionesReq, *c)
+				} else {
+					e.RelacionesOpc = append(e.RelacionesOpc, *c)
+				}
 			}
 		case base == "string" && c.UUID:
 			c.Ejemplo = strconv.Quote(uuidEjemplo)

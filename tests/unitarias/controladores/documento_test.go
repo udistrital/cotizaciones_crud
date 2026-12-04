@@ -1,0 +1,100 @@
+// Código generado por scripts/generar_pruebas. NO EDITAR.
+// Para regenerar: go run ./scripts/generar_pruebas
+
+package controladores
+
+import (
+	"testing"
+
+	"github.com/udistrital/cotizaciones_crud/models"
+	"github.com/udistrital/cotizaciones_crud/tests/helpers"
+)
+
+// Pruebas unitarias del POST de DocumentoController (/v1/documento), sin base de datos.
+// Cada escenario aplica a todos los campos escalares opcionales de la entidad.
+
+const rutaDocumento = "/v1/documento"
+
+// ejemploDocumento retorna la entidad con todos sus campos de ejemplo.
+func ejemploDocumento() *models.Documento {
+	return &models.Documento{
+		TipoDocumentoId:       1,
+		Enlace:                "Prueba",
+		UsuarioCreacionId:     helpers.Ptr(1),
+		UsuarioModificacionId: 1,
+	}
+}
+
+func cuerpoDocumento(t *testing.T) map[string]interface{} {
+	t.Helper()
+	return helpers.AMapa(t, ejemploDocumento())
+}
+
+// TestPostDocumentoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPostDocumentoOpcionalesOmitidos(t *testing.T) {
+	cuerpo := cuerpoDocumento(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPostOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPostDocumentoOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPostDocumentoOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoDocumento(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPostOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPostDocumentoOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPostDocumentoOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploDocumento()
+	helpers.ProbarPostOpcionales(t, rutaDocumento, cuerpoDocumento(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
+}
+
+// TestGetDocumentoOpcionalesNull: la base de datos devuelve NULL en cada campo opcional.
+func TestGetDocumentoOpcionalesNull(t *testing.T) {
+	helpers.ProbarGetOpcionales(t, rutaDocumento, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestGetDocumentoOpcionalesConValor: la base de datos devuelve el valor de cada campo opcional.
+func TestGetDocumentoOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploDocumento()
+	helpers.ProbarGetOpcionales(t, rutaDocumento, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
+}
+
+// Las pruebas de PUT cubren los campos escalares opcionales.
+
+// TestPutDocumentoOpcionalesOmitidos: el cuerpo no incluye los campos opcionales.
+func TestPutDocumentoOpcionalesOmitidos(t *testing.T) {
+	cuerpo := cuerpoDocumento(t)
+	delete(cuerpo, "UsuarioCreacionId")
+	helpers.ProbarPutOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutDocumentoOpcionalesNull: el cuerpo incluye cada campo opcional con null.
+func TestPutDocumentoOpcionalesNull(t *testing.T) {
+	cuerpo := cuerpoDocumento(t)
+	cuerpo["UsuarioCreacionId"] = nil
+	helpers.ProbarPutOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+	})
+}
+
+// TestPutDocumentoOpcionalesConValor: el cuerpo incluye cada campo opcional con su valor.
+func TestPutDocumentoOpcionalesConValor(t *testing.T) {
+	ejemplo := ejemploDocumento()
+	helpers.ProbarPutOpcionales(t, rutaDocumento, cuerpoDocumento(t), []helpers.CampoOpcional{
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+	})
+}

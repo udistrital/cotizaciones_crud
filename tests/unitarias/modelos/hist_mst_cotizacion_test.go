@@ -26,6 +26,7 @@ func TestHistMstCotizacionDescripcion(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -45,6 +46,7 @@ func TestHistMstCotizacionDescripcion(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Descripcion:           nil,
@@ -66,6 +68,7 @@ func TestHistMstCotizacionDescripcion(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -115,6 +118,7 @@ func TestHistMstCotizacionDescripcionUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -136,6 +140,7 @@ func TestHistMstCotizacionDescripcionUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Descripcion:           nil,
@@ -159,6 +164,7 @@ func TestHistMstCotizacionDescripcionUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -183,6 +189,7 @@ func TestHistMstCotizacionInformacionEntrega(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -202,6 +209,7 @@ func TestHistMstCotizacionInformacionEntrega(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			InformacionEntrega:    nil,
@@ -223,6 +231,7 @@ func TestHistMstCotizacionInformacionEntrega(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -272,6 +281,7 @@ func TestHistMstCotizacionInformacionEntregaUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -293,6 +303,7 @@ func TestHistMstCotizacionInformacionEntregaUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			InformacionEntrega:    nil,
@@ -316,6 +327,7 @@ func TestHistMstCotizacionInformacionEntregaUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -340,6 +352,7 @@ func TestHistMstCotizacionDescuentos(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -359,6 +372,7 @@ func TestHistMstCotizacionDescuentos(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Descuentos:            nil,
@@ -380,6 +394,7 @@ func TestHistMstCotizacionDescuentos(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -429,6 +444,7 @@ func TestHistMstCotizacionDescuentosUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -450,6 +466,7 @@ func TestHistMstCotizacionDescuentosUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Descuentos:            nil,
@@ -473,6 +490,7 @@ func TestHistMstCotizacionDescuentosUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -497,6 +515,7 @@ func TestHistMstCotizacionObservaciones(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -516,6 +535,7 @@ func TestHistMstCotizacionObservaciones(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Observaciones:         nil,
@@ -537,6 +557,7 @@ func TestHistMstCotizacionObservaciones(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -586,6 +607,7 @@ func TestHistMstCotizacionObservacionesUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -607,6 +629,7 @@ func TestHistMstCotizacionObservacionesUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 			Observaciones:         nil,
@@ -630,6 +653,7 @@ func TestHistMstCotizacionObservacionesUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -655,6 +679,7 @@ func TestHistMstCotizacionUsuarioCreacionId(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioModificacionId: 1,
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -674,6 +699,7 @@ func TestHistMstCotizacionUsuarioCreacionId(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioModificacionId: 1,
 			UsuarioCreacionId:     nil,
 		}
@@ -694,6 +720,7 @@ func TestHistMstCotizacionUsuarioCreacionId(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}
@@ -744,6 +771,7 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioModificacionId: 1,
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -765,6 +793,7 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioModificacionId: 1,
 			UsuarioCreacionId:     nil,
 		}
@@ -787,6 +816,7 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: 1,
 		}

@@ -10,39 +10,40 @@ import (
 )
 
 type HistMstSolicitudCotizacion struct {
-	Id                       int                     `orm:"column(id);pk;auto"`
-	MstSolicitudCotizacionId *MstSolicitudCotizacion `orm:"column(mst_solicitud_cotizacion_id);rel(fk)"`
-	NumeroSolicitud          *string                 `orm:"column(numero_solicitud);null"`
-	Vigencia                 *int16                  `orm:"column(vigencia);null"`
-	Consecutivo              *int                    `orm:"column(consecutivo);null"`
-	FechaProcesamiento       time.Time               `orm:"column(fecha_procesamiento);type(timestamp without time zone)"`
-	EstadoId                 int                     `orm:"column(estado_id)"`
-	UnidadEjecutoraId        int                     `orm:"column(unidad_ejecutora_id)"`
-	TipoNecesidadId          int                     `orm:"column(tipo_necesidad_id)"`
-	Titulo                   string                  `orm:"column(titulo)"`
-	FechaApertura            Fecha                   `orm:"column(fecha_apertura);type(date)"`
-	FechaCierre              Fecha                   `orm:"column(fecha_cierre);type(date)"`
-	Objetivo                 string                  `orm:"column(objetivo)"`
-	Requisitos               string                  `orm:"column(requisitos)"`
-	Observaciones            string                  `orm:"column(observaciones)"`
-	OrdenadorGastoId         int                     `orm:"column(ordenador_gasto_id)"`
-	DependenciaSolicitanteId int                     `orm:"column(dependencia_solicitante_id)"`
-	JustificacionSeleccion   string                  `orm:"column(justificacion_seleccion)"`
-	MedioPagoId              int                     `orm:"column(medio_pago_id)"`
-	PlanAccionId             *int                    `orm:"column(plan_accion_id);null"`
-	ResponsableTerceroId     int                     `orm:"column(responsable_tercero_id)"`
-	MetodoSeleccionId        *int                    `orm:"column(metodo_seleccion_id);null"`
-	NumeroNecesidad          *float64                `orm:"column(numero_necesidad);null"`
-	DependenciaDestinoId     int                     `orm:"column(dependencia_destino_id)"`
-	TipoContratoId           *int                    `orm:"column(tipo_contrato_id);null"`
-	CriterioSeleccion        *string                 `orm:"column(criterio_seleccion);null"`
-	PlazoEjecucion           *string                 `orm:"column(plazo_ejecucion);null"`
-	RegistroActual           bool                    `orm:"column(registro_actual)"`
-	Activo                   bool                    `orm:"column(activo)"`
-	FechaCreacion            time.Time               `orm:"column(fecha_creacion);type(timestamp without time zone)"`
-	UsuarioCreacionId        *int                    `orm:"column(usuario_creacion_id);null"`
-	FechaModificacion        time.Time               `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
-	UsuarioModificacionId    int                     `orm:"column(usuario_modificacion_id);null"`
+	Id                       int                         `orm:"column(id);pk;auto"`
+	MstSolicitudCotizacionId *MstSolicitudCotizacion     `orm:"column(mst_solicitud_cotizacion_id);rel(fk)"`
+	NumeroSolicitud          *string                     `orm:"column(numero_solicitud);null"`
+	Vigencia                 *int16                      `orm:"column(vigencia);null"`
+	Consecutivo              *int                        `orm:"column(consecutivo);null"`
+	FechaProcesamiento       *time.Time                  `orm:"column(fecha_procesamiento);type(timestamp without time zone);null"`
+	EstadoId                 int                         `orm:"column(estado_id)"`
+	UnidadEjecutoraId        *int                        `orm:"column(unidad_ejecutora_id);null"`
+	TipoNecesidadId          *int                        `orm:"column(tipo_necesidad_id);null"`
+	Titulo                   *string                     `orm:"column(titulo);null"`
+	FechaApertura            Fecha                       `orm:"column(fecha_apertura);type(date);null"`
+	FechaCierre              Fecha                       `orm:"column(fecha_cierre);type(date);null"`
+	Objetivo                 *string                     `orm:"column(objetivo);null"`
+	Requisitos               *string                     `orm:"column(requisitos);null"`
+	Observaciones            *string                     `orm:"column(observaciones);null"`
+	OrdenadorGastoId         *int                        `orm:"column(ordenador_gasto_id);null"`
+	DependenciaSolicitanteId *int                        `orm:"column(dependencia_solicitante_id);null"`
+	JustificacionSeleccion   *string                     `orm:"column(justificacion_seleccion);null"`
+	MedioPagoId              *int                        `orm:"column(medio_pago_id);null"`
+	PlanAccion               *string                     `orm:"column(plan_accion);null"`
+	ResponsableTerceroId     *int                        `orm:"column(responsable_tercero_id);null"`
+	MetodoSeleccionId        *int                        `orm:"column(metodo_seleccion_id);null"`
+	NumeroNecesidad          *float64                    `orm:"column(numero_necesidad);null"`
+	DependenciaDestinoId     *int                        `orm:"column(dependencia_destino_id);null"`
+	TipoContratoId           *int                        `orm:"column(tipo_contrato_id);null"`
+	CriterioSeleccion        *string                     `orm:"column(criterio_seleccion);null"`
+	PlazoEjecucion           *string                     `orm:"column(plazo_ejecucion);null"`
+	RegistroActual           bool                        `orm:"column(registro_actual)"`
+	AnteriorId               *HistMstSolicitudCotizacion `orm:"column(anterior_id);rel(fk);null"`
+	Activo                   bool                        `orm:"column(activo)"`
+	FechaCreacion            time.Time                   `orm:"column(fecha_creacion);type(timestamp without time zone)"`
+	UsuarioCreacionId        *int                        `orm:"column(usuario_creacion_id);null"`
+	FechaModificacion        time.Time                   `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
+	UsuarioModificacionId    int                         `orm:"column(usuario_modificacion_id);null"`
 }
 
 func (t *HistMstSolicitudCotizacion) TableName() string {
@@ -139,9 +140,9 @@ func UpdateHistMstSolicitudCotizacionById(m *HistMstSolicitudCotizacion, columna
 				"FechaProcesamiento", "EstadoId", "UnidadEjecutoraId", "TipoNecesidadId", "Titulo",
 				"FechaApertura", "FechaCierre", "Objetivo", "Requisitos", "Observaciones",
 				"OrdenadorGastoId", "DependenciaSolicitanteId", "JustificacionSeleccion", "MedioPagoId",
-				"PlanAccionId", "ResponsableTerceroId", "MetodoSeleccionId", "NumeroNecesidad",
+				"PlanAccion", "ResponsableTerceroId", "MetodoSeleccionId", "NumeroNecesidad",
 				"DependenciaDestinoId", "TipoContratoId", "CriterioSeleccion", "PlazoEjecucion", "RegistroActual",
-				"Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
+				"AnteriorId", "Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)

@@ -94,12 +94,6 @@ func init() {
 			),
 		),
 
-		beego.NSNamespace("/solicitud_cotizacion_especificacion_tecnica",
-			beego.NSInclude(
-				&controllers.SolicitudCotizacionEspecificacionTecnicaController{},
-			),
-		),
-
 		beego.NSNamespace("/decision_solicitante",
 			beego.NSInclude(
 				&controllers.DecisionSolicitanteController{},
@@ -132,6 +126,29 @@ func init() {
 		beego.NSNamespace("/rel_hist_mst_det_solicitud_cotizacion",
 			beego.NSInclude(
 				&controllers.RelHistMstDetSolicitudCotizacionController{},
+			),
+		),
+		beego.NSNamespace("/documento",
+			beego.NSInclude(
+				&controllers.DocumentoController{},
+			),
+		),
+
+		beego.NSNamespace("/documento_requerido",
+			beego.NSInclude(
+				&controllers.DocumentoRequeridoController{},
+			),
+		),
+
+		beego.NSNamespace("/documento_cotizacion",
+			beego.NSInclude(
+				&controllers.DocumentoCotizacionController{},
+			),
+		),
+
+		beego.NSNamespace("/rel_mst_solicitud_cotizacion_documento",
+			beego.NSInclude(
+				&controllers.RelMstSolicitudCotizacionDocumentoController{},
 			),
 		),
 	)
