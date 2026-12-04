@@ -826,6 +826,14 @@ func VerificarSQL(t *testing.T, fragmento string) {
 	}
 }
 
+// VerificarSQLAusente comprueba que la sentencia SQL no contenga el fragmento.
+func VerificarSQLAusente(t *testing.T, fragmento string) {
+	t.Helper()
+	if sql := UltimaSentencia().SQL; strings.Contains(sql, fragmento) {
+		t.Errorf("Se esperaba que la sentencia SQL no contuviera %q y se obtuvo: %s", fragmento, sql)
+	}
+}
+
 // VerificarSinConsulta comprueba que la petición no ejecutó ninguna sentencia SQL.
 // Una validación de parámetros debe rechazar la petición antes de consultar la base.
 func VerificarSinConsulta(t *testing.T) {
