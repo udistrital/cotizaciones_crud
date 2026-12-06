@@ -1,170 +1,115 @@
+// Código generado por scripts/generar_pruebas. NO EDITAR.
+// Para regenerar: go run ./scripts/generar_pruebas
+
 // Package helpers contiene utilidades compartidas por las pruebas unitarias
-// de los paquetes models y controllers.
+// y de integración.
 package helpers
 
 import (
-	"database/sql"
-	"errors"
+	"encoding/json"
 	"fmt"
 	"net/url"
 	"os"
-	"path/filepath"
-	"runtime"
-	"strings"
-	"time"
+	"testing"
 
 	"github.com/beego/beego/v2/client/orm"
-	"github.com/lib/pq"
-	_ "modernc.org/sqlite"
+	_ "github.com/lib/pq"
 
-	// Registra los modelos en el ORM antes de crear las tablas
+	// Registra los modelos en el ORM
 	_ "github.com/udistrital/cotizaciones_crud/models"
 )
 
-// VariablePostgres activa las pruebas de integración: con el valor true las
-// pruebas usan una base de datos PostgreSQL temporal en lugar de SQLite. La
-// conexión se toma de las mismas variables COTIZACIONES_CRUD_PG* del API.
-const VariablePostgres = "COTIZACIONES_CRUD_PRUEBAS_POSTGRES"
+// IdInexistente es un Id que no existe en ninguna tabla.
+const IdInexistente = 999999999
 
-// UsaPostgres indica si las pruebas se ejecutan contra PostgreSQL.
-func UsaPostgres() bool {
-	return os.Getenv(VariablePostgres) == "true"
-}
+// Variables de entorno con la conexión a la base de datos (las mismas de
+// environment.env), según el lineamiento de paso de parámetros de la OAS.
+const (
+	envUsuario    = "COTIZACIONES_CRUD_PGUSER"
+	envClave      = "COTIZACIONES_CRUD_PGPASS"
+	envServidor   = "COTIZACIONES_CRUD_PGHOST"
+	envPuerto     = "COTIZACIONES_CRUD_PGPORT"
+	envBaseDatos  = "COTIZACIONES_CRUD_PGDB"
+	envEsquema    = "COTIZACIONES_CRUD_PGSCHEMA"
+	motivoOmision = "Base de datos no configurada: cargue las variables COTIZACIONES_CRUD_PG* (environment.env) para ejecutar esta prueba"
+)
 
-// IniciarBaseDatos registra como alias "default" la base de datos de pruebas y
-// retorna una función que la elimina al finalizar.
-//
-// Por defecto usa SQLite, que no requiere un servidor pero no aplica los índices
-// únicos ni las llaves foráneas del script database/agora_cotizaciones.sql. Con
-// COTIZACIONES_CRUD_PRUEBAS_POSTGRES=true crea una base PostgreSQL temporal con
-// ese script, para validar las restricciones de integridad reales.
-func IniciarBaseDatos() (limpiar func(), err error) {
-	if UsaPostgres() {
-		return iniciarPostgres()
-	}
-	return iniciarSQLite()
-}
+var baseDisponible bool
 
-func iniciarSQLite() (limpiar func(), err error) {
-	dir, err := os.MkdirTemp("", "cotizaciones_crud_test")
-	if err != nil {
-		return nil, err
+// IniciarBaseDatos registra la base de datos PostgreSQL indicada en las
+// variables de entorno. Si no están definidas, las pruebas se omiten (por
+// ejemplo en el pipeline de IC, que no cuenta con base de datos).
+func IniciarBaseDatos() error {
+	usuario, servidor, base := os.Getenv(envUsuario), os.Getenv(envServidor), os.Getenv(envBaseDatos)
+	if usuario == "" || servidor == "" || base == "" {
+		return nil
 	}
-	limpiar = func() { _ = os.RemoveAll(dir) }
-
-	if err = orm.RegisterDriver("sqlite", orm.DRSqlite); err != nil {
-		limpiar()
-		return nil, err
-	}
-	dsn := filepath.Join(dir, "pruebas.db")
-	if err = orm.RegisterDataBase("default", "sqlite", dsn, orm.MaxOpenConnections(1)); err != nil {
-		limpiar()
-		return nil, err
-	}
-	if err = orm.RunSyncdb("default", true, false); err != nil {
-		limpiar()
-		return nil, err
-	}
-	return limpiar, nil
-}
-
-// iniciarPostgres crea una base de datos con nombre único en el servidor
-// configurado, ejecuta en ella database/agora_cotizaciones.sql y la elimina al
-// finalizar. La base de datos del API (COTIZACIONES_CRUD_PGDB) no se modifica.
-func iniciarPostgres() (limpiar func(), err error) {
-	var faltantes []string
-	for _, v := range []string{"COTIZACIONES_CRUD_PGUSER", "COTIZACIONES_CRUD_PGHOST", "COTIZACIONES_CRUD_PGPORT", "COTIZACIONES_CRUD_PGDB", "COTIZACIONES_CRUD_PGSCHEMA"} {
-		if os.Getenv(v) == "" {
-			faltantes = append(faltantes, v)
-		}
-	}
-	if len(faltantes) > 0 {
-		return nil, fmt.Errorf("%s=true requiere las variables de conexion %s", VariablePostgres, strings.Join(faltantes, ", "))
-	}
-
-	admin, err := sql.Open("postgres", dsnPostgres(os.Getenv("COTIZACIONES_CRUD_PGDB"), ""))
-	if err != nil {
-		return nil, err
-	}
-	// En CI el servidor se inicia junto con las pruebas y puede tardar en aceptar
-	// conexiones. Si el servidor ya responde con un error (por ejemplo credenciales
-	// invalidas), reintentar no lo resuelve
-	for intento := 0; intento < 30; intento++ {
-		var pqErr *pq.Error
-		if err = admin.Ping(); err == nil || errors.As(err, &pqErr) {
-			break
-		}
-		time.Sleep(time.Second)
-	}
-	if err != nil {
-		_ = admin.Close()
-		return nil, fmt.Errorf("no se pudo conectar al servidor PostgreSQL: %w", err)
-	}
-	nombre := fmt.Sprintf("cotizaciones_crud_pruebas_%d", time.Now().UnixNano())
-	// template0 es la plantilla vacía del servidor; no depende de objetos ni de la
-	// versión de collation con que se haya creado template1
-	if _, err = admin.Exec("CREATE DATABASE " + nombre + " TEMPLATE template0"); err != nil {
-		_ = admin.Close()
-		return nil, fmt.Errorf("no se pudo crear la base de datos de pruebas: %w", err)
-	}
-	limpiar = func() {
-		if db, err := orm.GetDB("default"); err == nil {
-			_ = db.Close()
-		}
-		if _, err := admin.Exec("DROP DATABASE IF EXISTS " + nombre + " WITH (FORCE)"); err != nil {
-			fmt.Println("No se pudo eliminar la base de datos de pruebas", nombre+":", err)
-		}
-		_ = admin.Close()
-	}
-
-	if err = ejecutarScript(dsnPostgres(nombre, "")); err != nil {
-		limpiar()
-		return nil, err
-	}
-	if err = orm.RegisterDataBase("default", "postgres", dsnPostgres(nombre, os.Getenv("COTIZACIONES_CRUD_PGSCHEMA"))); err != nil {
-		limpiar()
-		return nil, err
-	}
-	return limpiar, nil
-}
-
-// ejecutarScript crea el esquema de la base de datos con database/agora_cotizaciones.sql.
-func ejecutarScript(dsn string) error {
-	_, archivo, _, _ := runtime.Caller(0)
-	ruta := filepath.Join(filepath.Dir(archivo), "..", "..", "database", "agora_cotizaciones.sql")
-	script, err := os.ReadFile(ruta)
-	if err != nil {
+	conexion := fmt.Sprintf("postgres://%s:%s@%s:%s/%s?search_path=%s&sslmode=disable",
+		usuario, url.QueryEscape(os.Getenv(envClave)), servidor, os.Getenv(envPuerto), base, os.Getenv(envEsquema))
+	if err := orm.RegisterDataBase("default", "postgres", conexion); err != nil {
 		return err
 	}
-	db, err := sql.Open("postgres", dsn)
-	if err != nil {
-		return err
-	}
-	defer func() { _ = db.Close() }()
-	if _, err = db.Exec(string(script)); err != nil {
-		return fmt.Errorf("no se pudo ejecutar %s: %w", ruta, err)
-	}
+	baseDisponible = true
 	return nil
 }
 
-// dsnPostgres arma la cadena de conexión con las variables COTIZACIONES_CRUD_PG*.
-// esquema, si no está vacío, se usa como search_path.
-//
-// La sesión usa la zona horaria UTC, como el servidor de producción: el ORM
-// convierte las fechas a la zona de la sesión, pero lib/pq lee las columnas
-// timestamp without time zone como UTC, por lo que con otra zona (por ejemplo
-// America/Bogota en un servidor local) las fechas leídas quedarían desplazadas.
-func dsnPostgres(baseDatos, esquema string) string {
-	parametros := url.Values{"sslmode": {"disable"}, "timezone": {"UTC"}}
-	if esquema != "" {
-		parametros.Set("search_path", esquema)
+// BaseDisponible indica si las pruebas cuentan con base de datos.
+func BaseDisponible() bool {
+	return baseDisponible
+}
+
+// RequerirBaseDatos omite la prueba cuando no hay base de datos configurada.
+func RequerirBaseDatos(t *testing.T) {
+	t.Helper()
+	if !baseDisponible {
+		t.Skip(motivoOmision)
 	}
-	u := url.URL{
-		Scheme:   "postgres",
-		User:     url.UserPassword(os.Getenv("COTIZACIONES_CRUD_PGUSER"), os.Getenv("COTIZACIONES_CRUD_PGPASS")),
-		Host:     os.Getenv("COTIZACIONES_CRUD_PGHOST") + ":" + os.Getenv("COTIZACIONES_CRUD_PGPORT"),
-		Path:     baseDatos,
-		RawQuery: parametros.Encode(),
+}
+
+// EliminarAlFinal borra físicamente el registro al terminar la prueba, para
+// no dejar datos de prueba en la base. Los registros se eliminan en orden
+// inverso a su creación (primero los hijos y luego sus llaves foráneas).
+func EliminarAlFinal(t *testing.T, tabla string, id int) {
+	t.Helper()
+	t.Cleanup(func() {
+		if _, err := orm.NewOrm().Raw("DELETE FROM "+tabla+" WHERE id = ?", id).Exec(); err != nil {
+			t.Errorf("No se pudo eliminar el registro de prueba %s %d: %v", tabla, id, err)
+		}
+	})
+}
+
+// Fila retorna el registro tal como está guardado en la base de datos.
+func Fila(t *testing.T, tabla string, id int) map[string]interface{} {
+	t.Helper()
+	var texto string
+	if err := orm.NewOrm().Raw("SELECT row_to_json(t)::text FROM "+tabla+" t WHERE id = ?", id).QueryRow(&texto); err != nil {
+		t.Fatalf("No se pudo leer %s %d de la base de datos: %v", tabla, id, err)
 	}
-	return u.String()
+	fila := map[string]interface{}{}
+	if err := json.Unmarshal([]byte(texto), &fila); err != nil {
+		t.Fatal("No se pudo decodificar el registro:", err)
+	}
+	return fila
+}
+
+// SinColumnas retorna una copia de la fila sin las columnas indicadas.
+func SinColumnas(fila map[string]interface{}, columnas ...string) map[string]interface{} {
+	copia := map[string]interface{}{}
+	for k, v := range fila {
+		copia[k] = v
+	}
+	for _, c := range columnas {
+		delete(copia, c)
+	}
+	return copia
+}
+
+// Contar retorna la cantidad de registros de la tabla.
+func Contar(t *testing.T, tabla string) int {
+	t.Helper()
+	var total int
+	if err := orm.NewOrm().Raw("SELECT count(*) FROM " + tabla).QueryRow(&total); err != nil {
+		t.Fatalf("No se pudo contar los registros de %s: %v", tabla, err)
+	}
+	return total
 }
