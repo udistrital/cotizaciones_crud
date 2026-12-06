@@ -23,7 +23,7 @@ func cuerpoValidacionRelHistMstDetCotizacion(t *testing.T) map[string]interface{
 		MaestroId:             &models.HistMstCotizacion{Id: 1},
 		DetalleId:             &models.HistDetCotizacion{Id: 1},
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	})
 }
 

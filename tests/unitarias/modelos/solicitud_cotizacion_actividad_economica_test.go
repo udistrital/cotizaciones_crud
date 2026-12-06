@@ -19,7 +19,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionId(t *testing.T) {
 		m := &models.SolicitudCotizacionActividadEconomica{
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 		}
 		if _, err := models.AddSolicitudCotizacionActividadEconomica(m); err != nil {
 			t.Fatal("No se pudo agregar SolicitudCotizacionActividadEconomica:", err)
@@ -31,7 +31,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionId(t *testing.T) {
 		m := &models.SolicitudCotizacionActividadEconomica{
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 			UsuarioCreacionId:        nil,
 		}
 		if _, err := models.AddSolicitudCotizacionActividadEconomica(m); err != nil {
@@ -45,7 +45,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionId(t *testing.T) {
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
 			UsuarioCreacionId:        helpers.Ptr(1),
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if _, err := models.AddSolicitudCotizacionActividadEconomica(m); err != nil {
@@ -87,7 +87,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdUpdate(t *testing
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 		}
 		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
 			t.Fatal("No se pudo actualizar SolicitudCotizacionActividadEconomica:", err)
@@ -101,7 +101,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdUpdate(t *testing
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 			UsuarioCreacionId:        nil,
 		}
 		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
@@ -116,7 +116,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdUpdate(t *testing
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 			UsuarioCreacionId:        helpers.Ptr(7),
 		}
 		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
@@ -131,12 +131,127 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdUpdate(t *testing
 			Id:                       1,
 			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			ActividadEconomicaId:     1,
-			UsuarioModificacionId:    1,
+			UsuarioModificacionId:    helpers.Ptr(1),
 			UsuarioCreacionId:        helpers.Ptr(9),
 		}
 		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
 			t.Fatal("No se pudo actualizar SolicitudCotizacionActividadEconomica:", err)
 		}
 		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+}
+
+// TestSolicitudCotizacionActividadEconomicaUsuarioModificacionId verifica el valor de usuario_modificacion_id en el INSERT para
+// los tres casos del campo UsuarioModificacionId.
+func TestSolicitudCotizacionActividadEconomicaUsuarioModificacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.SolicitudCotizacionActividadEconomica{
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			ActividadEconomicaId:     1,
+			UsuarioCreacionId:        helpers.Ptr(1),
+		}
+		if _, err := models.AddSolicitudCotizacionActividadEconomica(m); err != nil {
+			t.Fatal("No se pudo agregar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.SolicitudCotizacionActividadEconomica{
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			ActividadEconomicaId:     1,
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    nil,
+		}
+		if _, err := models.AddSolicitudCotizacionActividadEconomica(m); err != nil {
+			t.Fatal("No se pudo agregar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.SolicitudCotizacionActividadEconomica{
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			ActividadEconomicaId:     1,
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if _, err := models.AddSolicitudCotizacionActividadEconomica(m); err != nil {
+			t.Fatal("No se pudo agregar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
+	})
+}
+
+// TestSolicitudCotizacionActividadEconomicaUsuarioModificacionIdGet verifica la lectura de usuario_modificacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestSolicitudCotizacionActividadEconomicaUsuarioModificacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": nil})
+		v, err := models.GetSolicitudCotizacionActividadEconomicaById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", nil, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": esperado})
+		v, err := models.GetSolicitudCotizacionActividadEconomicaById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", esperado, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+}
+
+// TestSolicitudCotizacionActividadEconomicaUsuarioModificacionIdUpdate verifica el valor de usuario_modificacion_id en el UPDATE
+// para los tres casos del campo UsuarioModificacionId.
+func TestSolicitudCotizacionActividadEconomicaUsuarioModificacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionActividadEconomica{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			ActividadEconomicaId:     1,
+			UsuarioCreacionId:        helpers.Ptr(1),
+		}
+		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionActividadEconomica{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			ActividadEconomicaId:     1,
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    nil,
+		}
+		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionActividadEconomica{
+			Id:                       1,
+			MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			ActividadEconomicaId:     1,
+			UsuarioCreacionId:        helpers.Ptr(1),
+			UsuarioModificacionId:    helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if err := models.UpdateSolicitudCotizacionActividadEconomicaById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionActividadEconomica:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
 	})
 }

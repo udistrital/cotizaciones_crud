@@ -23,7 +23,7 @@ func cuerpoValidacionDocumento(t *testing.T) map[string]interface{} {
 		TipoDocumentoId:       1,
 		Enlace:                "Prueba",
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	})
 }
 

@@ -48,7 +48,7 @@ func ejemploHistMstSolicitudCotizacion() *models.HistMstSolicitudCotizacion {
 		RegistroActual:           true,
 		AnteriorId:               &models.HistMstSolicitudCotizacion{Id: 1},
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	}
 }
 
@@ -83,6 +83,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "CriterioSeleccion")
 	delete(cuerpo, "PlazoEjecucion")
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaHistMstSolicitudCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NumeroSolicitud", Columna: "numero_solicitud", Valor: nil},
 		{Campo: "Vigencia", Columna: "vigencia", Valor: nil},
@@ -107,6 +108,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -136,6 +138,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["CriterioSeleccion"] = nil
 	cuerpo["PlazoEjecucion"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaHistMstSolicitudCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NumeroSolicitud", Columna: "numero_solicitud", Valor: nil},
 		{Campo: "Vigencia", Columna: "vigencia", Valor: nil},
@@ -160,6 +163,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -190,6 +194,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: helpers.Desreferenciar(ejemplo.CriterioSeleccion)},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: helpers.Desreferenciar(ejemplo.PlazoEjecucion)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -219,6 +224,7 @@ func TestGetHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -249,6 +255,7 @@ func TestGetHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: helpers.Desreferenciar(ejemplo.CriterioSeleccion)},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: helpers.Desreferenciar(ejemplo.PlazoEjecucion)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -280,6 +287,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "CriterioSeleccion")
 	delete(cuerpo, "PlazoEjecucion")
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NumeroSolicitud", Columna: "numero_solicitud", Valor: nil, NoEnviada: false},
 		{Campo: "Vigencia", Columna: "vigencia", Valor: nil, NoEnviada: false},
@@ -304,6 +312,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil, NoEnviada: false},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil, NoEnviada: false},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -333,6 +342,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["CriterioSeleccion"] = nil
 	cuerpo["PlazoEjecucion"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaHistMstSolicitudCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "NumeroSolicitud", Columna: "numero_solicitud", Valor: nil, NoEnviada: false},
 		{Campo: "Vigencia", Columna: "vigencia", Valor: nil, NoEnviada: false},
@@ -357,6 +367,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: nil, NoEnviada: false},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: nil, NoEnviada: false},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -387,5 +398,6 @@ func TestPutHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "CriterioSeleccion", Columna: "criterio_seleccion", Valor: helpers.Desreferenciar(ejemplo.CriterioSeleccion)},
 		{Campo: "PlazoEjecucion", Columna: "plazo_ejecucion", Valor: helpers.Desreferenciar(ejemplo.PlazoEjecucion)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

@@ -25,7 +25,7 @@ func cuerpoValidacionHistMstSolicitudCotizacionEstadoHist(t *testing.T) map[stri
 		EstadoHistId:                 1,
 		HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
 		UsuarioCreacionId:            helpers.Ptr(1),
-		UsuarioModificacionId:        1,
+		UsuarioModificacionId:        helpers.Ptr(1),
 	})
 }
 

@@ -365,7 +365,7 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 	}
 	// Tablas con solo llaves foráneas y auditoría: se modifica usuario_modificacion_id
 	for _, c := range e.Campos {
-		if e.CampoPut.Nombre == "" && c.Nombre == "UsuarioModificacionId" && c.Tipo == "int" {
+		if e.CampoPut.Nombre == "" && c.Nombre == "UsuarioModificacionId" && strings.TrimPrefix(c.Tipo, "*") == "int" {
 			e.CampoPut = c
 			e.ValorPut = "2"
 		}

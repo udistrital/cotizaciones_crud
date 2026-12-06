@@ -139,3 +139,33 @@ func TestHistDetSolicitudCotizacionUsuarioCreacionIdOpcionalNulo(t *testing.T) {
 	}
 	t.Log("TestHistDetSolicitudCotizacionUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioModificacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistDetSolicitudCotizacionUsuarioModificacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistDetSolicitudCotizacion(t)
+	delete(cuerpo, "UsuarioModificacionId")
+	id := helpers.CrearPorPost(t, rutaHistDetSolicitudCotizacion, tablaHistDetSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistDetSolicitudCotizacion, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al omitirlo y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaHistDetSolicitudCotizacion, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al omitir UsuarioModificacionId y se obtuvo", valor)
+	}
+	t.Log("TestHistDetSolicitudCotizacionUsuarioModificacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistDetSolicitudCotizacionUsuarioModificacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistDetSolicitudCotizacion(t)
+	cuerpo["UsuarioModificacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistDetSolicitudCotizacion, tablaHistDetSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistDetSolicitudCotizacion, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al enviar null y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaHistDetSolicitudCotizacion, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistDetSolicitudCotizacionUsuarioModificacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

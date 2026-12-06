@@ -25,7 +25,7 @@ func cuerpoValidacionDocumentoRequerido(t *testing.T) map[string]interface{} {
 		Descripcion:           "Prueba",
 		Obligatorio:           true,
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	})
 }
 

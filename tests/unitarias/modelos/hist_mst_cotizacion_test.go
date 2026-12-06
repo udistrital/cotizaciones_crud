@@ -28,7 +28,7 @@ func TestHistMstCotizacionDescripcion(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
 			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
@@ -48,7 +48,7 @@ func TestHistMstCotizacionDescripcion(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			Descripcion:           nil,
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -70,7 +70,7 @@ func TestHistMstCotizacionDescripcion(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Descripcion)
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -120,7 +120,7 @@ func TestHistMstCotizacionDescripcionUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
@@ -142,7 +142,7 @@ func TestHistMstCotizacionDescripcionUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			Descripcion:           nil,
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -166,7 +166,7 @@ func TestHistMstCotizacionDescripcionUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Descripcion)
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -191,7 +191,7 @@ func TestHistMstCotizacionInformacionEntrega(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
 			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
@@ -211,7 +211,7 @@ func TestHistMstCotizacionInformacionEntrega(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			InformacionEntrega:    nil,
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -233,7 +233,7 @@ func TestHistMstCotizacionInformacionEntrega(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.InformacionEntrega)
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -283,7 +283,7 @@ func TestHistMstCotizacionInformacionEntregaUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
@@ -305,7 +305,7 @@ func TestHistMstCotizacionInformacionEntregaUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			InformacionEntrega:    nil,
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -329,7 +329,7 @@ func TestHistMstCotizacionInformacionEntregaUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.InformacionEntrega)
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -354,7 +354,7 @@ func TestHistMstCotizacionDescuentos(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
 			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
@@ -374,7 +374,7 @@ func TestHistMstCotizacionDescuentos(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			Descuentos:            nil,
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -396,7 +396,7 @@ func TestHistMstCotizacionDescuentos(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Descuentos)
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -446,7 +446,7 @@ func TestHistMstCotizacionDescuentosUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
@@ -468,7 +468,7 @@ func TestHistMstCotizacionDescuentosUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			Descuentos:            nil,
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -492,7 +492,7 @@ func TestHistMstCotizacionDescuentosUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Descuentos)
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -517,7 +517,7 @@ func TestHistMstCotizacionObservaciones(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
 			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
@@ -537,7 +537,7 @@ func TestHistMstCotizacionObservaciones(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			Observaciones:         nil,
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -559,7 +559,7 @@ func TestHistMstCotizacionObservaciones(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Observaciones)
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -609,7 +609,7 @@ func TestHistMstCotizacionObservacionesUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
@@ -631,7 +631,7 @@ func TestHistMstCotizacionObservacionesUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			Observaciones:         nil,
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -655,7 +655,7 @@ func TestHistMstCotizacionObservacionesUpdate(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Observaciones)
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -680,7 +680,7 @@ func TestHistMstCotizacionUsuarioCreacionId(t *testing.T) {
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
 			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
@@ -700,7 +700,7 @@ func TestHistMstCotizacionUsuarioCreacionId(t *testing.T) {
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     nil,
 		}
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -722,7 +722,7 @@ func TestHistMstCotizacionUsuarioCreacionId(t *testing.T) {
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if _, err := models.AddHistMstCotizacion(m); err != nil {
@@ -772,7 +772,7 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
@@ -794,7 +794,7 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     nil,
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -817,7 +817,7 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     helpers.Ptr(7),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
@@ -840,12 +840,175 @@ func TestHistMstCotizacionUsuarioCreacionIdUpdate(t *testing.T) {
 			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 			RegistroActual:        true,
 			AnteriorId:            &models.HistMstCotizacion{Id: 1},
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     helpers.Ptr(9),
 		}
 		if err := models.UpdateHistMstCotizacionById(m); err != nil {
 			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
 		}
 		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+}
+
+// TestHistMstCotizacionUsuarioModificacionId verifica el valor de usuario_modificacion_id en el INSERT para
+// los tres casos del campo UsuarioModificacionId.
+func TestHistMstCotizacionUsuarioModificacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.HistMstCotizacion{
+			MstCotizacionId:    &models.MstCotizacion{Id: 1},
+			FechaEnvio:         time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			Descripcion:        helpers.Ptr("Prueba"),
+			InformacionEntrega: helpers.Ptr("Prueba"),
+			Descuentos:         helpers.Ptr("Prueba"),
+			Observaciones:      helpers.Ptr("Prueba"),
+			FechaVencimiento:   time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			SoporteCotizacion:  "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			RegistroActual:     true,
+			AnteriorId:         &models.HistMstCotizacion{Id: 1},
+			UsuarioCreacionId:  helpers.Ptr(1),
+		}
+		if _, err := models.AddHistMstCotizacion(m); err != nil {
+			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.HistMstCotizacion{
+			MstCotizacionId:       &models.MstCotizacion{Id: 1},
+			FechaEnvio:            time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			Descripcion:           helpers.Ptr("Prueba"),
+			InformacionEntrega:    helpers.Ptr("Prueba"),
+			Descuentos:            helpers.Ptr("Prueba"),
+			Observaciones:         helpers.Ptr("Prueba"),
+			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: nil,
+		}
+		if _, err := models.AddHistMstCotizacion(m); err != nil {
+			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.HistMstCotizacion{
+			MstCotizacionId:       &models.MstCotizacion{Id: 1},
+			FechaEnvio:            time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			Descripcion:           helpers.Ptr("Prueba"),
+			InformacionEntrega:    helpers.Ptr("Prueba"),
+			Descuentos:            helpers.Ptr("Prueba"),
+			Observaciones:         helpers.Ptr("Prueba"),
+			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if _, err := models.AddHistMstCotizacion(m); err != nil {
+			t.Fatal("No se pudo agregar HistMstCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
+	})
+}
+
+// TestHistMstCotizacionUsuarioModificacionIdGet verifica la lectura de usuario_modificacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestHistMstCotizacionUsuarioModificacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": nil})
+		v, err := models.GetHistMstCotizacionById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar HistMstCotizacion:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", nil, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": esperado})
+		v, err := models.GetHistMstCotizacionById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar HistMstCotizacion:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", esperado, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+}
+
+// TestHistMstCotizacionUsuarioModificacionIdUpdate verifica el valor de usuario_modificacion_id en el UPDATE
+// para los tres casos del campo UsuarioModificacionId.
+func TestHistMstCotizacionUsuarioModificacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.HistMstCotizacion{
+			Id:                 1,
+			MstCotizacionId:    &models.MstCotizacion{Id: 1},
+			FechaEnvio:         time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			Descripcion:        helpers.Ptr("Prueba"),
+			InformacionEntrega: helpers.Ptr("Prueba"),
+			Descuentos:         helpers.Ptr("Prueba"),
+			Observaciones:      helpers.Ptr("Prueba"),
+			FechaVencimiento:   time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			SoporteCotizacion:  "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			RegistroActual:     true,
+			AnteriorId:         &models.HistMstCotizacion{Id: 1},
+			UsuarioCreacionId:  helpers.Ptr(1),
+		}
+		if err := models.UpdateHistMstCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.HistMstCotizacion{
+			Id:                    1,
+			MstCotizacionId:       &models.MstCotizacion{Id: 1},
+			FechaEnvio:            time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			Descripcion:           helpers.Ptr("Prueba"),
+			InformacionEntrega:    helpers.Ptr("Prueba"),
+			Descuentos:            helpers.Ptr("Prueba"),
+			Observaciones:         helpers.Ptr("Prueba"),
+			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: nil,
+		}
+		if err := models.UpdateHistMstCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.HistMstCotizacion{
+			Id:                    1,
+			MstCotizacionId:       &models.MstCotizacion{Id: 1},
+			FechaEnvio:            time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			Descripcion:           helpers.Ptr("Prueba"),
+			InformacionEntrega:    helpers.Ptr("Prueba"),
+			Descuentos:            helpers.Ptr("Prueba"),
+			Observaciones:         helpers.Ptr("Prueba"),
+			FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+			SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
+			RegistroActual:        true,
+			AnteriorId:            &models.HistMstCotizacion{Id: 1},
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if err := models.UpdateHistMstCotizacionById(m); err != nil {
+			t.Fatal("No se pudo actualizar HistMstCotizacion:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
 	})
 }

@@ -23,7 +23,7 @@ func cuerpoValidacionRelMstSolicitudCotizacionDocumento(t *testing.T) map[string
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		DocumentoId:              &models.Documento{Id: 1},
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	})
 }
 

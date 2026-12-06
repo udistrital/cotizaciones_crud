@@ -21,7 +21,7 @@ func TestDocumentoRequeridoUsuarioCreacionId(t *testing.T) {
 			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if _, err := models.AddDocumentoRequerido(m); err != nil {
 			t.Fatal("No se pudo agregar DocumentoRequerido:", err)
@@ -35,7 +35,7 @@ func TestDocumentoRequeridoUsuarioCreacionId(t *testing.T) {
 			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     nil,
 		}
 		if _, err := models.AddDocumentoRequerido(m); err != nil {
@@ -51,7 +51,7 @@ func TestDocumentoRequeridoUsuarioCreacionId(t *testing.T) {
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
 			UsuarioCreacionId:     helpers.Ptr(1),
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if _, err := models.AddDocumentoRequerido(m); err != nil {
@@ -95,7 +95,7 @@ func TestDocumentoRequeridoUsuarioCreacionIdUpdate(t *testing.T) {
 			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 		}
 		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
 			t.Fatal("No se pudo actualizar DocumentoRequerido:", err)
@@ -111,7 +111,7 @@ func TestDocumentoRequeridoUsuarioCreacionIdUpdate(t *testing.T) {
 			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     nil,
 		}
 		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
@@ -128,7 +128,7 @@ func TestDocumentoRequeridoUsuarioCreacionIdUpdate(t *testing.T) {
 			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     helpers.Ptr(7),
 		}
 		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
@@ -145,12 +145,139 @@ func TestDocumentoRequeridoUsuarioCreacionIdUpdate(t *testing.T) {
 			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 			Descripcion:           "Prueba",
 			Obligatorio:           true,
-			UsuarioModificacionId: 1,
+			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     helpers.Ptr(9),
 		}
 		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
 			t.Fatal("No se pudo actualizar DocumentoRequerido:", err)
 		}
 		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+}
+
+// TestDocumentoRequeridoUsuarioModificacionId verifica el valor de usuario_modificacion_id en el INSERT para
+// los tres casos del campo UsuarioModificacionId.
+func TestDocumentoRequeridoUsuarioModificacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.DocumentoRequerido{
+			TipoDocumentoId:       1,
+			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Descripcion:           "Prueba",
+			Obligatorio:           true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+		}
+		if _, err := models.AddDocumentoRequerido(m); err != nil {
+			t.Fatal("No se pudo agregar DocumentoRequerido:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.DocumentoRequerido{
+			TipoDocumentoId:       1,
+			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Descripcion:           "Prueba",
+			Obligatorio:           true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: nil,
+		}
+		if _, err := models.AddDocumentoRequerido(m); err != nil {
+			t.Fatal("No se pudo agregar DocumentoRequerido:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.DocumentoRequerido{
+			TipoDocumentoId:       1,
+			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Descripcion:           "Prueba",
+			Obligatorio:           true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if _, err := models.AddDocumentoRequerido(m); err != nil {
+			t.Fatal("No se pudo agregar DocumentoRequerido:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
+	})
+}
+
+// TestDocumentoRequeridoUsuarioModificacionIdGet verifica la lectura de usuario_modificacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestDocumentoRequeridoUsuarioModificacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": nil})
+		v, err := models.GetDocumentoRequeridoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar DocumentoRequerido:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", nil, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": esperado})
+		v, err := models.GetDocumentoRequeridoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar DocumentoRequerido:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", esperado, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+}
+
+// TestDocumentoRequeridoUsuarioModificacionIdUpdate verifica el valor de usuario_modificacion_id en el UPDATE
+// para los tres casos del campo UsuarioModificacionId.
+func TestDocumentoRequeridoUsuarioModificacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.DocumentoRequerido{
+			Id:                    1,
+			TipoDocumentoId:       1,
+			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Descripcion:           "Prueba",
+			Obligatorio:           true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+		}
+		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
+			t.Fatal("No se pudo actualizar DocumentoRequerido:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.DocumentoRequerido{
+			Id:                    1,
+			TipoDocumentoId:       1,
+			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Descripcion:           "Prueba",
+			Obligatorio:           true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: nil,
+		}
+		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
+			t.Fatal("No se pudo actualizar DocumentoRequerido:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.DocumentoRequerido{
+			Id:                    1,
+			TipoDocumentoId:       1,
+			SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
+			Descripcion:           "Prueba",
+			Obligatorio:           true,
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if err := models.UpdateDocumentoRequeridoById(m); err != nil {
+			t.Fatal("No se pudo actualizar DocumentoRequerido:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
 	})
 }

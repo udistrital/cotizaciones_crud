@@ -23,7 +23,7 @@ func ejemploDocumentoRequerido() *models.DocumentoRequerido {
 		Descripcion:           "Prueba",
 		Obligatorio:           true,
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	}
 }
 
@@ -36,8 +36,10 @@ func cuerpoDocumentoRequerido(t *testing.T) map[string]interface{} {
 func TestPostDocumentoRequeridoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDocumentoRequerido(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaDocumentoRequerido, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -45,8 +47,10 @@ func TestPostDocumentoRequeridoOpcionalesOmitidos(t *testing.T) {
 func TestPostDocumentoRequeridoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDocumentoRequerido(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaDocumentoRequerido, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -55,6 +59,7 @@ func TestPostDocumentoRequeridoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDocumentoRequerido()
 	helpers.ProbarPostOpcionales(t, rutaDocumentoRequerido, cuerpoDocumentoRequerido(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -62,6 +67,7 @@ func TestPostDocumentoRequeridoOpcionalesConValor(t *testing.T) {
 func TestGetDocumentoRequeridoOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaDocumentoRequerido, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -70,6 +76,7 @@ func TestGetDocumentoRequeridoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDocumentoRequerido()
 	helpers.ProbarGetOpcionales(t, rutaDocumentoRequerido, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -79,8 +86,10 @@ func TestGetDocumentoRequeridoOpcionalesConValor(t *testing.T) {
 func TestPutDocumentoRequeridoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDocumentoRequerido(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaDocumentoRequerido, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -88,8 +97,10 @@ func TestPutDocumentoRequeridoOpcionalesOmitidos(t *testing.T) {
 func TestPutDocumentoRequeridoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDocumentoRequerido(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaDocumentoRequerido, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -98,5 +109,6 @@ func TestPutDocumentoRequeridoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDocumentoRequerido()
 	helpers.ProbarPutOpcionales(t, rutaDocumentoRequerido, cuerpoDocumentoRequerido(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

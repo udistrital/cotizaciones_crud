@@ -289,3 +289,33 @@ func TestCargueMasivoUsuarioCreacionIdOpcionalNulo(t *testing.T) {
 	}
 	t.Log("TestCargueMasivoUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioModificacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestCargueMasivoUsuarioModificacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostCargueMasivo(t)
+	delete(cuerpo, "UsuarioModificacionId")
+	id := helpers.CrearPorPost(t, rutaCargueMasivo, tablaCargueMasivo, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaCargueMasivo, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al omitirlo y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaCargueMasivo, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al omitir UsuarioModificacionId y se obtuvo", valor)
+	}
+	t.Log("TestCargueMasivoUsuarioModificacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestCargueMasivoUsuarioModificacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostCargueMasivo(t)
+	cuerpo["UsuarioModificacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaCargueMasivo, tablaCargueMasivo, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaCargueMasivo, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al enviar null y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaCargueMasivo, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestCargueMasivoUsuarioModificacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

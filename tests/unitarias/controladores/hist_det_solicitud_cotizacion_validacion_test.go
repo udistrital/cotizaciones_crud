@@ -30,7 +30,7 @@ func cuerpoValidacionHistDetSolicitudCotizacion(t *testing.T) map[string]interfa
 		RegistroActual:           true,
 		TipoRegistro:             "Prueba",
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	})
 }
 

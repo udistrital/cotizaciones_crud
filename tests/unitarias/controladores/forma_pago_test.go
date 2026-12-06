@@ -23,7 +23,7 @@ func ejemploFormaPago() *models.FormaPago {
 		Condicion:                "Prueba",
 		PorcentajePago:           1.5,
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	}
 }
 
@@ -36,8 +36,10 @@ func cuerpoFormaPago(t *testing.T) map[string]interface{} {
 func TestPostFormaPagoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoFormaPago(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaFormaPago, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -45,8 +47,10 @@ func TestPostFormaPagoOpcionalesOmitidos(t *testing.T) {
 func TestPostFormaPagoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoFormaPago(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaFormaPago, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -55,6 +59,7 @@ func TestPostFormaPagoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploFormaPago()
 	helpers.ProbarPostOpcionales(t, rutaFormaPago, cuerpoFormaPago(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -62,6 +67,7 @@ func TestPostFormaPagoOpcionalesConValor(t *testing.T) {
 func TestGetFormaPagoOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaFormaPago, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -70,6 +76,7 @@ func TestGetFormaPagoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploFormaPago()
 	helpers.ProbarGetOpcionales(t, rutaFormaPago, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -79,8 +86,10 @@ func TestGetFormaPagoOpcionalesConValor(t *testing.T) {
 func TestPutFormaPagoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoFormaPago(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaFormaPago, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -88,8 +97,10 @@ func TestPutFormaPagoOpcionalesOmitidos(t *testing.T) {
 func TestPutFormaPagoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoFormaPago(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaFormaPago, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -98,5 +109,6 @@ func TestPutFormaPagoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploFormaPago()
 	helpers.ProbarPutOpcionales(t, rutaFormaPago, cuerpoFormaPago(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

@@ -24,7 +24,7 @@ func cuerpoValidacionSolicitudCotizacionObservacionProveedorRespuesta(t *testing
 		Texto:                 "Prueba",
 		RespuestaAId:          &models.SolicitudCotizacionObservacionProveedorRespuesta{Id: 1},
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	})
 }
 

@@ -21,7 +21,7 @@ func ejemploDocumento() *models.Documento {
 		TipoDocumentoId:       1,
 		Enlace:                "Prueba",
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	}
 }
 
@@ -34,8 +34,10 @@ func cuerpoDocumento(t *testing.T) map[string]interface{} {
 func TestPostDocumentoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDocumento(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -43,8 +45,10 @@ func TestPostDocumentoOpcionalesOmitidos(t *testing.T) {
 func TestPostDocumentoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDocumento(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -53,6 +57,7 @@ func TestPostDocumentoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDocumento()
 	helpers.ProbarPostOpcionales(t, rutaDocumento, cuerpoDocumento(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -60,6 +65,7 @@ func TestPostDocumentoOpcionalesConValor(t *testing.T) {
 func TestGetDocumentoOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaDocumento, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -68,6 +74,7 @@ func TestGetDocumentoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDocumento()
 	helpers.ProbarGetOpcionales(t, rutaDocumento, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -77,8 +84,10 @@ func TestGetDocumentoOpcionalesConValor(t *testing.T) {
 func TestPutDocumentoOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDocumento(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -86,8 +95,10 @@ func TestPutDocumentoOpcionalesOmitidos(t *testing.T) {
 func TestPutDocumentoOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDocumento(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaDocumento, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -96,5 +107,6 @@ func TestPutDocumentoOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDocumento()
 	helpers.ProbarPutOpcionales(t, rutaDocumento, cuerpoDocumento(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

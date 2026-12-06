@@ -22,7 +22,7 @@ func TestSolicitudCotizacionObservacionProveedorTexto(t *testing.T) {
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
 			t.Fatal("No se pudo agregar SolicitudCotizacionObservacionProveedor:", err)
@@ -36,7 +36,7 @@ func TestSolicitudCotizacionObservacionProveedorTexto(t *testing.T) {
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			Texto:                             nil,
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
@@ -52,7 +52,7 @@ func TestSolicitudCotizacionObservacionProveedorTexto(t *testing.T) {
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Texto)
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
@@ -96,7 +96,7 @@ func TestSolicitudCotizacionObservacionProveedorTextoUpdate(t *testing.T) {
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
 			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
@@ -112,7 +112,7 @@ func TestSolicitudCotizacionObservacionProveedorTextoUpdate(t *testing.T) {
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			Texto:                             nil,
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
@@ -130,7 +130,7 @@ func TestSolicitudCotizacionObservacionProveedorTextoUpdate(t *testing.T) {
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Texto)
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
@@ -149,7 +149,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitante(t *testing
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
 			t.Fatal("No se pudo agregar SolicitudCotizacionObservacionProveedor:", err)
@@ -163,7 +163,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitante(t *testing
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			FechaVistoSolicitante:             nil,
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
@@ -179,7 +179,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitante(t *testing
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.FechaVistoSolicitante)
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
@@ -223,7 +223,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitanteUpdate(t *t
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
 			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
@@ -239,7 +239,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitanteUpdate(t *t
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			FechaVistoSolicitante:             nil,
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
@@ -257,7 +257,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitanteUpdate(t *t
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.FechaVistoSolicitante)
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
@@ -276,7 +276,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionId(t *testing.T) 
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
 			t.Fatal("No se pudo agregar SolicitudCotizacionObservacionProveedor:", err)
@@ -290,7 +290,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionId(t *testing.T) 
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			UsuarioCreacionId:                 nil,
 		}
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
@@ -306,7 +306,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionId(t *testing.T) 
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
@@ -350,7 +350,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
 			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
@@ -366,7 +366,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			UsuarioCreacionId:                 nil,
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
@@ -383,7 +383,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			UsuarioCreacionId:                 helpers.Ptr(7),
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
@@ -400,12 +400,139 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
-			UsuarioModificacionId:             1,
+			UsuarioModificacionId:             helpers.Ptr(1),
 			UsuarioCreacionId:                 helpers.Ptr(9),
 		}
 		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
 			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
 		}
 		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+}
+
+// TestSolicitudCotizacionObservacionProveedorUsuarioModificacionId verifica el valor de usuario_modificacion_id en el INSERT para
+// los tres casos del campo UsuarioModificacionId.
+func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+		}
+		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
+			t.Fatal("No se pudo agregar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             nil,
+		}
+		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
+			t.Fatal("No se pudo agregar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if _, err := models.AddSolicitudCotizacionObservacionProveedor(m); err != nil {
+			t.Fatal("No se pudo agregar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
+	})
+}
+
+// TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdGet verifica la lectura de usuario_modificacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": nil})
+		v, err := models.GetSolicitudCotizacionObservacionProveedorById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", nil, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": esperado})
+		v, err := models.GetSolicitudCotizacionObservacionProveedorById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", esperado, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+}
+
+// TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdUpdate verifica el valor de usuario_modificacion_id en el UPDATE
+// para los tres casos del campo UsuarioModificacionId.
+func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Id:                                1,
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+		}
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Id:                                1,
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             nil,
+		}
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.SolicitudCotizacionObservacionProveedor{
+			Id:                                1,
+			Texto:                             helpers.Ptr("Prueba"),
+			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			VistoSolicitante:                  true,
+			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
+			UsuarioCreacionId:                 helpers.Ptr(1),
+			UsuarioModificacionId:             helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if err := models.UpdateSolicitudCotizacionObservacionProveedorById(m); err != nil {
+			t.Fatal("No se pudo actualizar SolicitudCotizacionObservacionProveedor:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
 	})
 }

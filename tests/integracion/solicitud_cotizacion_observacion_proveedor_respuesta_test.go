@@ -139,3 +139,33 @@ func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdOpcion
 	}
 	t.Log("TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioModificacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioModificacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostSolicitudCotizacionObservacionProveedorRespuesta(t)
+	delete(cuerpo, "UsuarioModificacionId")
+	id := helpers.CrearPorPost(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, tablaSolicitudCotizacionObservacionProveedorRespuesta, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al omitirlo y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaSolicitudCotizacionObservacionProveedorRespuesta, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al omitir UsuarioModificacionId y se obtuvo", valor)
+	}
+	t.Log("TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioModificacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioModificacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostSolicitudCotizacionObservacionProveedorRespuesta(t)
+	cuerpo["UsuarioModificacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, tablaSolicitudCotizacionObservacionProveedorRespuesta, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaSolicitudCotizacionObservacionProveedorRespuesta, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al enviar null y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaSolicitudCotizacionObservacionProveedorRespuesta, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestSolicitudCotizacionObservacionProveedorRespuestaUsuarioModificacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

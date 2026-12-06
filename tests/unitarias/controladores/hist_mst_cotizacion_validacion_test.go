@@ -32,7 +32,7 @@ func cuerpoValidacionHistMstCotizacion(t *testing.T) map[string]interface{} {
 		RegistroActual:        true,
 		AnteriorId:            &models.HistMstCotizacion{Id: 1},
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	})
 }
 

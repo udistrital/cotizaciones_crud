@@ -22,7 +22,7 @@ func ejemploNotificacion() *models.Notificacion {
 		TerceroNotificaId:     1,
 		EstadoEnvioId:         1,
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	}
 }
 
@@ -35,8 +35,10 @@ func cuerpoNotificacion(t *testing.T) map[string]interface{} {
 func TestPostNotificacionOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoNotificacion(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaNotificacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -44,8 +46,10 @@ func TestPostNotificacionOpcionalesOmitidos(t *testing.T) {
 func TestPostNotificacionOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoNotificacion(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaNotificacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -54,6 +58,7 @@ func TestPostNotificacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploNotificacion()
 	helpers.ProbarPostOpcionales(t, rutaNotificacion, cuerpoNotificacion(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -61,6 +66,7 @@ func TestPostNotificacionOpcionalesConValor(t *testing.T) {
 func TestGetNotificacionOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaNotificacion, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -69,6 +75,7 @@ func TestGetNotificacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploNotificacion()
 	helpers.ProbarGetOpcionales(t, rutaNotificacion, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -78,8 +85,10 @@ func TestGetNotificacionOpcionalesConValor(t *testing.T) {
 func TestPutNotificacionOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoNotificacion(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaNotificacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -87,8 +96,10 @@ func TestPutNotificacionOpcionalesOmitidos(t *testing.T) {
 func TestPutNotificacionOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoNotificacion(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaNotificacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -97,5 +108,6 @@ func TestPutNotificacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploNotificacion()
 	helpers.ProbarPutOpcionales(t, rutaNotificacion, cuerpoNotificacion(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

@@ -20,7 +20,7 @@ func ejemploMstCotizacion() *models.MstCotizacion {
 	return &models.MstCotizacion{
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
 		UsuarioCreacionId:                 helpers.Ptr(1),
-		UsuarioModificacionId:             1,
+		UsuarioModificacionId:             helpers.Ptr(1),
 	}
 }
 
@@ -33,8 +33,10 @@ func cuerpoMstCotizacion(t *testing.T) map[string]interface{} {
 func TestPostMstCotizacionOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoMstCotizacion(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaMstCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -42,8 +44,10 @@ func TestPostMstCotizacionOpcionalesOmitidos(t *testing.T) {
 func TestPostMstCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoMstCotizacion(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaMstCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -52,6 +56,7 @@ func TestPostMstCotizacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploMstCotizacion()
 	helpers.ProbarPostOpcionales(t, rutaMstCotizacion, cuerpoMstCotizacion(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -59,6 +64,7 @@ func TestPostMstCotizacionOpcionalesConValor(t *testing.T) {
 func TestGetMstCotizacionOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaMstCotizacion, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -67,6 +73,7 @@ func TestGetMstCotizacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploMstCotizacion()
 	helpers.ProbarGetOpcionales(t, rutaMstCotizacion, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -76,8 +83,10 @@ func TestGetMstCotizacionOpcionalesConValor(t *testing.T) {
 func TestPutMstCotizacionOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoMstCotizacion(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaMstCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -85,8 +94,10 @@ func TestPutMstCotizacionOpcionalesOmitidos(t *testing.T) {
 func TestPutMstCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoMstCotizacion(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaMstCotizacion, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -95,5 +106,6 @@ func TestPutMstCotizacionOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploMstCotizacion()
 	helpers.ProbarPutOpcionales(t, rutaMstCotizacion, cuerpoMstCotizacion(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

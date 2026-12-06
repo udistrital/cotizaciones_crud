@@ -24,7 +24,7 @@ func TestCargueMasivoEnlacePlantilla(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
 			t.Fatal("No se pudo agregar CargueMasivo:", err)
@@ -41,7 +41,7 @@ func TestCargueMasivoEnlacePlantilla(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			EnlacePlantilla:              nil,
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -60,7 +60,7 @@ func TestCargueMasivoEnlacePlantilla(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.EnlacePlantilla)
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -107,7 +107,7 @@ func TestCargueMasivoEnlacePlantillaUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
@@ -126,7 +126,7 @@ func TestCargueMasivoEnlacePlantillaUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			EnlacePlantilla:              nil,
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -147,7 +147,7 @@ func TestCargueMasivoEnlacePlantillaUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.EnlacePlantilla)
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -169,7 +169,7 @@ func TestCargueMasivoTotalRegistros(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
 			t.Fatal("No se pudo agregar CargueMasivo:", err)
@@ -186,7 +186,7 @@ func TestCargueMasivoTotalRegistros(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			TotalRegistros:               nil,
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -205,7 +205,7 @@ func TestCargueMasivoTotalRegistros(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.TotalRegistros)
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -252,7 +252,7 @@ func TestCargueMasivoTotalRegistrosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
@@ -271,7 +271,7 @@ func TestCargueMasivoTotalRegistrosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			TotalRegistros:               nil,
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -292,7 +292,7 @@ func TestCargueMasivoTotalRegistrosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.TotalRegistros)
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -314,7 +314,7 @@ func TestCargueMasivoAceptados(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
 			t.Fatal("No se pudo agregar CargueMasivo:", err)
@@ -331,7 +331,7 @@ func TestCargueMasivoAceptados(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			Aceptados:                    nil,
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -350,7 +350,7 @@ func TestCargueMasivoAceptados(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Aceptados)
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -397,7 +397,7 @@ func TestCargueMasivoAceptadosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
@@ -416,7 +416,7 @@ func TestCargueMasivoAceptadosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			Aceptados:                    nil,
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -437,7 +437,7 @@ func TestCargueMasivoAceptadosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Aceptados)
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -459,7 +459,7 @@ func TestCargueMasivoRechazados(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
 			t.Fatal("No se pudo agregar CargueMasivo:", err)
@@ -476,7 +476,7 @@ func TestCargueMasivoRechazados(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			Rechazados:                   nil,
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -495,7 +495,7 @@ func TestCargueMasivoRechazados(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Rechazados)
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -542,7 +542,7 @@ func TestCargueMasivoRechazadosUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
@@ -561,7 +561,7 @@ func TestCargueMasivoRechazadosUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			Rechazados:                   nil,
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -582,7 +582,7 @@ func TestCargueMasivoRechazadosUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Rechazados)
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -604,7 +604,7 @@ func TestCargueMasivoRespuesta(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
 			t.Fatal("No se pudo agregar CargueMasivo:", err)
@@ -621,7 +621,7 @@ func TestCargueMasivoRespuesta(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			Respuesta:                    nil,
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -640,7 +640,7 @@ func TestCargueMasivoRespuesta(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Respuesta)
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -687,7 +687,7 @@ func TestCargueMasivoRespuestaUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
@@ -706,7 +706,7 @@ func TestCargueMasivoRespuestaUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			Respuesta:                    nil,
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -727,7 +727,7 @@ func TestCargueMasivoRespuestaUpdate(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.Respuesta)
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -749,7 +749,7 @@ func TestCargueMasivoUsuarioCreacionId(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
 			t.Fatal("No se pudo agregar CargueMasivo:", err)
@@ -766,7 +766,7 @@ func TestCargueMasivoUsuarioCreacionId(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			UsuarioCreacionId:            nil,
 		}
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -785,7 +785,7 @@ func TestCargueMasivoUsuarioCreacionId(t *testing.T) {
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 			UsuarioCreacionId:            helpers.Ptr(1),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		esperado := helpers.Desreferenciar(m.UsuarioCreacionId)
 		if _, err := models.AddCargueMasivo(m); err != nil {
@@ -832,7 +832,7 @@ func TestCargueMasivoUsuarioCreacionIdUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
@@ -851,7 +851,7 @@ func TestCargueMasivoUsuarioCreacionIdUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			UsuarioCreacionId:            nil,
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -871,7 +871,7 @@ func TestCargueMasivoUsuarioCreacionIdUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			UsuarioCreacionId:            helpers.Ptr(7),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
@@ -891,12 +891,157 @@ func TestCargueMasivoUsuarioCreacionIdUpdate(t *testing.T) {
 			Aceptados:                    helpers.Ptr(1),
 			Rechazados:                   helpers.Ptr(1),
 			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
-			UsuarioModificacionId:        1,
+			UsuarioModificacionId:        helpers.Ptr(1),
 			UsuarioCreacionId:            helpers.Ptr(9),
 		}
 		if err := models.UpdateCargueMasivoById(m); err != nil {
 			t.Fatal("No se pudo actualizar CargueMasivo:", err)
 		}
 		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+}
+
+// TestCargueMasivoUsuarioModificacionId verifica el valor de usuario_modificacion_id en el INSERT para
+// los tres casos del campo UsuarioModificacionId.
+func TestCargueMasivoUsuarioModificacionId(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.CargueMasivo{
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+		}
+		if _, err := models.AddCargueMasivo(m); err != nil {
+			t.Fatal("No se pudo agregar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.CargueMasivo{
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+			UsuarioModificacionId:        nil,
+		}
+		if _, err := models.AddCargueMasivo(m); err != nil {
+			t.Fatal("No se pudo agregar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.CargueMasivo{
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+			UsuarioModificacionId:        helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if _, err := models.AddCargueMasivo(m); err != nil {
+			t.Fatal("No se pudo agregar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
+	})
+}
+
+// TestCargueMasivoUsuarioModificacionIdGet verifica la lectura de usuario_modificacion_id: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestCargueMasivoUsuarioModificacionIdGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": nil})
+		v, err := models.GetCargueMasivoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar CargueMasivo:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", nil, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr(1))
+		helpers.DefinirFila(map[string]interface{}{"usuario_modificacion_id": esperado})
+		v, err := models.GetCargueMasivoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar CargueMasivo:", err)
+		}
+		helpers.VerificarValorLeido(t, "UsuarioModificacionId", esperado, helpers.Desreferenciar(v.UsuarioModificacionId))
+	})
+}
+
+// TestCargueMasivoUsuarioModificacionIdUpdate verifica el valor de usuario_modificacion_id en el UPDATE
+// para los tres casos del campo UsuarioModificacionId.
+func TestCargueMasivoUsuarioModificacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.CargueMasivo{
+			Id:                           1,
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+		}
+		if err := models.UpdateCargueMasivoById(m); err != nil {
+			t.Fatal("No se pudo actualizar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.CargueMasivo{
+			Id:                           1,
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+			UsuarioModificacionId:        nil,
+		}
+		if err := models.UpdateCargueMasivoById(m); err != nil {
+			t.Fatal("No se pudo actualizar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.CargueMasivo{
+			Id:                           1,
+			HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: 1},
+			EnlacePlantilla:              helpers.Ptr("Prueba"),
+			CargadoPorTerceroId:          1,
+			TotalRegistros:               helpers.Ptr(1),
+			Aceptados:                    helpers.Ptr(1),
+			Rechazados:                   helpers.Ptr(1),
+			Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
+			UsuarioCreacionId:            helpers.Ptr(1),
+			UsuarioModificacionId:        helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.UsuarioModificacionId)
+		if err := models.UpdateCargueMasivoById(m); err != nil {
+			t.Fatal("No se pudo actualizar CargueMasivo:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", esperado)
 	})
 }
