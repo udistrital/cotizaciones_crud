@@ -77,6 +77,17 @@ func LlamarSinPanico(t *testing.T, f func() error) error {
 	return err
 }
 
+// VerificarErrorFiltroInvalido comprueba que err envuelva models.ErrFiltroInvalido.
+func VerificarErrorFiltroInvalido(t *testing.T, err error) {
+	t.Helper()
+	if err == nil {
+		t.Fatal("Se esperaba un error de filtro inválido y se obtuvo nil")
+	}
+	if !errors.Is(err, models.ErrFiltroInvalido) {
+		t.Errorf("Se esperaba un error que envuelva ErrFiltroInvalido y se obtuvo: %v", err)
+	}
+}
+
 // VerificarErrorSortInvalido comprueba que err envuelva models.ErrSortInvalido y, si campo
 // no está vacío, que el mensaje lo nombre.
 func VerificarErrorSortInvalido(t *testing.T, err error, campo string) {

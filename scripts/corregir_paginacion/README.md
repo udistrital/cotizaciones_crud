@@ -9,6 +9,7 @@ Aplica al `GetAll` de los controladores la paginación validada (grupo 3 del pla
 |---|---|
 | `controllers/paginacion.go` | Se crea con `parsearPaginacion`, que comparten los controladores. |
 | `controllers/<tabla>.go`, `GetAll` | Reemplaza la lectura directa de `limit` y `offset` por `parsearPaginacion`. Un valor no válido responde 400 en JSON. |
+| `controllers/<tabla>.go`, `@Param limit` y `@Param offset` | Documenta que son enteros no negativos y que `limit=0` significa sin límite. Se aplica también a controladores ya corregidos. |
 
 Reglas:
 

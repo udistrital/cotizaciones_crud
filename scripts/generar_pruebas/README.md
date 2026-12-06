@@ -54,7 +54,7 @@ El generador emite tres capas, cada una en su carpeta, más una capa de helpers 
 | -- | -- | -- | -- |
 | Integración | `tests/integracion` | PostgreSQL real (variables `COTIZACIONES_CRUD_PG*`) | El ciclo CRUD completo de cada controlador contra una base de datos real, incluido el ordenamiento de `GetAll`. |
 | Unitaria de controlador | `tests/unitarias/controladores` | Falsa (en memoria) | El POST/GET/PUT con campos opcionales, incluyendo `UsuarioCreacionId` (inmutable con valor, asignable cuando es null) y la conservación de `Activo` y `UsuarioModificacionId` en el PUT, el ordenamiento y la paginación del `GetAll`, la auditoría del PUT, el rechazo de un Id de ruta no numérico y de los campos obligatorios ausentes de cada controlador, sin servidor de base de datos. |
-| Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, y el SQL y los errores del ordenamiento de `GetAll<E>`. |
+| Unitaria de modelo | `tests/unitarias/modelos` | Falsa (en memoria) | El SQL que `models.Add`/`Update`/`Get` envía y lee para cada campo opcional, el SQL y los errores del ordenamiento de `GetAll<E>`, y los filtros de `GetAll<E>` (`|`, escape y campo inexistente). |
 | Helpers | `tests/helpers` | — | Utilidades compartidas por todas las capas. |
 
 Cada carpeta recibe un `main_gen_test.go` con su `TestMain`:
@@ -377,6 +377,42 @@ Generadas en `scripts/generar_pruebas/auditoria.go`. Verifican los grupos 1 y 2 
 | `Test<E>AuditoriaConservadaIntegracion` | Tras un PUT sin `Activo` ni `UsuarioModificacionId`, la base conserva ambos valores. |
 
 Las entidades con llave foránea a sí mismas (por ejemplo `solicitud_cotizacion_observacion_proveedor_respuesta.respuesta_a_id`) no tienen prueba de expansión de la FK ni de creación de la FK relacionada. El generador deja la FK en `nil` y registra una advertencia si la columna es NOT NULL.
+
+## Pruebas de filtros (`GetAll`)
+
+Generadas en `scripts/generar_pruebas/filtros.go`. Verifican el grupo 4 del plan: un campo de
+`query` que no existe responde 400 sin consultar la base (D4); `Id__in` y `__icontains` aceptan
+varios valores separados por `|` (C5, C6); `\|` es un `|` literal (D5); y un valor sin `|`
+produce la misma condición que antes.
+
+Las pruebas de OR y de escape usan el primer campo de texto de la entidad. Si la entidad no
+tiene campo de texto (por ejemplo `MstSolicitudCotizacion`), esas dos pruebas no se generan.
+
+### Unitaria de modelo — `tests/unitarias/modelos/<entidad>_filtros_test.go`
+
+| Prueba | Entrada | Salida esperada |
+| -- | -- | -- |
+| `Test<E>GetAllFiltroInexistente` | `CampoInexistente=1`. | Error que envuelve `ErrFiltroInvalido`; sin consulta. |
+| `Test<E>GetAllFiltroSinPipe` | `Id=1`. | SQL con `WHERE T0."id" = $1`; un argumento. |
+| `Test<E>GetAllFiltroIn` | `Id__in=1\|2`. | SQL con `IN (`; dos argumentos. |
+| `Test<E>GetAllFiltroOr` | `<Texto>__icontains=verif\|hola`. | SQL con ` OR `; dos argumentos. |
+| `Test<E>GetAllFiltroEscape` | `<Texto>__icontains=a\|b`. | Un argumento: `%a\|b%`. |
+| `Test<E>GetAllFiltroAnd` | `Id=1` y `<Texto>__icontains=x`. | SQL con ` AND `. |
+
+### Unitaria de controlador — `tests/unitarias/controladores/<entidad>_filtros_test.go`
+
+| Prueba | Entrada | Salida esperada |
+| -- | -- | -- |
+| `Test<E>GetAllFiltroInexistente400` | `?query=CampoInexistente:1`. | 400 institucional; sin consulta. |
+| `Test<E>SwaggerFiltros` | Lee el controlador. | El comentario `@Param query` indica la sintaxis de los valores separados por barra vertical y del escape de barra vertical. |
+
+### Integración — `tests/integracion/<entidad>_filtros_test.go`
+
+| Prueba | Salida esperada |
+| -- | -- |
+| `Test<E>GetAllFiltroInexistente400Integracion` | 400 con la base real. |
+| `Test<E>GetAllFiltroInIntegracion` | `Id__in` con el Id creado y `IdInexistente` devuelve el registro creado. |
+| `Test<E>GetAllFiltroIcontainsOrIntegracion` | Solo si hay campo de texto: `__icontains` con varios valores devuelve el registro creado. |
 
 ## Resumen del flujo
 

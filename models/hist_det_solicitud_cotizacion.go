@@ -3,7 +3,6 @@ package models
 import (
 	"fmt"
 	"reflect"
-	"strings"
 	"time"
 
 	"github.com/beego/beego/v2/client/orm"
@@ -62,16 +61,13 @@ func GetAllHistDetSolicitudCotizacion(query map[string]string, fields []string, 
 	offset int64, limit int64) (ml []interface{}, total int64, err error) {
 	o := orm.NewOrm()
 	qs := o.QueryTable(new(HistDetSolicitudCotizacion)).RelatedSel()
-	// query k=v
-	for k, v := range query {
-		// rewrite dot-notation to Object__Attribute
-		k = strings.Replace(k, ".", "__", -1)
-		if strings.Contains(k, "isnull") {
-			qs = qs.Filter(k, (v == "true" || v == "1"))
-		} else {
-			qs = qs.Filter(k, v)
-		}
+	// query k=v: los nombres de campo se validan contra el modelo (ErrFiltroInvalido) y los
+	// valores con | se separan en construirCondicion
+	cond, err := construirCondicion(reflect.TypeOf(HistDetSolicitudCotizacion{}), query)
+	if err != nil {
+		return nil, 0, err
 	}
+	qs = qs.SetCond(cond)
 	// order by: sortby sin order se ordena ascendente; los campos inválidos y el order
 	// incorrecto se rechazan con ErrSortInvalido antes de consultar la base de datos
 	sortFields, err := construirOrden(reflect.TypeOf(HistDetSolicitudCotizacion{}), sortby, order)

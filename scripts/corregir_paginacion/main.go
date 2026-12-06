@@ -44,8 +44,12 @@ const (
 		"\t\tc.ServeJSON()\n" +
 		"\t\treturn\n" +
 		"\t}\n"
-	archivoPaginacion   = "paginacion.go"
-	contenidoPaginacion = `package controllers
+	paramLimitOriginal   = "// @Param\tlimit\tquery\tstring\tfalse\t\"Limit the size of result set. Must be an integer\""
+	paramLimitCorregido  = "// @Param\tlimit\tquery\tstring\tfalse\t\"Limit the size of result set. Must be a non-negative integer; 0 means no limit\""
+	paramOffsetOriginal  = "// @Param\toffset\tquery\tstring\tfalse\t\"Start position of result set. Must be an integer\""
+	paramOffsetCorregido = "// @Param\toffset\tquery\tstring\tfalse\t\"Start position of result set. Must be a non-negative integer\""
+	archivoPaginacion    = "paginacion.go"
+	contenidoPaginacion  = `package controllers
 
 import (
 	"errors"
@@ -85,9 +89,18 @@ func parsearPaginacion(c *beego.Controller) (limit, offset int64, err error) {
 `
 )
 
-// corregirControlador reemplaza la lectura directa de limit y offset por parsearPaginacion.
-// Devuelve el código transformado y si el GetAll tiene la forma que se reconoce.
+// corregirControlador aplica la paginación validada y la documentación Swagger de limit y
+// offset. Devuelve el código transformado y si el GetAll tiene la forma que se reconoce.
 func corregirControlador(src string) (string, bool) {
+	nuevo, reconocido := aplicarPaginacion(src)
+	if !reconocido {
+		return src, false
+	}
+	return aplicarDocumentacion(nuevo), true
+}
+
+// aplicarPaginacion reemplaza la lectura directa de limit y offset por parsearPaginacion.
+func aplicarPaginacion(src string) (string, bool) {
 	if strings.Contains(src, marcaAplicado) || !strings.Contains(src, "GetInt64(\"limit\")") {
 		return src, true
 	}
@@ -96,6 +109,14 @@ func corregirControlador(src string) (string, bool) {
 	}
 	src = strings.Replace(src, declaracionesBeego, "", 1)
 	return strings.Replace(src, bloqueBeego, bloqueCorregido, 1), true
+}
+
+// aplicarDocumentacion indica en @Param limit y offset que los valores son enteros no
+// negativos, y que limit=0 significa sin límite. Si la documentación ya está corregida, no
+// cambia nada.
+func aplicarDocumentacion(src string) string {
+	src = strings.Replace(src, paramLimitOriginal, paramLimitCorregido, 1)
+	return strings.Replace(src, paramOffsetOriginal, paramOffsetCorregido, 1)
 }
 
 // corregirRaiz aplica el script a los controladores de raiz y crea paginacion.go si no

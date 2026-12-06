@@ -70,7 +70,10 @@ func generarCapas(lista []*Entidad) error {
 	if err := generarAuditoria(lista); err != nil {
 		return err
 	}
-	return generarPaginacion(lista)
+	if err := generarPaginacion(lista); err != nil {
+		return err
+	}
+	return generarFiltros(lista)
 }
 
 // importesMain son los imports del TestMain. Con controladores también se

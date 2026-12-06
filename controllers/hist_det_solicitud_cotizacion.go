@@ -109,12 +109,12 @@ func (c *HistDetSolicitudCotizacionController) GetOne() {
 // GetAll ...
 // @Title Get All
 // @Description get HistDetSolicitudCotizacion
-// @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ..."
+// @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2 o campo__icontains:a|b. Un | literal se escribe \|"
 // @Param	fields	query	string	false	"Fields returned. e.g. col1,col2 ..."
 // @Param	sortby	query	string	false	"Sorted-by fields. e.g. col1,col2 ..."
 // @Param	order	query	string	false	"Order corresponding to each sortby field, if single value, apply to all sortby fields. e.g. desc,asc ..."
-// @Param	limit	query	string	false	"Limit the size of result set. Must be an integer"
-// @Param	offset	query	string	false	"Start position of result set. Must be an integer"
+// @Param	limit	query	string	false	"Limit the size of result set. Must be a non-negative integer; 0 means no limit"
+// @Param	offset	query	string	false	"Start position of result set. Must be a non-negative integer"
 // @Success 200 {object} models.HistDetSolicitudCotizacion
 // @Failure 404 not found resource
 // @router / [get]
@@ -163,8 +163,8 @@ func (c *HistDetSolicitudCotizacionController) GetAll() {
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
 		abortarSiBaseNoDisponible(&c.Controller, "GetAll", err)
-		if errors.Is(err, models.ErrSortInvalido) {
-			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby or order parameter"
+		if errors.Is(err, models.ErrSortInvalido) || errors.Is(err, models.ErrFiltroInvalido) {
+			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby, order or query parameter"
 			c.Abort("400")
 		} else {
 			c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
