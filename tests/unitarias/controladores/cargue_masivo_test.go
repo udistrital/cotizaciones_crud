@@ -26,7 +26,7 @@ func ejemploCargueMasivo() *models.CargueMasivo {
 		Rechazados:                   helpers.Ptr(1),
 		Respuesta:                    helpers.Ptr("{\"prueba\": true}"),
 		UsuarioCreacionId:            helpers.Ptr(1),
-		UsuarioModificacionId:        1,
+		UsuarioModificacionId:        helpers.Ptr(1),
 	}
 }
 
@@ -44,6 +44,7 @@ func TestPostCargueMasivoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Rechazados")
 	delete(cuerpo, "Respuesta")
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
 		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
 		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
@@ -51,6 +52,7 @@ func TestPostCargueMasivoOpcionalesOmitidos(t *testing.T) {
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -63,6 +65,7 @@ func TestPostCargueMasivoOpcionalesNull(t *testing.T) {
 	cuerpo["Rechazados"] = nil
 	cuerpo["Respuesta"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
 		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
 		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
@@ -70,6 +73,7 @@ func TestPostCargueMasivoOpcionalesNull(t *testing.T) {
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -83,6 +87,7 @@ func TestPostCargueMasivoOpcionalesConValor(t *testing.T) {
 		{Campo: "Rechazados", Columna: "rechazados", Valor: helpers.Desreferenciar(ejemplo.Rechazados)},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: helpers.Desreferenciar(ejemplo.Respuesta)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -95,6 +100,7 @@ func TestGetCargueMasivoOpcionalesNull(t *testing.T) {
 		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -108,6 +114,7 @@ func TestGetCargueMasivoOpcionalesConValor(t *testing.T) {
 		{Campo: "Rechazados", Columna: "rechazados", Valor: helpers.Desreferenciar(ejemplo.Rechazados)},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: helpers.Desreferenciar(ejemplo.Respuesta)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -122,13 +129,15 @@ func TestPutCargueMasivoOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "Rechazados")
 	delete(cuerpo, "Respuesta")
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
-		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
-		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
-		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
-		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
-		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil, NoEnviada: false},
+		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil, NoEnviada: false},
+		{Campo: "Aceptados", Columna: "aceptados", Valor: nil, NoEnviada: false},
+		{Campo: "Rechazados", Columna: "rechazados", Valor: nil, NoEnviada: false},
+		{Campo: "Respuesta", Columna: "respuesta", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -141,13 +150,15 @@ func TestPutCargueMasivoOpcionalesNull(t *testing.T) {
 	cuerpo["Rechazados"] = nil
 	cuerpo["Respuesta"] = nil
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaCargueMasivo, cuerpo, []helpers.CampoOpcional{
-		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil},
-		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil},
-		{Campo: "Aceptados", Columna: "aceptados", Valor: nil},
-		{Campo: "Rechazados", Columna: "rechazados", Valor: nil},
-		{Campo: "Respuesta", Columna: "respuesta", Valor: nil},
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "EnlacePlantilla", Columna: "enlace_plantilla", Valor: nil, NoEnviada: false},
+		{Campo: "TotalRegistros", Columna: "total_registros", Valor: nil, NoEnviada: false},
+		{Campo: "Aceptados", Columna: "aceptados", Valor: nil, NoEnviada: false},
+		{Campo: "Rechazados", Columna: "rechazados", Valor: nil, NoEnviada: false},
+		{Campo: "Respuesta", Columna: "respuesta", Valor: nil, NoEnviada: false},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -161,5 +172,6 @@ func TestPutCargueMasivoOpcionalesConValor(t *testing.T) {
 		{Campo: "Rechazados", Columna: "rechazados", Valor: helpers.Desreferenciar(ejemplo.Rechazados)},
 		{Campo: "Respuesta", Columna: "respuesta", Valor: helpers.Desreferenciar(ejemplo.Respuesta)},
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

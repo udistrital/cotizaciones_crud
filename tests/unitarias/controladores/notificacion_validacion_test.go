@@ -24,7 +24,7 @@ func cuerpoValidacionNotificacion(t *testing.T) map[string]interface{} {
 		TerceroNotificaId:     1,
 		EstadoEnvioId:         1,
 		UsuarioCreacionId:     helpers.Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: helpers.Ptr(1),
 	})
 }
 

@@ -26,7 +26,7 @@ func cuerpoValidacionSolicitudCotizacionObservacionProveedor(t *testing.T) map[s
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		UsuarioCreacionId:                 helpers.Ptr(1),
-		UsuarioModificacionId:             1,
+		UsuarioModificacionId:             helpers.Ptr(1),
 	})
 }
 

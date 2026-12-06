@@ -21,7 +21,7 @@ func ejemploSolicitudCotizacionActividadEconomica() *models.SolicitudCotizacionA
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		ActividadEconomicaId:     1,
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	}
 }
 
@@ -34,8 +34,10 @@ func cuerpoSolicitudCotizacionActividadEconomica(t *testing.T) map[string]interf
 func TestPostSolicitudCotizacionActividadEconomicaOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionActividadEconomica(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -43,8 +45,10 @@ func TestPostSolicitudCotizacionActividadEconomicaOpcionalesOmitidos(t *testing.
 func TestPostSolicitudCotizacionActividadEconomicaOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionActividadEconomica(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -53,6 +57,7 @@ func TestPostSolicitudCotizacionActividadEconomicaOpcionalesConValor(t *testing.
 	ejemplo := ejemploSolicitudCotizacionActividadEconomica()
 	helpers.ProbarPostOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpoSolicitudCotizacionActividadEconomica(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -60,6 +65,7 @@ func TestPostSolicitudCotizacionActividadEconomicaOpcionalesConValor(t *testing.
 func TestGetSolicitudCotizacionActividadEconomicaOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaSolicitudCotizacionActividadEconomica, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -68,6 +74,7 @@ func TestGetSolicitudCotizacionActividadEconomicaOpcionalesConValor(t *testing.T
 	ejemplo := ejemploSolicitudCotizacionActividadEconomica()
 	helpers.ProbarGetOpcionales(t, rutaSolicitudCotizacionActividadEconomica, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -77,8 +84,10 @@ func TestGetSolicitudCotizacionActividadEconomicaOpcionalesConValor(t *testing.T
 func TestPutSolicitudCotizacionActividadEconomicaOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionActividadEconomica(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -86,8 +95,10 @@ func TestPutSolicitudCotizacionActividadEconomicaOpcionalesOmitidos(t *testing.T
 func TestPutSolicitudCotizacionActividadEconomicaOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoSolicitudCotizacionActividadEconomica(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -96,5 +107,6 @@ func TestPutSolicitudCotizacionActividadEconomicaOpcionalesConValor(t *testing.T
 	ejemplo := ejemploSolicitudCotizacionActividadEconomica()
 	helpers.ProbarPutOpcionales(t, rutaSolicitudCotizacionActividadEconomica, cuerpoSolicitudCotizacionActividadEconomica(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

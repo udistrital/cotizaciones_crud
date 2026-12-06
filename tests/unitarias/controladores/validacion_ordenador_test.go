@@ -21,7 +21,7 @@ func ejemploValidacionOrdenador() *models.ValidacionOrdenador {
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		Observaciones:            "Prueba",
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	}
 }
 
@@ -34,8 +34,10 @@ func cuerpoValidacionOrdenador(t *testing.T) map[string]interface{} {
 func TestPostValidacionOrdenadorOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoValidacionOrdenador(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaValidacionOrdenador, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -43,8 +45,10 @@ func TestPostValidacionOrdenadorOpcionalesOmitidos(t *testing.T) {
 func TestPostValidacionOrdenadorOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoValidacionOrdenador(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaValidacionOrdenador, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -53,6 +57,7 @@ func TestPostValidacionOrdenadorOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploValidacionOrdenador()
 	helpers.ProbarPostOpcionales(t, rutaValidacionOrdenador, cuerpoValidacionOrdenador(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -60,6 +65,7 @@ func TestPostValidacionOrdenadorOpcionalesConValor(t *testing.T) {
 func TestGetValidacionOrdenadorOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaValidacionOrdenador, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -68,6 +74,7 @@ func TestGetValidacionOrdenadorOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploValidacionOrdenador()
 	helpers.ProbarGetOpcionales(t, rutaValidacionOrdenador, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -77,8 +84,10 @@ func TestGetValidacionOrdenadorOpcionalesConValor(t *testing.T) {
 func TestPutValidacionOrdenadorOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoValidacionOrdenador(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaValidacionOrdenador, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -86,8 +95,10 @@ func TestPutValidacionOrdenadorOpcionalesOmitidos(t *testing.T) {
 func TestPutValidacionOrdenadorOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoValidacionOrdenador(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaValidacionOrdenador, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -96,5 +107,6 @@ func TestPutValidacionOrdenadorOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploValidacionOrdenador()
 	helpers.ProbarPutOpcionales(t, rutaValidacionOrdenador, cuerpoValidacionOrdenador(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

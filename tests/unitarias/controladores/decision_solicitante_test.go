@@ -22,7 +22,7 @@ func ejemploDecisionSolicitante() *models.DecisionSolicitante {
 		MensajeAProveedor:                 "Prueba",
 		ResultadoId:                       1,
 		UsuarioCreacionId:                 helpers.Ptr(1),
-		UsuarioModificacionId:             1,
+		UsuarioModificacionId:             helpers.Ptr(1),
 	}
 }
 
@@ -35,8 +35,10 @@ func cuerpoDecisionSolicitante(t *testing.T) map[string]interface{} {
 func TestPostDecisionSolicitanteOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDecisionSolicitante(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPostOpcionales(t, rutaDecisionSolicitante, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -44,8 +46,10 @@ func TestPostDecisionSolicitanteOpcionalesOmitidos(t *testing.T) {
 func TestPostDecisionSolicitanteOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDecisionSolicitante(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPostOpcionales(t, rutaDecisionSolicitante, cuerpo, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -54,6 +58,7 @@ func TestPostDecisionSolicitanteOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDecisionSolicitante()
 	helpers.ProbarPostOpcionales(t, rutaDecisionSolicitante, cuerpoDecisionSolicitante(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -61,6 +66,7 @@ func TestPostDecisionSolicitanteOpcionalesConValor(t *testing.T) {
 func TestGetDecisionSolicitanteOpcionalesNull(t *testing.T) {
 	helpers.ProbarGetOpcionales(t, rutaDecisionSolicitante, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil},
 	})
 }
 
@@ -69,6 +75,7 @@ func TestGetDecisionSolicitanteOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDecisionSolicitante()
 	helpers.ProbarGetOpcionales(t, rutaDecisionSolicitante, []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }
 
@@ -78,8 +85,10 @@ func TestGetDecisionSolicitanteOpcionalesConValor(t *testing.T) {
 func TestPutDecisionSolicitanteOpcionalesOmitidos(t *testing.T) {
 	cuerpo := cuerpoDecisionSolicitante(t)
 	delete(cuerpo, "UsuarioCreacionId")
+	delete(cuerpo, "UsuarioModificacionId")
 	helpers.ProbarPutOpcionales(t, rutaDecisionSolicitante, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -87,8 +96,10 @@ func TestPutDecisionSolicitanteOpcionalesOmitidos(t *testing.T) {
 func TestPutDecisionSolicitanteOpcionalesNull(t *testing.T) {
 	cuerpo := cuerpoDecisionSolicitante(t)
 	cuerpo["UsuarioCreacionId"] = nil
+	cuerpo["UsuarioModificacionId"] = nil
 	helpers.ProbarPutOpcionales(t, rutaDecisionSolicitante, cuerpo, []helpers.CampoOpcional{
-		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil},
+		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: nil, NoEnviada: true},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: nil, NoEnviada: false},
 	})
 }
 
@@ -97,5 +108,6 @@ func TestPutDecisionSolicitanteOpcionalesConValor(t *testing.T) {
 	ejemplo := ejemploDecisionSolicitante()
 	helpers.ProbarPutOpcionales(t, rutaDecisionSolicitante, cuerpoDecisionSolicitante(t), []helpers.CampoOpcional{
 		{Campo: "UsuarioCreacionId", Columna: "usuario_creacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioCreacionId)},
+		{Campo: "UsuarioModificacionId", Columna: "usuario_modificacion_id", Valor: helpers.Desreferenciar(ejemplo.UsuarioModificacionId)},
 	})
 }

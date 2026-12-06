@@ -365,6 +365,7 @@ func (r *Respuesta) TotalLista(t *testing.T) int {
 const fuenteVerificaciones = `package helpers
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -550,6 +551,15 @@ func soloIdAnidados(m map[string]interface{}) map[string]interface{} {
 // usuario_creacion_id (aunque el cliente envíe otro valor), conserva
 // fecha_creacion tras dos actualizaciones, actualiza fecha_modificacion, responde 400 ante
 // Id distinto o JSON inválido y 404 ante un Id inexistente o no numérico.
+// normalizarJSON devuelve el valor tal como lo decodifica JSON, para compararlo con las
+// filas leídas de la base de datos (los números llegan como float64).
+func normalizarJSON(valor interface{}) interface{} {
+	b, _ := json.Marshal(valor)
+	var n interface{}
+	_ = json.Unmarshal(b, &n)
+	return n
+}
+
 func ProbarPut(t *testing.T, ruta, tabla string, id int, campo string, valor interface{}, columna string) {
 	t.Helper()
 	rutaId := ruta + "/" + strconv.Itoa(id)
@@ -568,8 +578,13 @@ func ProbarPut(t *testing.T, ruta, tabla string, id int, campo string, valor int
 	despues := Fila(t, tabla, id)
 	VerificarIgual(t, "Columna "+columna+" actualizada", fmt.Sprint(despues[columna]), fmt.Sprint(valor))
 	VerificarIgual(t, "fecha_creacion se conserva tras el PUT", despues["fecha_creacion"], antes["fecha_creacion"])
-	VerificarIgual(t, "usuario_creacion_id se actualiza con el valor enviado",
-		fmt.Sprint(despues["usuario_creacion_id"]), fmt.Sprint(cuerpo["UsuarioCreacionId"]))
+	// usuario_creacion_id no cambia si ya tenía valor (D2); si era null, toma el valor enviado (D1)
+	esperadoUsuarioCreacion := antes["usuario_creacion_id"]
+	if esperadoUsuarioCreacion == nil {
+		esperadoUsuarioCreacion = normalizarJSON(cuerpo["UsuarioCreacionId"])
+	}
+	VerificarIgual(t, "usuario_creacion_id: no cambia si tenía valor y toma el enviado si era null",
+		fmt.Sprint(despues["usuario_creacion_id"]), fmt.Sprint(esperadoUsuarioCreacion))
 	if despues["fecha_modificacion"] == nil || despues["fecha_modificacion"] == antes["fecha_modificacion"] {
 		t.Error("Se esperaba fecha_modificacion actualizada y se obtuvo", despues["fecha_modificacion"])
 	}
@@ -811,6 +826,14 @@ func VerificarSQL(t *testing.T, fragmento string) {
 	}
 }
 
+// VerificarSQLAusente comprueba que la sentencia SQL no contenga el fragmento.
+func VerificarSQLAusente(t *testing.T, fragmento string) {
+	t.Helper()
+	if sql := UltimaSentencia().SQL; strings.Contains(sql, fragmento) {
+		t.Errorf("Se esperaba que la sentencia SQL no contuviera %q y se obtuvo: %s", fragmento, sql)
+	}
+}
+
 // VerificarSinConsulta comprueba que la petición no ejecutó ninguna sentencia SQL.
 // Una validación de parámetros debe rechazar la petición antes de consultar la base.
 func VerificarSinConsulta(t *testing.T) {
@@ -859,6 +882,17 @@ func LlamarSinPanico(t *testing.T, f func() error) error {
 	return err
 }
 
+// VerificarErrorFiltroInvalido comprueba que err envuelva models.ErrFiltroInvalido.
+func VerificarErrorFiltroInvalido(t *testing.T, err error) {
+	t.Helper()
+	if err == nil {
+		t.Fatal("Se esperaba un error de filtro inválido y se obtuvo nil")
+	}
+	if !errors.Is(err, models.ErrFiltroInvalido) {
+		t.Errorf("Se esperaba un error que envuelva ErrFiltroInvalido y se obtuvo: %v", err)
+	}
+}
+
 // VerificarErrorSortInvalido comprueba que err envuelva models.ErrSortInvalido y, si campo
 // no está vacío, que el mensaje lo nombre.
 func VerificarErrorSortInvalido(t *testing.T, err error, campo string) {
@@ -891,6 +925,7 @@ type CampoOpcional struct {
 	Campo   string      // nombre del campo en el modelo y en el JSON
 	Columna string      // nombre de la columna en la base de datos
 	Valor   interface{} // valor esperado, o nil
+	NoEnviada bool // la sentencia UPDATE no debe incluir la columna
 }
 
 const nombreFalso = "cotizaciones_falso"
@@ -1043,6 +1078,14 @@ func VerificarColumnaEnviada(t *testing.T, columna string, esperado interface{})
 	}
 }
 
+// VerificarColumnaNoEnviada comprueba que la última sentencia UPDATE no incluye la columna.
+func VerificarColumnaNoEnviada(t *testing.T, columna string) {
+	t.Helper()
+	if valor, ok := ValorColumna(UltimaSentencia(), columna); ok {
+		t.Errorf("La sentencia incluye la columna %s y no debía: %v", columna, valor)
+	}
+}
+
 // VerificarValorLeido compara el valor leído de un campo con el esperado. Un esperado
 // nil exige nil. Las fechas se comparan como instantes: beego las entrega en la zona
 // horaria de la sesión.
@@ -1130,6 +1173,10 @@ func ProbarPutOpcionales(t *testing.T, ruta string, cuerpo map[string]interface{
 	cuerpo["Id"] = 1
 	r := VerificarExito(t, Peticion(http.MethodPut, ruta+"/1", JSON(t, cuerpo)), http.StatusOK)
 	for _, c := range campos {
+		if c.NoEnviada {
+			VerificarColumnaNoEnviada(t, c.Columna)
+			continue
+		}
 		VerificarColumnaEnviada(t, c.Columna, c.Valor)
 	}
 	dato := r.Dato(t)

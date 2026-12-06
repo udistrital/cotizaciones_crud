@@ -3,7 +3,6 @@ package models
 import (
 	"fmt"
 	"reflect"
-	"strings"
 	"time"
 
 	"github.com/beego/beego/v2/client/orm"
@@ -18,7 +17,7 @@ type Notificacion struct {
 	FechaCreacion         time.Time `orm:"column(fecha_creacion);type(timestamp without time zone)"`
 	UsuarioCreacionId     *int      `orm:"column(usuario_creacion_id);null"`
 	FechaModificacion     time.Time `orm:"column(fecha_modificacion);type(timestamp without time zone);null"`
-	UsuarioModificacionId int       `orm:"column(usuario_modificacion_id);null"`
+	UsuarioModificacionId *int      `orm:"column(usuario_modificacion_id);null"`
 }
 
 func (t *Notificacion) TableName() string {
@@ -56,16 +55,13 @@ func GetAllNotificacion(query map[string]string, fields []string, sortby []strin
 	offset int64, limit int64) (ml []interface{}, total int64, err error) {
 	o := orm.NewOrm()
 	qs := o.QueryTable(new(Notificacion)).RelatedSel()
-	// query k=v
-	for k, v := range query {
-		// rewrite dot-notation to Object__Attribute
-		k = strings.Replace(k, ".", "__", -1)
-		if strings.Contains(k, "isnull") {
-			qs = qs.Filter(k, (v == "true" || v == "1"))
-		} else {
-			qs = qs.Filter(k, v)
-		}
+	// query k=v: los nombres de campo se validan contra el modelo (ErrFiltroInvalido) y los
+	// valores con | se separan en construirCondicion
+	cond, err := construirCondicion(reflect.TypeOf(Notificacion{}), query)
+	if err != nil {
+		return nil, 0, err
 	}
+	qs = qs.SetCond(cond)
 	// order by: sortby sin order se ordena ascendente; los campos inválidos y el order
 	// incorrecto se rechazan con ErrSortInvalido antes de consultar la base de datos
 	sortFields, err := construirOrden(reflect.TypeOf(Notificacion{}), sortby, order)
@@ -112,7 +108,11 @@ func UpdateNotificacionById(m *Notificacion, columnas ...string) (err error) {
 		var num int64
 		if len(columnas) == 0 {
 			columnas = []string{"ProveedorNotificadoId", "TerceroNotificaId",
-				"EstadoEnvioId", "Activo", "FechaModificacion", "UsuarioModificacionId", "UsuarioCreacionId"}
+				"EstadoEnvioId", "Activo", "FechaModificacion", "UsuarioModificacionId"}
+			// usuario_creacion_id solo se asigna cuando el almacenado es null (D1); con valor no cambia (D2)
+			if v.UsuarioCreacionId == nil && m.UsuarioCreacionId != nil {
+				columnas = append(columnas, "UsuarioCreacionId")
+			}
 		}
 		if num, err = o.Update(m, columnas...); err == nil {
 			fmt.Println("Number of records updated in database:", num)

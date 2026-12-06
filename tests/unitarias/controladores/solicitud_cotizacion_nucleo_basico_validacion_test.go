@@ -23,7 +23,7 @@ func cuerpoValidacionSolicitudCotizacionNucleoBasico(t *testing.T) map[string]in
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		NucleoBasicoId:           1,
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	})
 }
 

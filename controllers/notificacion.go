@@ -104,12 +104,12 @@ func (c *NotificacionController) GetOne() {
 // GetAll ...
 // @Title Get All
 // @Description get Notificacion
-// @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ..."
+// @Param	query	query	string	false	"Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2 o campo__icontains:a|b. Un | literal se escribe \|"
 // @Param	fields	query	string	false	"Fields returned. e.g. col1,col2 ..."
 // @Param	sortby	query	string	false	"Sorted-by fields. e.g. col1,col2 ..."
 // @Param	order	query	string	false	"Order corresponding to each sortby field, if single value, apply to all sortby fields. e.g. desc,asc ..."
-// @Param	limit	query	string	false	"Limit the size of result set. Must be an integer"
-// @Param	offset	query	string	false	"Start position of result set. Must be an integer"
+// @Param	limit	query	string	false	"Limit the size of result set. Must be a non-negative integer; 0 means no limit"
+// @Param	offset	query	string	false	"Start position of result set. Must be a non-negative integer"
 // @Success 200 {object} models.Notificacion
 // @Failure 404 not found resource
 // @router / [get]
@@ -118,20 +118,18 @@ func (c *NotificacionController) GetAll() {
 	var sortby []string
 	var order []string
 	var query = make(map[string]string)
-	var limit int64 = 10
-	var offset int64
 
 	// fields: col1,col2,entity.col3
 	if v := c.GetString("fields"); v != "" {
 		fields = strings.Split(v, ",")
 	}
-	// limit: 10 (default is 10)
-	if v, err := c.GetInt64("limit"); err == nil {
-		limit = v
-	}
-	// offset: 0 (default is 0)
-	if v, err := c.GetInt64("offset"); err == nil {
-		offset = v
+	// limit y offset: valores no válidos responden 400; limit=0 significa sin límite
+	limit, offset, errPaginacion := parsearPaginacion(&c.Controller)
+	if errPaginacion != nil {
+		c.Ctx.Output.SetStatus(400)
+		c.Data["json"] = map[string]interface{}{"Success": false, "Status": "400", "Message": "Error service GetAll: invalid limit or offset parameter. limit and offset must be integers; limit 0 means no limit", "Data": nil}
+		c.ServeJSON()
+		return
 	}
 	// sortby: col1,col2
 	if v := c.GetString("sortby"); v != "" {
@@ -160,8 +158,8 @@ func (c *NotificacionController) GetAll() {
 	if err != nil {
 		beeLogger.Log.Error(err.Error())
 		abortarSiBaseNoDisponible(&c.Controller, "GetAll", err)
-		if errors.Is(err, models.ErrSortInvalido) {
-			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby or order parameter"
+		if errors.Is(err, models.ErrSortInvalido) || errors.Is(err, models.ErrFiltroInvalido) {
+			c.Data["message"] = "Error service GetAll: The request contains an invalid sortby, order or query parameter"
 			c.Abort("400")
 		} else {
 			c.Data["message"] = "Error service GetAll: The request contains an incorrect parameter or no record exists"
@@ -207,12 +205,26 @@ func (c *NotificacionController) Put() {
 		if v.Id == 0 {
 			v.Id = id
 		}
-		_, errActual := models.GetNotificacionById(id)
+		almacenado, errActual := models.GetNotificacionById(id)
 		if errActual != nil {
 			beeLogger.Log.Error(errActual.Error())
 			abortarSiBaseNoDisponible(&c.Controller, "Put", errActual)
 			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
 			c.Abort("404")
+		}
+		// Los campos que el cuerpo omite conservan su valor almacenado (D3); usuario_creacion_id
+		// con valor no cambia por PUT (D2)
+		v = *almacenado
+		// json escribe sobre los punteros existentes: se limpia usuario_creacion_id para no
+		// modificar el valor almacenado
+		v.UsuarioCreacionId = nil
+		if err := json.Unmarshal(c.Ctx.Input.RequestBody, &v); err != nil {
+			beeLogger.Log.Error(err.Error())
+			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
+			c.Abort("400")
+		}
+		if almacenado.UsuarioCreacionId != nil {
+			v.UsuarioCreacionId = almacenado.UsuarioCreacionId
 		}
 		v.FechaModificacion = time_bogota.Tiempo_bogota()
 		if err := models.UpdateNotificacionById(&v); err == nil {

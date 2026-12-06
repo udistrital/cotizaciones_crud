@@ -67,7 +67,13 @@ func generarCapas(lista []*Entidad) error {
 			return err
 		}
 	}
-	return nil
+	if err := generarAuditoria(lista); err != nil {
+		return err
+	}
+	if err := generarPaginacion(lista); err != nil {
+		return err
+	}
+	return generarFiltros(lista)
 }
 
 // importesMain son los imports del TestMain. Con controladores también se
@@ -199,7 +205,7 @@ func TestPut{{.Nombre}}OpcionalesOmitidos(t *testing.T) {
 	{{- end}}
 	helpers.ProbarPutOpcionales(t, ruta{{.Nombre}}, cuerpo, []helpers.CampoOpcional{
 	{{- range .EscalaresOpcPut}}
-		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: nil},
+		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: nil, NoEnviada: {{eq .Nombre "UsuarioCreacionId"}}},
 	{{- end}}
 	})
 }
@@ -212,7 +218,7 @@ func TestPut{{.Nombre}}OpcionalesNull(t *testing.T) {
 	{{- end}}
 	helpers.ProbarPutOpcionales(t, ruta{{.Nombre}}, cuerpo, []helpers.CampoOpcional{
 	{{- range .EscalaresOpcPut}}
-		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: nil},
+		{Campo: "{{.Nombre}}", Columna: "{{.Columna}}", Valor: nil, NoEnviada: {{eq .Nombre "UsuarioCreacionId"}}},
 	{{- end}}
 	})
 }
@@ -301,6 +307,70 @@ func Test{{$.Nombre}}{{$f.Nombre}}Get(t *testing.T) {
 }
 
 {{if $f.Actualizable}}
+{{if eq $f.Nombre "UsuarioCreacionId"}}
+// Test{{$.Nombre}}UsuarioCreacionIdUpdate verifica cuándo el UPDATE incluye usuario_creacion_id:
+// solo si el almacenado es null y el modelo trae un valor (D1); nunca si el almacenado ya tiene valor (D2).
+func Test{{$.Nombre}}UsuarioCreacionIdUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		m := &models.{{$.Nombre}}{
+			Id:                    1,
+		{{- range $c := $.Campos}}{{if and $c.Externo (ne $c.Nombre "UsuarioCreacionId")}}
+			{{$c.Nombre}}: {{$c.Externo}},
+		{{- end}}{{end}}
+		}
+		if err := models.Update{{$.Nombre}}ById(m); err != nil {
+			t.Fatal("No se pudo actualizar {{$.Nombre}}:", err)
+		}
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		m := &models.{{$.Nombre}}{
+			Id:                    1,
+		{{- range $c := $.Campos}}{{if and $c.Externo (ne $c.Nombre "UsuarioCreacionId")}}
+			{{$c.Nombre}}: {{$c.Externo}},
+		{{- end}}{{end}}
+			UsuarioCreacionId:     nil,
+		}
+		if err := models.Update{{$.Nombre}}ById(m); err != nil {
+			t.Fatal("No se pudo actualizar {{$.Nombre}}:", err)
+		}
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": nil})
+		m := &models.{{$.Nombre}}{
+			Id:                    1,
+		{{- range $c := $.Campos}}{{if and $c.Externo (ne $c.Nombre "UsuarioCreacionId")}}
+			{{$c.Nombre}}: {{$c.Externo}},
+		{{- end}}{{end}}
+			UsuarioCreacionId:     helpers.Ptr(7),
+		}
+		if err := models.Update{{$.Nombre}}ById(m); err != nil {
+			t.Fatal("No se pudo actualizar {{$.Nombre}}:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "usuario_creacion_id", 7)
+	})
+
+	t.Run("almacenado", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"usuario_creacion_id": 5})
+		m := &models.{{$.Nombre}}{
+			Id:                    1,
+		{{- range $c := $.Campos}}{{if and $c.Externo (ne $c.Nombre "UsuarioCreacionId")}}
+			{{$c.Nombre}}: {{$c.Externo}},
+		{{- end}}{{end}}
+			UsuarioCreacionId:     helpers.Ptr(9),
+		}
+		if err := models.Update{{$.Nombre}}ById(m); err != nil {
+			t.Fatal("No se pudo actualizar {{$.Nombre}}:", err)
+		}
+		helpers.VerificarColumnaNoEnviada(t, "usuario_creacion_id")
+	})
+}
+{{else}}
 // Test{{$.Nombre}}{{$f.Nombre}}Update verifica el valor de {{$f.Columna}} en el UPDATE
 // para los tres casos del campo {{$f.Nombre}}.
 func Test{{$.Nombre}}{{$f.Nombre}}Update(t *testing.T) {
@@ -348,6 +418,7 @@ func Test{{$.Nombre}}{{$f.Nombre}}Update(t *testing.T) {
 		helpers.VerificarColumnaEnviada(t, "{{$f.Columna}}", esperado)
 	})
 }
+{{end}}
 {{end}}
 {{end}}`))
 

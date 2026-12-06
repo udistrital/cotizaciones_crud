@@ -1,0 +1,40 @@
+// Código generado por scripts/generar_pruebas. NO EDITAR.
+// Para regenerar: go run ./scripts/generar_pruebas
+
+package controladores
+
+import (
+	"net/http"
+	"testing"
+
+	"github.com/udistrital/cotizaciones_crud/tests/helpers"
+)
+
+// Pruebas de paginación del GetAll de CargueMasivoController (/v1/cargue_masivo), sin base de datos.
+
+const rutaPaginacionCargueMasivo = "/v1/cargue_masivo"
+
+// GetAll con limit u offset no válidos responde 400 sin consultar la base.
+func TestCargueMasivoGetAllPaginacionInvalida(t *testing.T) {
+	for _, parametros := range []string{"limit=-1", "limit=abc", "limit=1.5", "offset=-1", "offset=abc"} {
+		t.Run(parametros, func(t *testing.T) {
+			helpers.LimpiarSentencia()
+			helpers.DefinirFilas(map[string]interface{}{"id": 1})
+			helpers.VerificarError(t, helpers.Peticion(http.MethodGet, rutaPaginacionCargueMasivo+"?"+parametros, ""), http.StatusBadRequest)
+			helpers.VerificarSinConsulta(t)
+		})
+	}
+}
+
+// GetAll sin limit ni offset usa limit 10 y offset 0.
+func TestCargueMasivoGetAllPaginacionPorDefecto(t *testing.T) {
+	helpers.ConsultarOrdenado(t, rutaPaginacionCargueMasivo, "", "LIMIT 10")
+}
+
+// GetAll con limit=0 no lleva LIMIT: significa sin límite.
+func TestCargueMasivoGetAllPaginacionSinLimite(t *testing.T) {
+	helpers.LimpiarSentencia()
+	helpers.DefinirFilas(map[string]interface{}{"id": 1})
+	helpers.ConsultarPagina(t, rutaPaginacionCargueMasivo, "limit=0")
+	helpers.VerificarSQLAusente(t, "LIMIT")
+}

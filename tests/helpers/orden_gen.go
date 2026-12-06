@@ -21,6 +21,14 @@ func VerificarSQL(t *testing.T, fragmento string) {
 	}
 }
 
+// VerificarSQLAusente comprueba que la sentencia SQL no contenga el fragmento.
+func VerificarSQLAusente(t *testing.T, fragmento string) {
+	t.Helper()
+	if sql := UltimaSentencia().SQL; strings.Contains(sql, fragmento) {
+		t.Errorf("Se esperaba que la sentencia SQL no contuviera %q y se obtuvo: %s", fragmento, sql)
+	}
+}
+
 // VerificarSinConsulta comprueba que la petición no ejecutó ninguna sentencia SQL.
 // Una validación de parámetros debe rechazar la petición antes de consultar la base.
 func VerificarSinConsulta(t *testing.T) {
@@ -67,6 +75,17 @@ func LlamarSinPanico(t *testing.T, f func() error) error {
 		err = f()
 	}()
 	return err
+}
+
+// VerificarErrorFiltroInvalido comprueba que err envuelva models.ErrFiltroInvalido.
+func VerificarErrorFiltroInvalido(t *testing.T, err error) {
+	t.Helper()
+	if err == nil {
+		t.Fatal("Se esperaba un error de filtro inválido y se obtuvo nil")
+	}
+	if !errors.Is(err, models.ErrFiltroInvalido) {
+		t.Errorf("Se esperaba un error que envuelva ErrFiltroInvalido y se obtuvo: %v", err)
+	}
 }
 
 // VerificarErrorSortInvalido comprueba que err envuelva models.ErrSortInvalido y, si campo

@@ -4,6 +4,7 @@
 package helpers
 
 import (
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"strconv"
@@ -189,6 +190,15 @@ func soloIdAnidados(m map[string]interface{}) map[string]interface{} {
 // usuario_creacion_id (aunque el cliente envíe otro valor), conserva
 // fecha_creacion tras dos actualizaciones, actualiza fecha_modificacion, responde 400 ante
 // Id distinto o JSON inválido y 404 ante un Id inexistente o no numérico.
+// normalizarJSON devuelve el valor tal como lo decodifica JSON, para compararlo con las
+// filas leídas de la base de datos (los números llegan como float64).
+func normalizarJSON(valor interface{}) interface{} {
+	b, _ := json.Marshal(valor)
+	var n interface{}
+	_ = json.Unmarshal(b, &n)
+	return n
+}
+
 func ProbarPut(t *testing.T, ruta, tabla string, id int, campo string, valor interface{}, columna string) {
 	t.Helper()
 	rutaId := ruta + "/" + strconv.Itoa(id)
@@ -207,8 +217,13 @@ func ProbarPut(t *testing.T, ruta, tabla string, id int, campo string, valor int
 	despues := Fila(t, tabla, id)
 	VerificarIgual(t, "Columna "+columna+" actualizada", fmt.Sprint(despues[columna]), fmt.Sprint(valor))
 	VerificarIgual(t, "fecha_creacion se conserva tras el PUT", despues["fecha_creacion"], antes["fecha_creacion"])
-	VerificarIgual(t, "usuario_creacion_id se actualiza con el valor enviado",
-		fmt.Sprint(despues["usuario_creacion_id"]), fmt.Sprint(cuerpo["UsuarioCreacionId"]))
+	// usuario_creacion_id no cambia si ya tenía valor (D2); si era null, toma el valor enviado (D1)
+	esperadoUsuarioCreacion := antes["usuario_creacion_id"]
+	if esperadoUsuarioCreacion == nil {
+		esperadoUsuarioCreacion = normalizarJSON(cuerpo["UsuarioCreacionId"])
+	}
+	VerificarIgual(t, "usuario_creacion_id: no cambia si tenía valor y toma el enviado si era null",
+		fmt.Sprint(despues["usuario_creacion_id"]), fmt.Sprint(esperadoUsuarioCreacion))
 	if despues["fecha_modificacion"] == nil || despues["fecha_modificacion"] == antes["fecha_modificacion"] {
 		t.Error("Se esperaba fecha_modificacion actualizada y se obtuvo", despues["fecha_modificacion"])
 	}

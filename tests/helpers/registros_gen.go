@@ -26,7 +26,7 @@ func NuevoCargueMasivo(t *testing.T) *models.CargueMasivo {
 		Rechazados:                   Ptr(1),
 		Respuesta:                    Ptr("{\"prueba\": true}"),
 		UsuarioCreacionId:            Ptr(1),
-		UsuarioModificacionId:        1,
+		UsuarioModificacionId:        Ptr(1),
 	}
 }
 
@@ -50,7 +50,7 @@ func NuevoDecisionSolicitante(t *testing.T) *models.DecisionSolicitante {
 		MensajeAProveedor:                 "Prueba",
 		ResultadoId:                       1,
 		UsuarioCreacionId:                 Ptr(1),
-		UsuarioModificacionId:             1,
+		UsuarioModificacionId:             Ptr(1),
 	}
 }
 
@@ -67,6 +67,78 @@ func CrearDecisionSolicitante(t *testing.T) *models.DecisionSolicitante {
 	return v
 }
 
+func NuevoDocumento(t *testing.T) *models.Documento {
+	t.Helper()
+	return &models.Documento{
+		TipoDocumentoId:       1,
+		Enlace:                "Prueba",
+		UsuarioCreacionId:     Ptr(1),
+		UsuarioModificacionId: Ptr(1),
+	}
+}
+
+func CrearDocumento(t *testing.T) *models.Documento {
+	t.Helper()
+	v := NuevoDocumento(t)
+	v.Activo = true
+	v.FechaCreacion = time.Now()
+	v.FechaModificacion = time.Now()
+	if _, err := models.AddDocumento(v); err != nil {
+		t.Fatal("No se pudo crear Documento:", err)
+	}
+	EliminarAlFinal(t, "documento", v.Id)
+	return v
+}
+
+func NuevoDocumentoCotizacion(t *testing.T) *models.DocumentoCotizacion {
+	t.Helper()
+	return &models.DocumentoCotizacion{
+		DocumentoRequeridoId:  &models.DocumentoRequerido{Id: CrearDocumentoRequerido(t).Id},
+		CotizacionId:          &models.MstCotizacion{Id: CrearMstCotizacion(t).Id},
+		DocumentoId:           &models.Documento{Id: CrearDocumento(t).Id},
+		UsuarioCreacionId:     Ptr(1),
+		UsuarioModificacionId: Ptr(1),
+	}
+}
+
+func CrearDocumentoCotizacion(t *testing.T) *models.DocumentoCotizacion {
+	t.Helper()
+	v := NuevoDocumentoCotizacion(t)
+	v.Activo = true
+	v.FechaCreacion = time.Now()
+	v.FechaModificacion = time.Now()
+	if _, err := models.AddDocumentoCotizacion(v); err != nil {
+		t.Fatal("No se pudo crear DocumentoCotizacion:", err)
+	}
+	EliminarAlFinal(t, "documento_cotizacion", v.Id)
+	return v
+}
+
+func NuevoDocumentoRequerido(t *testing.T) *models.DocumentoRequerido {
+	t.Helper()
+	return &models.DocumentoRequerido{
+		TipoDocumentoId:       1,
+		SolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
+		Descripcion:           "Prueba",
+		Obligatorio:           true,
+		UsuarioCreacionId:     Ptr(1),
+		UsuarioModificacionId: Ptr(1),
+	}
+}
+
+func CrearDocumentoRequerido(t *testing.T) *models.DocumentoRequerido {
+	t.Helper()
+	v := NuevoDocumentoRequerido(t)
+	v.Activo = true
+	v.FechaCreacion = time.Now()
+	v.FechaModificacion = time.Now()
+	if _, err := models.AddDocumentoRequerido(v); err != nil {
+		t.Fatal("No se pudo crear DocumentoRequerido:", err)
+	}
+	EliminarAlFinal(t, "documento_requerido", v.Id)
+	return v
+}
+
 func NuevoFormaPago(t *testing.T) *models.FormaPago {
 	t.Helper()
 	return &models.FormaPago{
@@ -75,7 +147,7 @@ func NuevoFormaPago(t *testing.T) *models.FormaPago {
 		Condicion:                "Prueba",
 		PorcentajePago:           1.5,
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -103,7 +175,7 @@ func NuevoHistDetCotizacion(t *testing.T) *models.HistDetCotizacion {
 		FichaTecnica:             "Prueba",
 		RegistroActual:           true,
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -133,7 +205,7 @@ func NuevoHistDetSolicitudCotizacion(t *testing.T) *models.HistDetSolicitudCotiz
 		RegistroActual:           true,
 		TipoRegistro:             "Prueba",
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -162,8 +234,9 @@ func NuevoHistMstCotizacion(t *testing.T) *models.HistMstCotizacion {
 		FechaVencimiento:      time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
+		AnteriorId:            nil,
 		UsuarioCreacionId:     Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: Ptr(1),
 	}
 }
 
@@ -187,31 +260,32 @@ func NuevoHistMstSolicitudCotizacion(t *testing.T) *models.HistMstSolicitudCotiz
 		NumeroSolicitud:          Ptr("Prueba"),
 		Vigencia:                 Ptr(int16(2026)),
 		Consecutivo:              Ptr(1),
-		FechaProcesamiento:       time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC),
+		FechaProcesamiento:       Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		EstadoId:                 1,
-		UnidadEjecutoraId:        1,
-		TipoNecesidadId:          1,
-		Titulo:                   "Prueba",
+		UnidadEjecutoraId:        Ptr(1),
+		TipoNecesidadId:          Ptr(1),
+		Titulo:                   Ptr("Prueba"),
 		FechaApertura:            models.NuevaFecha(2026, time.January, 15),
 		FechaCierre:              models.NuevaFecha(2026, time.January, 15),
-		Objetivo:                 "Prueba",
-		Requisitos:               "Prueba",
-		Observaciones:            "Prueba",
-		OrdenadorGastoId:         1,
-		DependenciaSolicitanteId: 1,
-		JustificacionSeleccion:   "Prueba",
-		MedioPagoId:              1,
-		PlanAccionId:             Ptr(1),
-		ResponsableTerceroId:     1,
+		Objetivo:                 Ptr("Prueba"),
+		Requisitos:               Ptr("Prueba"),
+		Observaciones:            Ptr("Prueba"),
+		OrdenadorGastoId:         Ptr(1),
+		DependenciaSolicitanteId: Ptr(1),
+		JustificacionSeleccion:   Ptr("Prueba"),
+		MedioPagoId:              Ptr(1),
+		PlanAccion:               Ptr("Prueba"),
+		ResponsableTerceroId:     Ptr(1),
 		MetodoSeleccionId:        Ptr(1),
 		NumeroNecesidad:          Ptr(1.5),
-		DependenciaDestinoId:     1,
+		DependenciaDestinoId:     Ptr(1),
 		TipoContratoId:           Ptr(1),
 		CriterioSeleccion:        Ptr("Prueba"),
 		PlazoEjecucion:           Ptr("Prueba"),
 		RegistroActual:           true,
+		AnteriorId:               nil,
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -236,7 +310,7 @@ func NuevoHistMstSolicitudCotizacionEstadoHist(t *testing.T) *models.HistMstSoli
 		EstadoHistId:                 1,
 		HistMstSolicitudCotizacionId: &models.HistMstSolicitudCotizacion{Id: CrearHistMstSolicitudCotizacion(t).Id},
 		UsuarioCreacionId:            Ptr(1),
-		UsuarioModificacionId:        1,
+		UsuarioModificacionId:        Ptr(1),
 	}
 }
 
@@ -258,7 +332,7 @@ func NuevoMstCotizacion(t *testing.T) *models.MstCotizacion {
 	return &models.MstCotizacion{
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: CrearRelSolicitudCotizacionProveedor(t).Id},
 		UsuarioCreacionId:                 Ptr(1),
-		UsuarioModificacionId:             1,
+		UsuarioModificacionId:             Ptr(1),
 	}
 }
 
@@ -279,7 +353,7 @@ func NuevoMstSolicitudCotizacion(t *testing.T) *models.MstSolicitudCotizacion {
 	t.Helper()
 	return &models.MstSolicitudCotizacion{
 		UsuarioCreacionId:     Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: Ptr(1),
 	}
 }
 
@@ -303,7 +377,7 @@ func NuevoNotificacion(t *testing.T) *models.Notificacion {
 		TerceroNotificaId:     1,
 		EstadoEnvioId:         1,
 		UsuarioCreacionId:     Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: Ptr(1),
 	}
 }
 
@@ -326,7 +400,7 @@ func NuevoRelHistMstDetCotizacion(t *testing.T) *models.RelHistMstDetCotizacion 
 		MaestroId:             &models.HistMstCotizacion{Id: CrearHistMstCotizacion(t).Id},
 		DetalleId:             &models.HistDetCotizacion{Id: CrearHistDetCotizacion(t).Id},
 		UsuarioCreacionId:     Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: Ptr(1),
 	}
 }
 
@@ -349,7 +423,7 @@ func NuevoRelHistMstDetSolicitudCotizacion(t *testing.T) *models.RelHistMstDetSo
 		MaestroId:             &models.HistMstSolicitudCotizacion{Id: CrearHistMstSolicitudCotizacion(t).Id},
 		DetalleId:             &models.HistDetSolicitudCotizacion{Id: CrearHistDetSolicitudCotizacion(t).Id},
 		UsuarioCreacionId:     Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: Ptr(1),
 	}
 }
 
@@ -366,6 +440,29 @@ func CrearRelHistMstDetSolicitudCotizacion(t *testing.T) *models.RelHistMstDetSo
 	return v
 }
 
+func NuevoRelMstSolicitudCotizacionDocumento(t *testing.T) *models.RelMstSolicitudCotizacionDocumento {
+	t.Helper()
+	return &models.RelMstSolicitudCotizacionDocumento{
+		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
+		DocumentoId:              &models.Documento{Id: CrearDocumento(t).Id},
+		UsuarioCreacionId:        Ptr(1),
+		UsuarioModificacionId:    Ptr(1),
+	}
+}
+
+func CrearRelMstSolicitudCotizacionDocumento(t *testing.T) *models.RelMstSolicitudCotizacionDocumento {
+	t.Helper()
+	v := NuevoRelMstSolicitudCotizacionDocumento(t)
+	v.Activo = true
+	v.FechaCreacion = time.Now()
+	v.FechaModificacion = time.Now()
+	if _, err := models.AddRelMstSolicitudCotizacionDocumento(v); err != nil {
+		t.Fatal("No se pudo crear RelMstSolicitudCotizacionDocumento:", err)
+	}
+	EliminarAlFinal(t, "rel_mst_solicitud_cotizacion_documento", v.Id)
+	return v
+}
+
 func NuevoRelSolicitudCotizacionProveedor(t *testing.T) *models.RelSolicitudCotizacionProveedor {
 	t.Helper()
 	return &models.RelSolicitudCotizacionProveedor{
@@ -373,7 +470,7 @@ func NuevoRelSolicitudCotizacionProveedor(t *testing.T) *models.RelSolicitudCoti
 		ProveedorId:              1,
 		NotificacionId:           &models.Notificacion{Id: CrearNotificacion(t).Id},
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -396,7 +493,7 @@ func NuevoSolicitudCotizacionActividadEconomica(t *testing.T) *models.SolicitudC
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		ActividadEconomicaId:     1,
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -413,36 +510,13 @@ func CrearSolicitudCotizacionActividadEconomica(t *testing.T) *models.SolicitudC
 	return v
 }
 
-func NuevoSolicitudCotizacionEspecificacionTecnica(t *testing.T) *models.SolicitudCotizacionEspecificacionTecnica {
-	t.Helper()
-	return &models.SolicitudCotizacionEspecificacionTecnica{
-		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
-		Enlace:                   "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
-		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
-	}
-}
-
-func CrearSolicitudCotizacionEspecificacionTecnica(t *testing.T) *models.SolicitudCotizacionEspecificacionTecnica {
-	t.Helper()
-	v := NuevoSolicitudCotizacionEspecificacionTecnica(t)
-	v.Activo = true
-	v.FechaCreacion = time.Now()
-	v.FechaModificacion = time.Now()
-	if _, err := models.AddSolicitudCotizacionEspecificacionTecnica(v); err != nil {
-		t.Fatal("No se pudo crear SolicitudCotizacionEspecificacionTecnica:", err)
-	}
-	EliminarAlFinal(t, "solicitud_cotizacion_especificacion_tecnica", v.Id)
-	return v
-}
-
 func NuevoSolicitudCotizacionNucleoBasico(t *testing.T) *models.SolicitudCotizacionNucleoBasico {
 	t.Helper()
 	return &models.SolicitudCotizacionNucleoBasico{
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		NucleoBasicoId:           1,
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 
@@ -467,7 +541,7 @@ func NuevoSolicitudCotizacionObservacionProveedor(t *testing.T) *models.Solicitu
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		UsuarioCreacionId:                 Ptr(1),
-		UsuarioModificacionId:             1,
+		UsuarioModificacionId:             Ptr(1),
 	}
 }
 
@@ -489,8 +563,9 @@ func NuevoSolicitudCotizacionObservacionProveedorRespuesta(t *testing.T) *models
 	return &models.SolicitudCotizacionObservacionProveedorRespuesta{
 		ObservacionId:         &models.SolicitudCotizacionObservacionProveedor{Id: CrearSolicitudCotizacionObservacionProveedor(t).Id},
 		Texto:                 "Prueba",
+		RespuestaAId:          nil,
 		UsuarioCreacionId:     Ptr(1),
-		UsuarioModificacionId: 1,
+		UsuarioModificacionId: Ptr(1),
 	}
 }
 
@@ -513,7 +588,7 @@ func NuevoValidacionOrdenador(t *testing.T) *models.ValidacionOrdenador {
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: CrearMstSolicitudCotizacion(t).Id},
 		Observaciones:            "Prueba",
 		UsuarioCreacionId:        Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    Ptr(1),
 	}
 }
 

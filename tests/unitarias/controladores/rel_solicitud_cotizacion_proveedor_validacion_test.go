@@ -24,7 +24,7 @@ func cuerpoValidacionRelSolicitudCotizacionProveedor(t *testing.T) map[string]in
 		ProveedorId:              1,
 		NotificacionId:           &models.Notificacion{Id: 1},
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	})
 }
 

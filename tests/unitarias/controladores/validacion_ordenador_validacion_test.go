@@ -23,7 +23,7 @@ func cuerpoValidacionValidacionOrdenador(t *testing.T) map[string]interface{} {
 		MstSolicitudCotizacionId: &models.MstSolicitudCotizacion{Id: 1},
 		Observaciones:            "Prueba",
 		UsuarioCreacionId:        helpers.Ptr(1),
-		UsuarioModificacionId:    1,
+		UsuarioModificacionId:    helpers.Ptr(1),
 	})
 }
 

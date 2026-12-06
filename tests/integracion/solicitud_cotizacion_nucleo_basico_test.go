@@ -139,3 +139,33 @@ func TestSolicitudCotizacionNucleoBasicoUsuarioCreacionIdOpcionalNulo(t *testing
 	}
 	t.Log("TestSolicitudCotizacionNucleoBasicoUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
 }
+
+// El campo UsuarioModificacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestSolicitudCotizacionNucleoBasicoUsuarioModificacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostSolicitudCotizacionNucleoBasico(t)
+	delete(cuerpo, "UsuarioModificacionId")
+	id := helpers.CrearPorPost(t, rutaSolicitudCotizacionNucleoBasico, tablaSolicitudCotizacionNucleoBasico, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaSolicitudCotizacionNucleoBasico, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al omitirlo y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaSolicitudCotizacionNucleoBasico, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al omitir UsuarioModificacionId y se obtuvo", valor)
+	}
+	t.Log("TestSolicitudCotizacionNucleoBasicoUsuarioModificacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestSolicitudCotizacionNucleoBasicoUsuarioModificacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostSolicitudCotizacionNucleoBasico(t)
+	cuerpo["UsuarioModificacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaSolicitudCotizacionNucleoBasico, tablaSolicitudCotizacionNucleoBasico, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaSolicitudCotizacionNucleoBasico, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al enviar null y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaSolicitudCotizacionNucleoBasico, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestSolicitudCotizacionNucleoBasicoUsuarioModificacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}

@@ -89,7 +89,7 @@ func TestHistMstSolicitudCotizacionGetAll(t *testing.T) {
 func TestHistMstSolicitudCotizacionPut(t *testing.T) {
 	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearHistMstSolicitudCotizacion(t)
-	helpers.ProbarPut(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, creado.Id, "Titulo", "Prueba-2", "titulo")
+	helpers.ProbarPut(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, creado.Id, "EstadoId", 2, "estado_id")
 	t.Log("TestHistMstSolicitudCotizacionPut Finalizado Correctamente (OK)")
 }
 
@@ -213,34 +213,394 @@ func TestHistMstSolicitudCotizacionConsecutivoOpcionalNulo(t *testing.T) {
 	t.Log("TestHistMstSolicitudCotizacionConsecutivoOpcionalNulo Finalizado Correctamente (OK)")
 }
 
-// El campo PlanAccionId es opcional: si se omite del payload, o se envía null, el
+// El campo FechaProcesamiento es opcional: si se omite del payload, o se envía null, el
 // servicio lo devuelve como null y la base de datos lo guarda como NULL.
-func TestHistMstSolicitudCotizacionPlanAccionIdOpcionalOmitido(t *testing.T) {
+func TestHistMstSolicitudCotizacionFechaProcesamientoOpcionalOmitido(t *testing.T) {
 	helpers.RequerirBaseDatos(t)
 	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
-	delete(cuerpo, "PlanAccionId")
+	delete(cuerpo, "FechaProcesamiento")
 	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
-	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["PlanAccionId"] != nil {
-		t.Error("Se esperaba PlanAccionId nulo al omitirlo y se obtuvo", dato["PlanAccionId"])
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["FechaProcesamiento"] != nil {
+		t.Error("Se esperaba FechaProcesamiento nulo al omitirlo y se obtuvo", dato["FechaProcesamiento"])
 	}
-	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["plan_accion_id"]; valor != nil {
-		t.Error("Se esperaba plan_accion_id NULL en la base de datos al omitir PlanAccionId y se obtuvo", valor)
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["fecha_procesamiento"]; valor != nil {
+		t.Error("Se esperaba fecha_procesamiento NULL en la base de datos al omitir FechaProcesamiento y se obtuvo", valor)
 	}
-	t.Log("TestHistMstSolicitudCotizacionPlanAccionIdOpcionalOmitido Finalizado Correctamente (OK)")
+	t.Log("TestHistMstSolicitudCotizacionFechaProcesamientoOpcionalOmitido Finalizado Correctamente (OK)")
 }
 
-func TestHistMstSolicitudCotizacionPlanAccionIdOpcionalNulo(t *testing.T) {
+func TestHistMstSolicitudCotizacionFechaProcesamientoOpcionalNulo(t *testing.T) {
 	helpers.RequerirBaseDatos(t)
 	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
-	cuerpo["PlanAccionId"] = nil
+	cuerpo["FechaProcesamiento"] = nil
 	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
-	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["PlanAccionId"] != nil {
-		t.Error("Se esperaba PlanAccionId nulo al enviar null y se obtuvo", dato["PlanAccionId"])
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["FechaProcesamiento"] != nil {
+		t.Error("Se esperaba FechaProcesamiento nulo al enviar null y se obtuvo", dato["FechaProcesamiento"])
 	}
-	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["plan_accion_id"]; valor != nil {
-		t.Error("Se esperaba plan_accion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["fecha_procesamiento"]; valor != nil {
+		t.Error("Se esperaba fecha_procesamiento NULL en la base de datos al enviar null y se obtuvo", valor)
 	}
-	t.Log("TestHistMstSolicitudCotizacionPlanAccionIdOpcionalNulo Finalizado Correctamente (OK)")
+	t.Log("TestHistMstSolicitudCotizacionFechaProcesamientoOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo UnidadEjecutoraId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionUnidadEjecutoraIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "UnidadEjecutoraId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["UnidadEjecutoraId"] != nil {
+		t.Error("Se esperaba UnidadEjecutoraId nulo al omitirlo y se obtuvo", dato["UnidadEjecutoraId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["unidad_ejecutora_id"]; valor != nil {
+		t.Error("Se esperaba unidad_ejecutora_id NULL en la base de datos al omitir UnidadEjecutoraId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionUnidadEjecutoraIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionUnidadEjecutoraIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["UnidadEjecutoraId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["UnidadEjecutoraId"] != nil {
+		t.Error("Se esperaba UnidadEjecutoraId nulo al enviar null y se obtuvo", dato["UnidadEjecutoraId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["unidad_ejecutora_id"]; valor != nil {
+		t.Error("Se esperaba unidad_ejecutora_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionUnidadEjecutoraIdOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo TipoNecesidadId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionTipoNecesidadIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "TipoNecesidadId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["TipoNecesidadId"] != nil {
+		t.Error("Se esperaba TipoNecesidadId nulo al omitirlo y se obtuvo", dato["TipoNecesidadId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["tipo_necesidad_id"]; valor != nil {
+		t.Error("Se esperaba tipo_necesidad_id NULL en la base de datos al omitir TipoNecesidadId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionTipoNecesidadIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionTipoNecesidadIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["TipoNecesidadId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["TipoNecesidadId"] != nil {
+		t.Error("Se esperaba TipoNecesidadId nulo al enviar null y se obtuvo", dato["TipoNecesidadId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["tipo_necesidad_id"]; valor != nil {
+		t.Error("Se esperaba tipo_necesidad_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionTipoNecesidadIdOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo Titulo es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionTituloOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "Titulo")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Titulo"] != nil {
+		t.Error("Se esperaba Titulo nulo al omitirlo y se obtuvo", dato["Titulo"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["titulo"]; valor != nil {
+		t.Error("Se esperaba titulo NULL en la base de datos al omitir Titulo y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionTituloOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionTituloOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["Titulo"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Titulo"] != nil {
+		t.Error("Se esperaba Titulo nulo al enviar null y se obtuvo", dato["Titulo"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["titulo"]; valor != nil {
+		t.Error("Se esperaba titulo NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionTituloOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo Objetivo es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionObjetivoOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "Objetivo")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Objetivo"] != nil {
+		t.Error("Se esperaba Objetivo nulo al omitirlo y se obtuvo", dato["Objetivo"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["objetivo"]; valor != nil {
+		t.Error("Se esperaba objetivo NULL en la base de datos al omitir Objetivo y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionObjetivoOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionObjetivoOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["Objetivo"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Objetivo"] != nil {
+		t.Error("Se esperaba Objetivo nulo al enviar null y se obtuvo", dato["Objetivo"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["objetivo"]; valor != nil {
+		t.Error("Se esperaba objetivo NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionObjetivoOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo Requisitos es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionRequisitosOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "Requisitos")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Requisitos"] != nil {
+		t.Error("Se esperaba Requisitos nulo al omitirlo y se obtuvo", dato["Requisitos"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["requisitos"]; valor != nil {
+		t.Error("Se esperaba requisitos NULL en la base de datos al omitir Requisitos y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionRequisitosOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionRequisitosOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["Requisitos"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Requisitos"] != nil {
+		t.Error("Se esperaba Requisitos nulo al enviar null y se obtuvo", dato["Requisitos"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["requisitos"]; valor != nil {
+		t.Error("Se esperaba requisitos NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionRequisitosOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo Observaciones es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionObservacionesOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "Observaciones")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Observaciones"] != nil {
+		t.Error("Se esperaba Observaciones nulo al omitirlo y se obtuvo", dato["Observaciones"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["observaciones"]; valor != nil {
+		t.Error("Se esperaba observaciones NULL en la base de datos al omitir Observaciones y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionObservacionesOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionObservacionesOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["Observaciones"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["Observaciones"] != nil {
+		t.Error("Se esperaba Observaciones nulo al enviar null y se obtuvo", dato["Observaciones"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["observaciones"]; valor != nil {
+		t.Error("Se esperaba observaciones NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionObservacionesOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo OrdenadorGastoId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionOrdenadorGastoIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "OrdenadorGastoId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["OrdenadorGastoId"] != nil {
+		t.Error("Se esperaba OrdenadorGastoId nulo al omitirlo y se obtuvo", dato["OrdenadorGastoId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["ordenador_gasto_id"]; valor != nil {
+		t.Error("Se esperaba ordenador_gasto_id NULL en la base de datos al omitir OrdenadorGastoId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionOrdenadorGastoIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionOrdenadorGastoIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["OrdenadorGastoId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["OrdenadorGastoId"] != nil {
+		t.Error("Se esperaba OrdenadorGastoId nulo al enviar null y se obtuvo", dato["OrdenadorGastoId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["ordenador_gasto_id"]; valor != nil {
+		t.Error("Se esperaba ordenador_gasto_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionOrdenadorGastoIdOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo DependenciaSolicitanteId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionDependenciaSolicitanteIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "DependenciaSolicitanteId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["DependenciaSolicitanteId"] != nil {
+		t.Error("Se esperaba DependenciaSolicitanteId nulo al omitirlo y se obtuvo", dato["DependenciaSolicitanteId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["dependencia_solicitante_id"]; valor != nil {
+		t.Error("Se esperaba dependencia_solicitante_id NULL en la base de datos al omitir DependenciaSolicitanteId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionDependenciaSolicitanteIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionDependenciaSolicitanteIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["DependenciaSolicitanteId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["DependenciaSolicitanteId"] != nil {
+		t.Error("Se esperaba DependenciaSolicitanteId nulo al enviar null y se obtuvo", dato["DependenciaSolicitanteId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["dependencia_solicitante_id"]; valor != nil {
+		t.Error("Se esperaba dependencia_solicitante_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionDependenciaSolicitanteIdOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo JustificacionSeleccion es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionJustificacionSeleccionOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "JustificacionSeleccion")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["JustificacionSeleccion"] != nil {
+		t.Error("Se esperaba JustificacionSeleccion nulo al omitirlo y se obtuvo", dato["JustificacionSeleccion"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["justificacion_seleccion"]; valor != nil {
+		t.Error("Se esperaba justificacion_seleccion NULL en la base de datos al omitir JustificacionSeleccion y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionJustificacionSeleccionOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionJustificacionSeleccionOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["JustificacionSeleccion"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["JustificacionSeleccion"] != nil {
+		t.Error("Se esperaba JustificacionSeleccion nulo al enviar null y se obtuvo", dato["JustificacionSeleccion"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["justificacion_seleccion"]; valor != nil {
+		t.Error("Se esperaba justificacion_seleccion NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionJustificacionSeleccionOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo MedioPagoId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionMedioPagoIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "MedioPagoId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["MedioPagoId"] != nil {
+		t.Error("Se esperaba MedioPagoId nulo al omitirlo y se obtuvo", dato["MedioPagoId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["medio_pago_id"]; valor != nil {
+		t.Error("Se esperaba medio_pago_id NULL en la base de datos al omitir MedioPagoId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionMedioPagoIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionMedioPagoIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["MedioPagoId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["MedioPagoId"] != nil {
+		t.Error("Se esperaba MedioPagoId nulo al enviar null y se obtuvo", dato["MedioPagoId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["medio_pago_id"]; valor != nil {
+		t.Error("Se esperaba medio_pago_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionMedioPagoIdOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo PlanAccion es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionPlanAccionOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "PlanAccion")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["PlanAccion"] != nil {
+		t.Error("Se esperaba PlanAccion nulo al omitirlo y se obtuvo", dato["PlanAccion"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["plan_accion"]; valor != nil {
+		t.Error("Se esperaba plan_accion NULL en la base de datos al omitir PlanAccion y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionPlanAccionOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionPlanAccionOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["PlanAccion"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["PlanAccion"] != nil {
+		t.Error("Se esperaba PlanAccion nulo al enviar null y se obtuvo", dato["PlanAccion"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["plan_accion"]; valor != nil {
+		t.Error("Se esperaba plan_accion NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionPlanAccionOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo ResponsableTerceroId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionResponsableTerceroIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "ResponsableTerceroId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["ResponsableTerceroId"] != nil {
+		t.Error("Se esperaba ResponsableTerceroId nulo al omitirlo y se obtuvo", dato["ResponsableTerceroId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["responsable_tercero_id"]; valor != nil {
+		t.Error("Se esperaba responsable_tercero_id NULL en la base de datos al omitir ResponsableTerceroId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionResponsableTerceroIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionResponsableTerceroIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["ResponsableTerceroId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["ResponsableTerceroId"] != nil {
+		t.Error("Se esperaba ResponsableTerceroId nulo al enviar null y se obtuvo", dato["ResponsableTerceroId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["responsable_tercero_id"]; valor != nil {
+		t.Error("Se esperaba responsable_tercero_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionResponsableTerceroIdOpcionalNulo Finalizado Correctamente (OK)")
 }
 
 // El campo MetodoSeleccionId es opcional: si se omite del payload, o se envía null, el
@@ -301,6 +661,36 @@ func TestHistMstSolicitudCotizacionNumeroNecesidadOpcionalNulo(t *testing.T) {
 		t.Error("Se esperaba numero_necesidad NULL en la base de datos al enviar null y se obtuvo", valor)
 	}
 	t.Log("TestHistMstSolicitudCotizacionNumeroNecesidadOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo DependenciaDestinoId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionDependenciaDestinoIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "DependenciaDestinoId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["DependenciaDestinoId"] != nil {
+		t.Error("Se esperaba DependenciaDestinoId nulo al omitirlo y se obtuvo", dato["DependenciaDestinoId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["dependencia_destino_id"]; valor != nil {
+		t.Error("Se esperaba dependencia_destino_id NULL en la base de datos al omitir DependenciaDestinoId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionDependenciaDestinoIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionDependenciaDestinoIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["DependenciaDestinoId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["DependenciaDestinoId"] != nil {
+		t.Error("Se esperaba DependenciaDestinoId nulo al enviar null y se obtuvo", dato["DependenciaDestinoId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["dependencia_destino_id"]; valor != nil {
+		t.Error("Se esperaba dependencia_destino_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionDependenciaDestinoIdOpcionalNulo Finalizado Correctamente (OK)")
 }
 
 // El campo TipoContratoId es opcional: si se omite del payload, o se envía null, el
@@ -421,4 +811,34 @@ func TestHistMstSolicitudCotizacionUsuarioCreacionIdOpcionalNulo(t *testing.T) {
 		t.Error("Se esperaba usuario_creacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
 	}
 	t.Log("TestHistMstSolicitudCotizacionUsuarioCreacionIdOpcionalNulo Finalizado Correctamente (OK)")
+}
+
+// El campo UsuarioModificacionId es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionUsuarioModificacionIdOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "UsuarioModificacionId")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al omitirlo y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al omitir UsuarioModificacionId y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionUsuarioModificacionIdOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionUsuarioModificacionIdOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["UsuarioModificacionId"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["UsuarioModificacionId"] != nil {
+		t.Error("Se esperaba UsuarioModificacionId nulo al enviar null y se obtuvo", dato["UsuarioModificacionId"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["usuario_modificacion_id"]; valor != nil {
+		t.Error("Se esperaba usuario_modificacion_id NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionUsuarioModificacionIdOpcionalNulo Finalizado Correctamente (OK)")
 }

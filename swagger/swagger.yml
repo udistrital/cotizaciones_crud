@@ -23,7 +23,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -40,11 +41,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -148,7 +150,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -165,11 +168,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -262,18 +266,19 @@ paths:
           description: '{string} delete success!'
         "404":
           description: not found resource
-  /forma_pago/:
+  /documento/:
     get:
       tags:
-      - forma_pago
+      - documento
       description: |-
-        get FormaPago
+        get Documento
         <br>
-      operationId: FormaPagoController.Get All
+      operationId: DocumentoController.Get All
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -290,11 +295,393 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Documento'
+        "404":
+          description: not found resource
+    post:
+      tags:
+      - documento
+      description: |-
+        create Documento
+        <br>
+      operationId: DocumentoController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for Documento content
+        required: true
+        schema:
+          $ref: '#/definitions/models.Documento'
+      responses:
+        "201":
+          description: '{int} models.Documento'
+        "400":
+          description: the request contains incorrect syntax
+  /documento/{id}:
+    get:
+      tags:
+      - documento
+      description: |-
+        get Documento by id
+        <br>
+      operationId: DocumentoController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Documento'
+        "404":
+          description: not found resource
+    put:
+      tags:
+      - documento
+      description: |-
+        update the Documento
+        <br>
+      operationId: DocumentoController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for Documento content
+        required: true
+        schema:
+          $ref: '#/definitions/models.Documento'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.Documento'
+        "400":
+          description: the request contains incorrect syntax
+    delete:
+      tags:
+      - documento
+      description: |-
+        delete the Documento
+        <br>
+      operationId: DocumentoController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "404":
+          description: not found resource
+  /documento_cotizacion/:
+    get:
+      tags:
+      - documento_cotizacion
+      description: |-
+        get DocumentoCotizacion
+        <br>
+      operationId: DocumentoCotizacionController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply
+          to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be a non-negative integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.DocumentoCotizacion'
+        "404":
+          description: not found resource
+    post:
+      tags:
+      - documento_cotizacion
+      description: |-
+        create DocumentoCotizacion
+        <br>
+      operationId: DocumentoCotizacionController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for DocumentoCotizacion content
+        required: true
+        schema:
+          $ref: '#/definitions/models.DocumentoCotizacion'
+      responses:
+        "201":
+          description: '{int} models.DocumentoCotizacion'
+        "400":
+          description: the request contains incorrect syntax
+  /documento_cotizacion/{id}:
+    get:
+      tags:
+      - documento_cotizacion
+      description: |-
+        get DocumentoCotizacion by id
+        <br>
+      operationId: DocumentoCotizacionController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.DocumentoCotizacion'
+        "404":
+          description: not found resource
+    put:
+      tags:
+      - documento_cotizacion
+      description: |-
+        update the DocumentoCotizacion
+        <br>
+      operationId: DocumentoCotizacionController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for DocumentoCotizacion content
+        required: true
+        schema:
+          $ref: '#/definitions/models.DocumentoCotizacion'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.DocumentoCotizacion'
+        "400":
+          description: the request contains incorrect syntax
+    delete:
+      tags:
+      - documento_cotizacion
+      description: |-
+        delete the DocumentoCotizacion
+        <br>
+      operationId: DocumentoCotizacionController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "404":
+          description: not found resource
+  /documento_requerido/:
+    get:
+      tags:
+      - documento_requerido
+      description: |-
+        get DocumentoRequerido
+        <br>
+      operationId: DocumentoRequeridoController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply
+          to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be a non-negative integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.DocumentoRequerido'
+        "404":
+          description: not found resource
+    post:
+      tags:
+      - documento_requerido
+      description: |-
+        create DocumentoRequerido
+        <br>
+      operationId: DocumentoRequeridoController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for DocumentoRequerido content
+        required: true
+        schema:
+          $ref: '#/definitions/models.DocumentoRequerido'
+      responses:
+        "201":
+          description: '{int} models.DocumentoRequerido'
+        "400":
+          description: the request contains incorrect syntax
+  /documento_requerido/{id}:
+    get:
+      tags:
+      - documento_requerido
+      description: |-
+        get DocumentoRequerido by id
+        <br>
+      operationId: DocumentoRequeridoController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.DocumentoRequerido'
+        "404":
+          description: not found resource
+    put:
+      tags:
+      - documento_requerido
+      description: |-
+        update the DocumentoRequerido
+        <br>
+      operationId: DocumentoRequeridoController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for DocumentoRequerido content
+        required: true
+        schema:
+          $ref: '#/definitions/models.DocumentoRequerido'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.DocumentoRequerido'
+        "400":
+          description: the request contains incorrect syntax
+    delete:
+      tags:
+      - documento_requerido
+      description: |-
+        delete the DocumentoRequerido
+        <br>
+      operationId: DocumentoRequeridoController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "404":
+          description: not found resource
+  /forma_pago/:
+    get:
+      tags:
+      - forma_pago
+      description: |-
+        get FormaPago
+        <br>
+      operationId: FormaPagoController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply
+          to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -398,7 +785,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -415,11 +803,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -523,7 +912,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -540,11 +930,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -648,7 +1039,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -665,11 +1057,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -773,7 +1166,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -790,11 +1184,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -898,7 +1293,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -915,11 +1311,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1023,7 +1420,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1040,11 +1438,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1148,7 +1547,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1165,11 +1565,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1273,7 +1674,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1290,11 +1692,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1398,7 +1801,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1415,11 +1819,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1523,7 +1928,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1540,11 +1946,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1637,18 +2044,19 @@ paths:
           description: '{string} delete success!'
         "404":
           description: not found resource
-  /rel_solicitud_cotizacion_proveedor/:
+  /rel_mst_solicitud_cotizacion_documento/:
     get:
       tags:
-      - rel_solicitud_cotizacion_proveedor
+      - rel_mst_solicitud_cotizacion_documento
       description: |-
-        get RelSolicitudCotizacionProveedor
+        get RelMstSolicitudCotizacionDocumento
         <br>
-      operationId: RelSolicitudCotizacionProveedorController.Get All
+      operationId: RelMstSolicitudCotizacionDocumentoController.Get All
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1665,11 +2073,139 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.RelMstSolicitudCotizacionDocumento'
+        "404":
+          description: not found resource
+    post:
+      tags:
+      - rel_mst_solicitud_cotizacion_documento
+      description: |-
+        create RelMstSolicitudCotizacionDocumento
+        <br>
+      operationId: RelMstSolicitudCotizacionDocumentoController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for RelMstSolicitudCotizacionDocumento content
+        required: true
+        schema:
+          $ref: '#/definitions/models.RelMstSolicitudCotizacionDocumento'
+      responses:
+        "201":
+          description: '{int} models.RelMstSolicitudCotizacionDocumento'
+        "400":
+          description: the request contains incorrect syntax
+  /rel_mst_solicitud_cotizacion_documento/{id}:
+    get:
+      tags:
+      - rel_mst_solicitud_cotizacion_documento
+      description: |-
+        get RelMstSolicitudCotizacionDocumento by id
+        <br>
+      operationId: RelMstSolicitudCotizacionDocumentoController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.RelMstSolicitudCotizacionDocumento'
+        "404":
+          description: not found resource
+    put:
+      tags:
+      - rel_mst_solicitud_cotizacion_documento
+      description: |-
+        update the RelMstSolicitudCotizacionDocumento
+        <br>
+      operationId: RelMstSolicitudCotizacionDocumentoController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for RelMstSolicitudCotizacionDocumento content
+        required: true
+        schema:
+          $ref: '#/definitions/models.RelMstSolicitudCotizacionDocumento'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.RelMstSolicitudCotizacionDocumento'
+        "400":
+          description: the request contains incorrect syntax
+    delete:
+      tags:
+      - rel_mst_solicitud_cotizacion_documento
+      description: |-
+        delete the RelMstSolicitudCotizacionDocumento
+        <br>
+      operationId: RelMstSolicitudCotizacionDocumentoController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "404":
+          description: not found resource
+  /rel_solicitud_cotizacion_proveedor/:
+    get:
+      tags:
+      - rel_solicitud_cotizacion_proveedor
+      description: |-
+        get RelSolicitudCotizacionProveedor
+        <br>
+      operationId: RelSolicitudCotizacionProveedorController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply
+          to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1773,7 +2309,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1790,11 +2327,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1887,131 +2425,6 @@ paths:
           description: '{string} delete success!'
         "404":
           description: not found resource
-  /solicitud_cotizacion_especificacion_tecnica/:
-    get:
-      tags:
-      - solicitud_cotizacion_especificacion_tecnica
-      description: |-
-        get SolicitudCotizacionEspecificacionTecnica
-        <br>
-      operationId: SolicitudCotizacionEspecificacionTecnicaController.Get All
-      parameters:
-      - in: query
-        name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
-        type: string
-      - in: query
-        name: fields
-        description: Fields returned. e.g. col1,col2 ...
-        type: string
-      - in: query
-        name: sortby
-        description: Sorted-by fields. e.g. col1,col2 ...
-        type: string
-      - in: query
-        name: order
-        description: Order corresponding to each sortby field, if single value, apply
-          to all sortby fields. e.g. desc,asc ...
-        type: string
-      - in: query
-        name: limit
-        description: Limit the size of result set. Must be an integer
-        type: string
-      - in: query
-        name: offset
-        description: Start position of result set. Must be an integer
-        type: string
-      responses:
-        "200":
-          description: ""
-          schema:
-            $ref: '#/definitions/models.SolicitudCotizacionEspecificacionTecnica'
-        "404":
-          description: not found resource
-    post:
-      tags:
-      - solicitud_cotizacion_especificacion_tecnica
-      description: |-
-        create SolicitudCotizacionEspecificacionTecnica
-        <br>
-      operationId: SolicitudCotizacionEspecificacionTecnicaController.Post
-      parameters:
-      - in: body
-        name: body
-        description: body for SolicitudCotizacionEspecificacionTecnica content
-        required: true
-        schema:
-          $ref: '#/definitions/models.SolicitudCotizacionEspecificacionTecnica'
-      responses:
-        "201":
-          description: '{int} models.SolicitudCotizacionEspecificacionTecnica'
-        "400":
-          description: the request contains incorrect syntax
-  /solicitud_cotizacion_especificacion_tecnica/{id}:
-    get:
-      tags:
-      - solicitud_cotizacion_especificacion_tecnica
-      description: |-
-        get SolicitudCotizacionEspecificacionTecnica by id
-        <br>
-      operationId: SolicitudCotizacionEspecificacionTecnicaController.Get One
-      parameters:
-      - in: path
-        name: id
-        description: The key for staticblock
-        required: true
-        type: string
-      responses:
-        "200":
-          description: ""
-          schema:
-            $ref: '#/definitions/models.SolicitudCotizacionEspecificacionTecnica'
-        "404":
-          description: not found resource
-    put:
-      tags:
-      - solicitud_cotizacion_especificacion_tecnica
-      description: |-
-        update the SolicitudCotizacionEspecificacionTecnica
-        <br>
-      operationId: SolicitudCotizacionEspecificacionTecnicaController.Put
-      parameters:
-      - in: path
-        name: id
-        description: The id you want to update
-        required: true
-        type: string
-      - in: body
-        name: body
-        description: body for SolicitudCotizacionEspecificacionTecnica content
-        required: true
-        schema:
-          $ref: '#/definitions/models.SolicitudCotizacionEspecificacionTecnica'
-      responses:
-        "200":
-          description: ""
-          schema:
-            $ref: '#/definitions/models.SolicitudCotizacionEspecificacionTecnica'
-        "400":
-          description: the request contains incorrect syntax
-    delete:
-      tags:
-      - solicitud_cotizacion_especificacion_tecnica
-      description: |-
-        delete the SolicitudCotizacionEspecificacionTecnica
-        <br>
-      operationId: SolicitudCotizacionEspecificacionTecnicaController.Delete
-      parameters:
-      - in: path
-        name: id
-        description: The id you want to delete
-        required: true
-        type: string
-      responses:
-        "200":
-          description: '{string} delete success!'
-        "404":
-          description: not found resource
   /solicitud_cotizacion_nucleo_basico/:
     get:
       tags:
@@ -2023,7 +2436,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2040,11 +2454,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2148,7 +2563,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2165,11 +2581,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2274,7 +2691,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2291,11 +2709,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2400,7 +2819,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2417,11 +2837,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2582,6 +3003,92 @@ definitions:
       UsuarioModificacionId:
         type: integer
         format: int64
+  models.Documento:
+    title: Documento
+    type: object
+    properties:
+      Activo:
+        type: boolean
+      Enlace:
+        type: string
+      FechaCreacion:
+        type: string
+        format: datetime
+      FechaModificacion:
+        type: string
+        format: datetime
+      Id:
+        type: integer
+        format: int64
+      TipoDocumentoId:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
+        type: integer
+        format: int64
+      UsuarioModificacionId:
+        type: integer
+        format: int64
+  models.DocumentoCotizacion:
+    title: DocumentoCotizacion
+    type: object
+    properties:
+      Activo:
+        type: boolean
+      CotizacionId:
+        $ref: '#/definitions/models.MstCotizacion'
+      DocumentoId:
+        $ref: '#/definitions/models.Documento'
+      DocumentoRequeridoId:
+        $ref: '#/definitions/models.DocumentoRequerido'
+      FechaCreacion:
+        type: string
+        format: datetime
+      FechaModificacion:
+        type: string
+        format: datetime
+      Id:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
+        type: integer
+        format: int64
+      UsuarioModificacionId:
+        type: integer
+        format: int64
+  models.DocumentoRequerido:
+    title: DocumentoRequerido
+    type: object
+    properties:
+      Activo:
+        type: boolean
+      Descripcion:
+        type: string
+      FechaCreacion:
+        type: string
+        format: datetime
+      FechaModificacion:
+        type: string
+        format: datetime
+      Id:
+        type: integer
+        format: int64
+      Obligatorio:
+        type: boolean
+      SolicitudCotizacionId:
+        $ref: '#/definitions/models.MstSolicitudCotizacion'
+      TipoDocumentoId:
+        type: integer
+        format: int64
+      UsuarioCreacionId:
+        type: integer
+        format: int64
+      UsuarioModificacionId:
+        type: integer
+        format: int64
+  models.Fecha:
+    title: Fecha
+    type: object
   models.FormaPago:
     title: FormaPago
     type: object
@@ -2701,6 +3208,8 @@ definitions:
     properties:
       Activo:
         type: boolean
+      AnteriorId:
+        $ref: '#/definitions/models.HistMstCotizacion'
       Descripcion:
         type: string
       Descuentos:
@@ -2742,6 +3251,8 @@ definitions:
     properties:
       Activo:
         type: boolean
+      AnteriorId:
+        $ref: '#/definitions/models.HistMstSolicitudCotizacion'
       Consecutivo:
         type: integer
         format: int64
@@ -2757,11 +3268,9 @@ definitions:
         type: integer
         format: int64
       FechaApertura:
-        type: string
-        format: date
+        $ref: '#/definitions/models.Fecha'
       FechaCierre:
-        type: string
-        format: date
+        $ref: '#/definitions/models.Fecha'
       FechaCreacion:
         type: string
         format: datetime
@@ -2796,9 +3305,8 @@ definitions:
       OrdenadorGastoId:
         type: integer
         format: int64
-      PlanAccionId:
-        type: integer
-        format: int64
+      PlanAccion:
+        type: string
       PlazoEjecucion:
         type: string
       RegistroActual:
@@ -2983,6 +3491,31 @@ definitions:
       UsuarioModificacionId:
         type: integer
         format: int64
+  models.RelMstSolicitudCotizacionDocumento:
+    title: RelMstSolicitudCotizacionDocumento
+    type: object
+    properties:
+      Activo:
+        type: boolean
+      DocumentoId:
+        $ref: '#/definitions/models.Documento'
+      FechaCreacion:
+        type: string
+        format: datetime
+      FechaModificacion:
+        type: string
+        format: datetime
+      Id:
+        type: integer
+        format: int64
+      MstSolicitudCotizacionId:
+        $ref: '#/definitions/models.MstSolicitudCotizacion'
+      UsuarioCreacionId:
+        type: integer
+        format: int64
+      UsuarioModificacionId:
+        type: integer
+        format: int64
   models.RelSolicitudCotizacionProveedor:
     title: RelSolicitudCotizacionProveedor
     type: object
@@ -3020,31 +3553,6 @@ definitions:
         format: int64
       Activo:
         type: boolean
-      FechaCreacion:
-        type: string
-        format: datetime
-      FechaModificacion:
-        type: string
-        format: datetime
-      Id:
-        type: integer
-        format: int64
-      MstSolicitudCotizacionId:
-        $ref: '#/definitions/models.MstSolicitudCotizacion'
-      UsuarioCreacionId:
-        type: integer
-        format: int64
-      UsuarioModificacionId:
-        type: integer
-        format: int64
-  models.SolicitudCotizacionEspecificacionTecnica:
-    title: SolicitudCotizacionEspecificacionTecnica
-    type: object
-    properties:
-      Activo:
-        type: boolean
-      Enlace:
-        type: string
       FechaCreacion:
         type: string
         format: datetime
@@ -3135,6 +3643,8 @@ definitions:
         format: int64
       ObservacionId:
         $ref: '#/definitions/models.SolicitudCotizacionObservacionProveedor'
+      RespuestaAId:
+        $ref: '#/definitions/models.SolicitudCotizacionObservacionProveedorRespuesta'
       Texto:
         type: string
       UsuarioCreacionId:
@@ -3208,9 +3718,6 @@ tags:
 - name: hist_mst_solicitud_cotizacion
   description: |
     HistMstSolicitudCotizacionController operations for HistMstSolicitudCotizacion
-- name: solicitud_cotizacion_especificacion_tecnica
-  description: |
-    SolicitudCotizacionEspecificacionTecnicaController operations for SolicitudCotizacionEspecificacionTecnica
 - name: decision_solicitante
   description: |
     DecisionSolicitanteController operations for DecisionSolicitante
@@ -3229,3 +3736,15 @@ tags:
 - name: rel_hist_mst_det_solicitud_cotizacion
   description: |
     RelHistMstDetSolicitudCotizacionController operations for RelHistMstDetSolicitudCotizacion
+- name: documento
+  description: |
+    DocumentoController operations for Documento
+- name: documento_requerido
+  description: |
+    DocumentoRequeridoController operations for DocumentoRequerido
+- name: documento_cotizacion
+  description: |
+    DocumentoCotizacionController operations for DocumentoCotizacion
+- name: rel_mst_solicitud_cotizacion_documento
+  description: |
+    RelMstSolicitudCotizacionDocumentoController operations for RelMstSolicitudCotizacionDocumento
