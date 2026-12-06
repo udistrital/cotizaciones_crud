@@ -23,7 +23,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -40,11 +41,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -148,7 +150,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -165,11 +168,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -273,7 +277,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -290,11 +295,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -398,7 +404,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -415,11 +422,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -523,7 +531,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -540,11 +549,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -648,7 +658,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -665,11 +676,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -773,7 +785,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -790,11 +803,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -898,7 +912,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -915,11 +930,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1023,7 +1039,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1040,11 +1057,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1148,7 +1166,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1165,11 +1184,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1273,7 +1293,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1290,11 +1311,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1398,7 +1420,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1415,11 +1438,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1523,7 +1547,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1540,11 +1565,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1648,7 +1674,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1665,11 +1692,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1773,7 +1801,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1790,11 +1819,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -1898,7 +1928,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -1915,11 +1946,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2023,7 +2055,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2040,11 +2073,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2148,7 +2182,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2165,11 +2200,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2273,7 +2309,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2290,11 +2327,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2398,7 +2436,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2415,11 +2454,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2523,7 +2563,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2540,11 +2581,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2649,7 +2691,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2666,11 +2709,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
@@ -2775,7 +2819,8 @@ paths:
       parameters:
       - in: query
         name: query
-        description: Filter. e.g. col1:v1,col2:v2 ...
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
         type: string
       - in: query
         name: fields
@@ -2792,11 +2837,12 @@ paths:
         type: string
       - in: query
         name: limit
-        description: Limit the size of result set. Must be an integer
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
         type: string
       - in: query
         name: offset
-        description: Start position of result set. Must be an integer
+        description: Start position of result set. Must be a non-negative integer
         type: string
       responses:
         "200":
