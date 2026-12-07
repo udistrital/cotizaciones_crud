@@ -1656,6 +1656,50 @@
                 }
             }
         },
+        "/hist_mst_solicitud_cotizacion/por-tipo": {
+            "get": {
+                "tags": [
+                    "hist_mst_solicitud_cotizacion"
+                ],
+                "description": "Solicitudes vigentes cuyos detalles activos son de bien, de servicio o mixtos\n\u003cbr\u003e",
+                "operationId": "HistMstSolicitudCotizacionPorTipoController.Get Por Tipo",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "tipo",
+                        "description": "BIEN, SERVICIO o MIXTO",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "limit",
+                        "description": "Número de solicitudes por página. 0 significa sin límite. Por defecto 10",
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "offset",
+                        "description": "Posición de inicio de la página. Por defecto 0",
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "schema": {
+                            "$ref": "#/definitions/models.HistMstSolicitudCotizacion"
+                        }
+                    },
+                    "400": {
+                        "description": "tipo, limit u offset no válidos"
+                    },
+                    "500": {
+                        "description": "error de configuración o de base de datos"
+                    }
+                }
+            }
+        },
         "/hist_mst_solicitud_cotizacion/{id}": {
             "get": {
                 "tags": [
