@@ -47,11 +47,17 @@ func literalArreglo(ids []int64) string {
 //
 // tipo es BIEN, SERVICIO o MIXTO. BIEN exige que todos los detalles vigentes pertenezcan a
 // bien, lista de la que se toman los IDs de bien; SERVICIO hace lo mismo con servicio.
-// MIXTO exige al menos dos tipos distintos, sin usar las listas. Solo cuentan las versiones
-// vigentes y activos del maestro, las relaciones activas y los detalles vigentes y activos.
+// MIXTO exige al menos dos tipos distintos por ID, sin usar las listas. Supuesto vigente: bien y
+// servicio son dos tipos distintos, y la clasificación BIEN, SERVICIO y MIXTO se apoya en ese
+// supuesto. Si aparecen varios tipos de bien o de servicio, la clasificación debe revisarse.
+// Solo cuentan las versiones vigentes y activos del maestro, las relaciones activas y los detalles vigentes y activos.
 //
 // La página sale ordenada por Id descendente. Un tipo distinto de los tres valores
 // devuelve ErrTipoInvalido sin consultar la base de datos.
+//
+// limit se usa como LIMIT literal: debe ser mayor que cero. El modelo no interpreta cero
+// como sin límite, porque la consulta usa SQL directo y no la omisión de LIMIT del ORM. El
+// controlador traduce limit=0 al máximo entero antes de llamar a esta función.
 func GetAllHistMstSolicitudCotizacionPorTipo(tipo string, bien, servicio []int64, offset, limit int64) ([]interface{}, int64, error) {
 	var condicion string
 	var argsCondicion []interface{}

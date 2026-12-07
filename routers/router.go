@@ -90,6 +90,7 @@ func init() {
 
 		beego.NSNamespace("/hist_mst_solicitud_cotizacion",
 			beego.NSInclude(
+				&controllers.HistMstSolicitudCotizacionPorTipoController{},
 				&controllers.HistMstSolicitudCotizacionController{},
 			),
 		),

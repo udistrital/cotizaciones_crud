@@ -502,6 +502,15 @@ func init() {
 			Filters:          nil,
 			Params:           nil})
 
+	beego.GlobalControllerRouter["github.com/udistrital/cotizaciones_crud/controllers:HistMstSolicitudCotizacionPorTipoController"] = append(beego.GlobalControllerRouter["github.com/udistrital/cotizaciones_crud/controllers:HistMstSolicitudCotizacionPorTipoController"],
+		beego.ControllerComments{
+			Method:           "Get",
+			Router:           `/por-tipo`,
+			AllowHTTPMethods: []string{"get"},
+			MethodParams:     param.Make(),
+			Filters:          nil,
+			Params:           nil})
+
 	beego.GlobalControllerRouter["github.com/udistrital/cotizaciones_crud/controllers:MstCotizacionController"] = append(beego.GlobalControllerRouter["github.com/udistrital/cotizaciones_crud/controllers:MstCotizacionController"],
 		beego.ControllerComments{
 			Method:           "Post",
