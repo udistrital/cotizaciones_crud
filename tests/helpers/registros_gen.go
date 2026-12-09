@@ -263,7 +263,7 @@ func NuevoHistMstSolicitudCotizacion(t *testing.T) *models.HistMstSolicitudCotiz
 		FechaProcesamiento:       Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		EstadoId:                 1,
 		UnidadEjecutoraId:        Ptr(1),
-		TipoNecesidadId:          Ptr(1),
+		TipoBienServicioId:       Ptr(1),
 		Titulo:                   Ptr("Prueba"),
 		FechaApertura:            models.NuevaFecha(2026, time.January, 15),
 		FechaCierre:              models.NuevaFecha(2026, time.January, 15),
