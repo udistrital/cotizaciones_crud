@@ -3319,7 +3319,7 @@ definitions:
       TipoContratoId:
         type: integer
         format: int64
-      TipoNecesidadId:
+      TipoBienServicioId:
         type: integer
         format: int64
       Titulo:
