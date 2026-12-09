@@ -75,7 +75,7 @@ CREATE TABLE "cotizaciones"."hist_mst_solicitud_cotizacion" (
   "fecha_procesamiento" timestamp,
   "estado_id" integer NOT NULL,
   "unidad_ejecutora_id" integer,
-  "tipo_necesidad_id" integer,
+  "tipo_bien_servicio_id" integer,
   "titulo" text,
   "fecha_apertura" date,
   "fecha_cierre" date,
@@ -385,6 +385,8 @@ CREATE INDEX "idx_hist_mst_solicitud_cotizacion_mst_solicitud_cotizacion_id" ON 
 CREATE INDEX "idx_hist_mst_solicitud_cotizacion_estado_id" ON "cotizaciones"."hist_mst_solicitud_cotizacion" ("estado_id");
 
 CREATE INDEX "idx_hist_mst_solicitud_cotizacion_unidad_ejecutora_id" ON "cotizaciones"."hist_mst_solicitud_cotizacion" ("unidad_ejecutora_id");
+
+CREATE INDEX "idx_hist_mst_solicitud_cotizacion_tipo_bien_servicio_id" ON "cotizaciones"."hist_mst_solicitud_cotizacion" ("tipo_bien_servicio_id");
 
 CREATE INDEX "idx_hist_mst_solicitud_cotizacion_medio_pago_id" ON "cotizaciones"."hist_mst_solicitud_cotizacion" ("medio_pago_id");
 
