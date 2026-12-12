@@ -281,6 +281,7 @@ CREATE TABLE "cotizaciones"."rel_hist_mst_det_cotizacion" (
 CREATE TABLE "cotizaciones"."documento" (
   "id" serial PRIMARY KEY,
   "tipo_documento_id" integer NOT NULL,
+  "nombre" text,
   "enlace" text NOT NULL,
   "activo" boolean NOT NULL DEFAULT (true),
   "fecha_creacion" timestamp NOT NULL DEFAULT (now()),

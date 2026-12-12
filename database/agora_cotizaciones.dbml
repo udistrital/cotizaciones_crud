@@ -453,6 +453,7 @@ Table cotizaciones.rel_hist_mst_det_cotizacion {
 Table cotizaciones.documento {
   ~id
   tipo_documento_id integer [not null]
+  nombre text
   enlace text [not null]
   ~campos_auditoria
 
