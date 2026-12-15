@@ -17,7 +17,7 @@ type HistMstSolicitudCotizacion struct {
 	FechaProcesamiento       *time.Time                  `orm:"column(fecha_procesamiento);type(timestamp without time zone);null"`
 	EstadoId                 int                         `orm:"column(estado_id)"`
 	UnidadEjecutoraId        *int                        `orm:"column(unidad_ejecutora_id);null"`
-	TipoNecesidadId          *int                        `orm:"column(tipo_necesidad_id);null"`
+	TipoBienServicioId       *int                        `orm:"column(tipo_bien_servicio_id);null"`
 	Titulo                   *string                     `orm:"column(titulo);null"`
 	FechaApertura            Fecha                       `orm:"column(fecha_apertura);type(date);null"`
 	FechaCierre              Fecha                       `orm:"column(fecha_cierre);type(date);null"`
@@ -133,7 +133,7 @@ func UpdateHistMstSolicitudCotizacionById(m *HistMstSolicitudCotizacion, columna
 		var num int64
 		if len(columnas) == 0 {
 			columnas = []string{"MstSolicitudCotizacionId", "NumeroSolicitud", "Vigencia", "Consecutivo",
-				"FechaProcesamiento", "EstadoId", "UnidadEjecutoraId", "TipoNecesidadId", "Titulo",
+				"FechaProcesamiento", "EstadoId", "UnidadEjecutoraId", "TipoBienServicioId", "Titulo",
 				"FechaApertura", "FechaCierre", "Objetivo", "Requisitos", "Observaciones",
 				"OrdenadorGastoId", "DependenciaSolicitanteId", "JustificacionSeleccion", "MedioPagoId",
 				"PlanAccion", "ResponsableTerceroId", "MetodoSeleccionId", "NumeroNecesidad",

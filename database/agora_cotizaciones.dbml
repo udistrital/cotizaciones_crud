@@ -130,7 +130,7 @@ Table cotizaciones.hist_mst_solicitud_cotizacion {
   fecha_procesamiento timestamp
   estado_id integer [not null]
   unidad_ejecutora_id integer
-  tipo_necesidad_id integer
+  tipo_bien_servicio_id integer
   titulo text
   fecha_apertura date
   fecha_cierre date
@@ -158,6 +158,7 @@ Table cotizaciones.hist_mst_solicitud_cotizacion {
     mst_solicitud_cotizacion_id [name: 'idx_hist_mst_solicitud_cotizacion_mst_solicitud_cotizacion_id']
     estado_id [name: 'idx_hist_mst_solicitud_cotizacion_estado_id']
     unidad_ejecutora_id [name: 'idx_hist_mst_solicitud_cotizacion_unidad_ejecutora_id']
+    tipo_bien_servicio_id [name: 'idx_hist_mst_solicitud_cotizacion_tipo_bien_servicio_id']
     medio_pago_id [name: 'idx_hist_mst_solicitud_cotizacion_medio_pago_id']
     responsable_tercero_id [name: 'idx_hist_mst_solicitud_cotizacion_responsable_tercero_id']
     metodo_seleccion_id [name: 'idx_hist_mst_solicitud_cotizacion_metodo_seleccion_id']
