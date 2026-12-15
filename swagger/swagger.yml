@@ -3020,6 +3020,8 @@ definitions:
       Id:
         type: integer
         format: int64
+      Nombre:
+        type: string
       TipoDocumentoId:
         type: integer
         format: int64

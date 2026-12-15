@@ -11,6 +11,7 @@ import (
 type Documento struct {
 	Id                    int       `orm:"column(id);pk;auto"`
 	TipoDocumentoId       int       `orm:"column(tipo_documento_id)"`
+	Nombre                *string   `orm:"column(nombre);null" json:"Nombre,omitempty"`
 	Enlace                string    `orm:"column(enlace)"`
 	Activo                bool      `orm:"column(activo)"`
 	FechaCreacion         time.Time `orm:"column(fecha_creacion);type(timestamp without time zone)"`
@@ -106,7 +107,7 @@ func UpdateDocumentoById(m *Documento, columnas ...string) (err error) {
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if len(columnas) == 0 {
-			columnas = []string{"TipoDocumentoId", "Enlace", "Activo", "FechaModificacion", "UsuarioModificacionId"}
+			columnas = []string{"TipoDocumentoId", "Nombre", "Enlace", "Activo", "FechaModificacion", "UsuarioModificacionId"}
 			// usuario_creacion_id solo se asigna cuando el almacenado es null (D1); con valor no cambia (D2)
 			if v.UsuarioCreacionId == nil && m.UsuarioCreacionId != nil {
 				columnas = append(columnas, "UsuarioCreacionId")
