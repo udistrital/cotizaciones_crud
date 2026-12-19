@@ -71,6 +71,7 @@ func NuevoDocumento(t *testing.T) *models.Documento {
 	t.Helper()
 	return &models.Documento{
 		TipoDocumentoId:       1,
+		Nombre:                Ptr("Prueba"),
 		Enlace:                "Prueba",
 		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: Ptr(1),
@@ -235,6 +236,7 @@ func NuevoHistMstCotizacion(t *testing.T) *models.HistMstCotizacion {
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
 		AnteriorId:            nil,
+		EstadoId:              1,
 		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: Ptr(1),
 	}
@@ -250,6 +252,31 @@ func CrearHistMstCotizacion(t *testing.T) *models.HistMstCotizacion {
 		t.Fatal("No se pudo crear HistMstCotizacion:", err)
 	}
 	EliminarAlFinal(t, "hist_mst_cotizacion", v.Id)
+	return v
+}
+
+func NuevoHistMstCotizacionEstadoHist(t *testing.T) *models.HistMstCotizacionEstadoHist {
+	t.Helper()
+	return &models.HistMstCotizacionEstadoHist{
+		ResponsableTerceroId:  1,
+		Justificacion:         "Prueba",
+		EstadoHistId:          1,
+		HistMstCotizacionId:   &models.HistMstCotizacion{Id: CrearHistMstCotizacion(t).Id},
+		UsuarioCreacionId:     Ptr(1),
+		UsuarioModificacionId: Ptr(1),
+	}
+}
+
+func CrearHistMstCotizacionEstadoHist(t *testing.T) *models.HistMstCotizacionEstadoHist {
+	t.Helper()
+	v := NuevoHistMstCotizacionEstadoHist(t)
+	v.Activo = true
+	v.FechaCreacion = time.Now()
+	v.FechaModificacion = time.Now()
+	if _, err := models.AddHistMstCotizacionEstadoHist(v); err != nil {
+		t.Fatal("No se pudo crear HistMstCotizacionEstadoHist:", err)
+	}
+	EliminarAlFinal(t, "hist_mst_cotizacion_estado_hist", v.Id)
 	return v
 }
 

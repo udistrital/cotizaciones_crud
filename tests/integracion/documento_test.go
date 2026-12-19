@@ -75,6 +75,36 @@ func TestDocumentoDelete(t *testing.T) {
 	t.Log("TestDocumentoDelete Finalizado Correctamente (OK)")
 }
 
+// El campo Nombre es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestDocumentoNombreOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostDocumento(t)
+	delete(cuerpo, "Nombre")
+	id := helpers.CrearPorPost(t, rutaDocumento, tablaDocumento, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaDocumento, id); dato["Nombre"] != nil {
+		t.Error("Se esperaba Nombre nulo al omitirlo y se obtuvo", dato["Nombre"])
+	}
+	if valor := helpers.Fila(t, tablaDocumento, id)["nombre"]; valor != nil {
+		t.Error("Se esperaba nombre NULL en la base de datos al omitir Nombre y se obtuvo", valor)
+	}
+	t.Log("TestDocumentoNombreOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestDocumentoNombreOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostDocumento(t)
+	cuerpo["Nombre"] = nil
+	id := helpers.CrearPorPost(t, rutaDocumento, tablaDocumento, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaDocumento, id); dato["Nombre"] != nil {
+		t.Error("Se esperaba Nombre nulo al enviar null y se obtuvo", dato["Nombre"])
+	}
+	if valor := helpers.Fila(t, tablaDocumento, id)["nombre"]; valor != nil {
+		t.Error("Se esperaba nombre NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestDocumentoNombreOpcionalNulo Finalizado Correctamente (OK)")
+}
+
 // El campo UsuarioCreacionId es opcional: si se omite del payload, o se envía null, el
 // servicio lo devuelve como null y la base de datos lo guarda como NULL.
 func TestDocumentoUsuarioCreacionIdOpcionalOmitido(t *testing.T) {

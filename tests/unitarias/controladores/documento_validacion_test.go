@@ -21,6 +21,7 @@ func cuerpoValidacionDocumento(t *testing.T) map[string]interface{} {
 	t.Helper()
 	return helpers.AMapa(t, &models.Documento{
 		TipoDocumentoId:       1,
+		Nombre:                helpers.Ptr("Prueba"),
 		Enlace:                "Prueba",
 		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: helpers.Ptr(1),

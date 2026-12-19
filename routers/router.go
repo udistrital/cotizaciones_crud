@@ -22,6 +22,12 @@ func init() {
 			),
 		),
 
+		beego.NSNamespace("/hist_mst_cotizacion_estado_hist",
+			beego.NSInclude(
+				&controllers.HistMstCotizacionEstadoHistController{},
+			),
+		),
+
 		beego.NSNamespace("/mst_cotizacion",
 			beego.NSInclude(
 				&controllers.MstCotizacionController{},

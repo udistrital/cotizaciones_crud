@@ -31,6 +31,7 @@ func cuerpoValidacionHistMstCotizacion(t *testing.T) map[string]interface{} {
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
 		AnteriorId:            &models.HistMstCotizacion{Id: 1},
+		EstadoId:              1,
 		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: helpers.Ptr(1),
 	})
@@ -175,10 +176,41 @@ func TestHistMstCotizacionPutSinRegistroActual(t *testing.T) {
 	}
 }
 
+// La columna estado_id es NOT NULL: POST sin EstadoId, con null
+// responde 400 sin insertar (el valor cero de Go no reemplaza al campo ausente).
+func TestHistMstCotizacionPostSinEstadoId(t *testing.T) {
+	for nombre, modificar := range map[string]func(map[string]interface{}){
+		"omitido": func(c map[string]interface{}) { delete(c, "EstadoId") },
+		"null":    func(c map[string]interface{}) { c["EstadoId"] = nil },
+	} {
+		t.Run(nombre, func(t *testing.T) {
+			cuerpo := cuerpoValidacionHistMstCotizacion(t)
+			modificar(cuerpo)
+			helpers.ProbarPostRechazado(t, rutaValidacionHistMstCotizacion, cuerpo)
+		})
+	}
+}
+
+// La columna estado_id es NOT NULL: PUT sin EstadoId, con null
+// responde 400 sin actualizar.
+func TestHistMstCotizacionPutSinEstadoId(t *testing.T) {
+	for nombre, modificar := range map[string]func(map[string]interface{}){
+		"omitido": func(c map[string]interface{}) { delete(c, "EstadoId") },
+		"null":    func(c map[string]interface{}) { c["EstadoId"] = nil },
+	} {
+		t.Run(nombre, func(t *testing.T) {
+			cuerpo := cuerpoValidacionHistMstCotizacion(t)
+			modificar(cuerpo)
+			helpers.ProbarPutRechazado(t, rutaValidacionHistMstCotizacion, cuerpo)
+		})
+	}
+}
+
 // Los campos obligatorios numéricos o booleanos enviados explícitamente con 0 o false
 // son válidos: la validación solo rechaza el campo ausente o null.
 func TestHistMstCotizacionPostObligatoriosConCeroOFalse(t *testing.T) {
 	cuerpo := cuerpoValidacionHistMstCotizacion(t)
 	cuerpo["RegistroActual"] = false
+	cuerpo["EstadoId"] = 0
 	helpers.VerificarExito(t, helpers.Peticion(http.MethodPost, rutaValidacionHistMstCotizacion+"/", helpers.JSON(t, cuerpo)), http.StatusCreated)
 }
