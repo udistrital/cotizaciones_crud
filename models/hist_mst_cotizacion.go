@@ -20,6 +20,7 @@ type HistMstCotizacion struct {
 	SoporteCotizacion     string             `orm:"column(soporte_cotizacion);type(uuid)"`
 	RegistroActual        bool               `orm:"column(registro_actual)"`
 	AnteriorId            *HistMstCotizacion `orm:"column(anterior_id);rel(fk);null"`
+	EstadoId              int                `orm:"column(estado_id)"`
 	Activo                bool               `orm:"column(activo)"`
 	FechaCreacion         time.Time          `orm:"column(fecha_creacion);type(timestamp without time zone)"`
 	UsuarioCreacionId     *int               `orm:"column(usuario_creacion_id);null"`
@@ -114,7 +115,7 @@ func UpdateHistMstCotizacionById(m *HistMstCotizacion, columnas ...string) (err 
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if len(columnas) == 0 {
-			columnas = []string{"MstCotizacionId", "AnteriorId", "FechaEnvio", "Descripcion", "InformacionEntrega",
+			columnas = []string{"MstCotizacionId", "AnteriorId", "EstadoId", "FechaEnvio", "Descripcion", "InformacionEntrega",
 				"Descuentos", "Observaciones", "FechaVencimiento", "SoporteCotizacion", "RegistroActual", "Activo",
 				"FechaModificacion", "UsuarioModificacionId"}
 			// usuario_creacion_id solo se asigna cuando el almacenado es null (D1); con valor no cambia (D2)

@@ -30,6 +30,7 @@ func (c *HistMstCotizacionController) URLMapping() {
 // obligatoriosHistMstCotizacion son los campos de columnas NOT NULL que no son llave foránea: en POST y PUT
 // no pueden faltar, ser null ni, si son texto, estar vacíos.
 var obligatoriosHistMstCotizacion = []string{
+	"EstadoId",
 	"FechaEnvio",
 	"FechaVencimiento",
 	"SoporteCotizacion",

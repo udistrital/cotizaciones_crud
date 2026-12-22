@@ -12,12 +12,134 @@ import (
 
 // Pruebas unitarias de models.AddDocumento para los campos escalares opcionales, sin base de datos.
 
+// TestDocumentoNombre verifica el valor de nombre en el INSERT para
+// los tres casos del campo Nombre.
+func TestDocumentoNombre(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		m := &models.Documento{
+			TipoDocumentoId:       1,
+			Enlace:                "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		if _, err := models.AddDocumento(m); err != nil {
+			t.Fatal("No se pudo agregar Documento:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "nombre", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		m := &models.Documento{
+			TipoDocumentoId:       1,
+			Enlace:                "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+			Nombre:                nil,
+		}
+		if _, err := models.AddDocumento(m); err != nil {
+			t.Fatal("No se pudo agregar Documento:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "nombre", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		m := &models.Documento{
+			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
+			Enlace:                "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.Nombre)
+		if _, err := models.AddDocumento(m); err != nil {
+			t.Fatal("No se pudo agregar Documento:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "nombre", esperado)
+	})
+}
+
+// TestDocumentoNombreGet verifica la lectura de nombre: NULL en la base
+// de datos llega como nil y un valor llega igual.
+func TestDocumentoNombreGet(t *testing.T) {
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(map[string]interface{}{"nombre": nil})
+		v, err := models.GetDocumentoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar Documento:", err)
+		}
+		helpers.VerificarValorLeido(t, "Nombre", nil, helpers.Desreferenciar(v.Nombre))
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		esperado := helpers.Desreferenciar(helpers.Ptr("Prueba"))
+		helpers.DefinirFila(map[string]interface{}{"nombre": esperado})
+		v, err := models.GetDocumentoById(1)
+		if err != nil {
+			t.Fatal("No se pudo consultar Documento:", err)
+		}
+		helpers.VerificarValorLeido(t, "Nombre", esperado, helpers.Desreferenciar(v.Nombre))
+	})
+}
+
+// TestDocumentoNombreUpdate verifica el valor de nombre en el UPDATE
+// para los tres casos del campo Nombre.
+func TestDocumentoNombreUpdate(t *testing.T) {
+	t.Run("omitido", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Documento{
+			Id:                    1,
+			TipoDocumentoId:       1,
+			Enlace:                "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		if err := models.UpdateDocumentoById(m); err != nil {
+			t.Fatal("No se pudo actualizar Documento:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "nombre", nil)
+	})
+
+	t.Run("null", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Documento{
+			Id:                    1,
+			TipoDocumentoId:       1,
+			Enlace:                "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+			Nombre:                nil,
+		}
+		if err := models.UpdateDocumentoById(m); err != nil {
+			t.Fatal("No se pudo actualizar Documento:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "nombre", nil)
+	})
+
+	t.Run("valor", func(t *testing.T) {
+		helpers.DefinirFila(nil)
+		m := &models.Documento{
+			Id:                    1,
+			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
+			Enlace:                "Prueba",
+			UsuarioCreacionId:     helpers.Ptr(1),
+			UsuarioModificacionId: helpers.Ptr(1),
+		}
+		esperado := helpers.Desreferenciar(m.Nombre)
+		if err := models.UpdateDocumentoById(m); err != nil {
+			t.Fatal("No se pudo actualizar Documento:", err)
+		}
+		helpers.VerificarColumnaEnviada(t, "nombre", esperado)
+	})
+}
+
 // TestDocumentoUsuarioCreacionId verifica el valor de usuario_creacion_id en el INSERT para
 // los tres casos del campo UsuarioCreacionId.
 func TestDocumentoUsuarioCreacionId(t *testing.T) {
 	t.Run("omitido", func(t *testing.T) {
 		m := &models.Documento{
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioModificacionId: helpers.Ptr(1),
 		}
@@ -30,6 +152,7 @@ func TestDocumentoUsuarioCreacionId(t *testing.T) {
 	t.Run("null", func(t *testing.T) {
 		m := &models.Documento{
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     nil,
@@ -43,6 +166,7 @@ func TestDocumentoUsuarioCreacionId(t *testing.T) {
 	t.Run("valor", func(t *testing.T) {
 		m := &models.Documento{
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: helpers.Ptr(1),
@@ -86,6 +210,7 @@ func TestDocumentoUsuarioCreacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                    1,
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioModificacionId: helpers.Ptr(1),
 		}
@@ -100,6 +225,7 @@ func TestDocumentoUsuarioCreacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                    1,
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     nil,
@@ -115,6 +241,7 @@ func TestDocumentoUsuarioCreacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                    1,
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     helpers.Ptr(7),
@@ -130,6 +257,7 @@ func TestDocumentoUsuarioCreacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                    1,
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioModificacionId: helpers.Ptr(1),
 			UsuarioCreacionId:     helpers.Ptr(9),
@@ -147,6 +275,7 @@ func TestDocumentoUsuarioModificacionId(t *testing.T) {
 	t.Run("omitido", func(t *testing.T) {
 		m := &models.Documento{
 			TipoDocumentoId:   1,
+			Nombre:            helpers.Ptr("Prueba"),
 			Enlace:            "Prueba",
 			UsuarioCreacionId: helpers.Ptr(1),
 		}
@@ -159,6 +288,7 @@ func TestDocumentoUsuarioModificacionId(t *testing.T) {
 	t.Run("null", func(t *testing.T) {
 		m := &models.Documento{
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: nil,
@@ -172,6 +302,7 @@ func TestDocumentoUsuarioModificacionId(t *testing.T) {
 	t.Run("valor", func(t *testing.T) {
 		m := &models.Documento{
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: helpers.Ptr(1),
@@ -215,6 +346,7 @@ func TestDocumentoUsuarioModificacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                1,
 			TipoDocumentoId:   1,
+			Nombre:            helpers.Ptr("Prueba"),
 			Enlace:            "Prueba",
 			UsuarioCreacionId: helpers.Ptr(1),
 		}
@@ -229,6 +361,7 @@ func TestDocumentoUsuarioModificacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                    1,
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: nil,
@@ -244,6 +377,7 @@ func TestDocumentoUsuarioModificacionIdUpdate(t *testing.T) {
 		m := &models.Documento{
 			Id:                    1,
 			TipoDocumentoId:       1,
+			Nombre:                helpers.Ptr("Prueba"),
 			Enlace:                "Prueba",
 			UsuarioCreacionId:     helpers.Ptr(1),
 			UsuarioModificacionId: helpers.Ptr(1),

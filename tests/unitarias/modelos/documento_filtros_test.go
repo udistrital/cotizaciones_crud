@@ -50,7 +50,7 @@ func TestDocumentoGetAllFiltroIn(t *testing.T) {
 func TestDocumentoGetAllFiltroOr(t *testing.T) {
 	helpers.LimpiarSentencia()
 	helpers.DefinirFilas(map[string]interface{}{"id": 1})
-	if _, _, err := models.GetAllDocumento(map[string]string{"Enlace__icontains": "verif|hola"}, nil, nil, nil, 0, 10); err != nil {
+	if _, _, err := models.GetAllDocumento(map[string]string{"Nombre__icontains": "verif|hola"}, nil, nil, nil, 0, 10); err != nil {
 		t.Fatal("Se esperaba __icontains con | sin error y se obtuvo:", err)
 	}
 	helpers.VerificarSQL(t, " OR ")
@@ -61,7 +61,7 @@ func TestDocumentoGetAllFiltroOr(t *testing.T) {
 func TestDocumentoGetAllFiltroEscape(t *testing.T) {
 	helpers.LimpiarSentencia()
 	helpers.DefinirFilas(map[string]interface{}{"id": 1})
-	if _, _, err := models.GetAllDocumento(map[string]string{"Enlace__icontains": "a\\|b"}, nil, nil, nil, 0, 10); err != nil {
+	if _, _, err := models.GetAllDocumento(map[string]string{"Nombre__icontains": "a\\|b"}, nil, nil, nil, 0, 10); err != nil {
 		t.Fatal("Se esperaba __icontains con \\| sin error y se obtuvo:", err)
 	}
 	helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 1)
@@ -72,7 +72,7 @@ func TestDocumentoGetAllFiltroEscape(t *testing.T) {
 func TestDocumentoGetAllFiltroAnd(t *testing.T) {
 	helpers.LimpiarSentencia()
 	helpers.DefinirFilas(map[string]interface{}{"id": 1})
-	if _, _, err := models.GetAllDocumento(map[string]string{"Id": "1", "Enlace__icontains": "x"}, nil, nil, nil, 0, 10); err != nil {
+	if _, _, err := models.GetAllDocumento(map[string]string{"Id": "1", "Nombre__icontains": "x"}, nil, nil, nil, 0, 10); err != nil {
 		t.Fatal("Se esperaba un filtro compuesto sin error y se obtuvo:", err)
 	}
 	helpers.VerificarSQL(t, " AND ")

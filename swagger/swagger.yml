@@ -1155,6 +1155,133 @@ paths:
           description: '{string} delete success!'
         "404":
           description: not found resource
+  /hist_mst_cotizacion_estado_hist/:
+    get:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        get HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply
+          to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be a non-negative integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+        "404":
+          description: not found resource
+    post:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        create HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for HistMstCotizacionEstadoHist content
+        required: true
+        schema:
+          $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+      responses:
+        "201":
+          description: '{int} models.HistMstCotizacionEstadoHist'
+        "400":
+          description: the request contains incorrect syntax
+  /hist_mst_cotizacion_estado_hist/{id}:
+    get:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        get HistMstCotizacionEstadoHist by id
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+        "404":
+          description: not found resource
+    put:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        update the HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for HistMstCotizacionEstadoHist content
+        required: true
+        schema:
+          $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+        "400":
+          description: the request contains incorrect syntax
+    delete:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        delete the HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "404":
+          description: not found resource
   /hist_mst_solicitud_cotizacion/:
     get:
       tags:
@@ -3216,6 +3343,9 @@ definitions:
         type: string
       Descuentos:
         type: string
+      EstadoId:
+        type: integer
+        format: int64
       FechaCreacion:
         type: string
         format: datetime
@@ -3241,6 +3371,37 @@ definitions:
         type: boolean
       SoporteCotizacion:
         type: string
+      UsuarioCreacionId:
+        type: integer
+        format: int64
+      UsuarioModificacionId:
+        type: integer
+        format: int64
+  models.HistMstCotizacionEstadoHist:
+    title: HistMstCotizacionEstadoHist
+    type: object
+    properties:
+      Activo:
+        type: boolean
+      EstadoHistId:
+        type: integer
+        format: int64
+      FechaCreacion:
+        type: string
+        format: datetime
+      FechaModificacion:
+        type: string
+        format: datetime
+      HistMstCotizacionId:
+        $ref: '#/definitions/models.HistMstCotizacion'
+      Id:
+        type: integer
+        format: int64
+      Justificacion:
+        type: string
+      ResponsableTerceroId:
+        type: integer
+        format: int64
       UsuarioCreacionId:
         type: integer
         format: int64
@@ -3318,10 +3479,10 @@ definitions:
       ResponsableTerceroId:
         type: integer
         format: int64
-      TipoContratoId:
+      TipoBienServicioId:
         type: integer
         format: int64
-      TipoBienServicioId:
+      TipoContratoId:
         type: integer
         format: int64
       Titulo:
@@ -3684,6 +3845,9 @@ tags:
 - name: hist_mst_solicitud_cotizacion_estado_hist
   description: |
     HistMstSolicitudCotizacionEstadoHistController operations for HistMstSolicitudCotizacionEstadoHist
+- name: hist_mst_cotizacion_estado_hist
+  description: |
+    HistMstCotizacionEstadoHistController operations for HistMstCotizacionEstadoHist
 - name: mst_cotizacion
   description: |
     MstCotizacionController operations for MstCotizacion
