@@ -77,6 +77,16 @@ type VersionSolicitudListado struct {
 	DependenciaSolicitanteId *int
 }
 
+// ListadoVersionesResponse representa el envelope estándar del listado de
+// versiones. Total cuenta las filas filtradas antes de aplicar la paginación.
+type ListadoVersionesResponse struct {
+	Success bool                      `json:"Success"`
+	Status  string                    `json:"Status"`
+	Message string                    `json:"Message"`
+	Data    []VersionSolicitudListado `json:"Data"`
+	Total   int64                     `json:"Total"`
+}
+
 // filaListadoVersiones es la fila interna de la consulta: el DTO más las
 // columnas de Total y conflicto que la sentencia agrega a cada fila. Beego la
 // lee por nombre de columna; el struct no está registrado en la ORM.

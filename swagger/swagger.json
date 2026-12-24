@@ -3994,6 +3994,117 @@
                 }
             }
         },
+        "/solicitudes-cotizacion/listado-versiones": {
+            "get": {
+                "tags": [
+                    "solicitudes-cotizacion"
+                ],
+                "description": "Lista versiones activas de maestros activos con visibilidad de solicitante o encargado.\n\u003cbr\u003eEn modo prioritaria devuelve una versión por solicitud: modificación, revisión y luego RegistroActual como fallback.\n\u003cbr\u003eEn modo estados devuelve todas las versiones coincidentes, sin deduplicar por maestro ni aplicar fallback.\n\u003cbr\u003eOrdena por Id descendente. Total cuenta versiones después de seleccionar y filtrar, antes de paginar.\n\u003cbr\u003e",
+                "operationId": "SolicitudCotizacionListadoController.Get Listado Versiones",
+                "parameters": [
+                    {
+                        "in": "query",
+                        "name": "modo",
+                        "description": "Modo de selección: prioritaria o estados",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "visibilidad",
+                        "description": "Alcance: solicitante o encargado",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "terceroId",
+                        "description": "Id positivo del tercero usado para filtrar la visibilidad",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "estadoModificandoId",
+                        "description": "Id positivo de MODIFICANDO_SOL_COT; requerido en modo prioritaria",
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "estadoRevisionId",
+                        "description": "Id positivo de EN_REVISION_ORD_COT y distinto de estadoModificandoId; requerido en modo prioritaria",
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "estados",
+                        "description": "Ids positivos y distintos separados por |; requerido en modo estados",
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "vigencia",
+                        "description": "Vigencia positiva (1 a 32767); opcional",
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "unidadEjecutoraId",
+                        "description": "Id positivo de unidad ejecutora; opcional",
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "tipoBienServicioId",
+                        "description": "Id positivo de clasificación; opcional",
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "busqueda",
+                        "description": "Búsqueda literal sin distinción de mayúsculas en el título; opcional",
+                        "type": "string"
+                    },
+                    {
+                        "in": "query",
+                        "name": "pagina",
+                        "description": "Página base 0; default 0",
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "query",
+                        "name": "tamanio",
+                        "description": "Tamaño de página entre 1 y 100; default 10",
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "\"Envelope CRUD con Data y Total\"",
+                        "schema": {
+                            "$ref": "#/definitions/models.ListadoVersionesResponse"
+                        }
+                    },
+                    "400": {
+                        "description": "\"Parámetros inválidos\""
+                    },
+                    "409": {
+                        "description": "\"Conflicto de integridad por varias versiones prioritarias activas\""
+                    },
+                    "500": {
+                        "description": "\"Fallo interno al consultar el listado\""
+                    }
+                }
+            }
+        },
         "/validacion_ordenador/": {
             "get": {
                 "tags": [
@@ -4820,6 +4931,31 @@
                 }
             }
         },
+        "models.ListadoVersionesResponse": {
+            "title": "ListadoVersionesResponse",
+            "type": "object",
+            "properties": {
+                "Data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/models.VersionSolicitudListado"
+                    }
+                },
+                "Message": {
+                    "type": "string"
+                },
+                "Status": {
+                    "type": "string"
+                },
+                "Success": {
+                    "type": "boolean"
+                },
+                "Total": {
+                    "type": "integer",
+                    "format": "int64"
+                }
+            }
+        },
         "models.MstCotizacion": {
             "title": "MstCotizacion",
             "type": "object",
@@ -5252,6 +5388,52 @@
                     "format": "int64"
                 }
             }
+        },
+        "models.VersionSolicitudListado": {
+            "title": "VersionSolicitudListado",
+            "type": "object",
+            "properties": {
+                "DependenciaSolicitanteId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "EstadoId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "FechaApertura": {
+                    "type": "string"
+                },
+                "FechaCierre": {
+                    "type": "string"
+                },
+                "Id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "MstSolicitudCotizacionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "NumeroSolicitud": {
+                    "type": "string"
+                },
+                "TipoBienServicioId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "Titulo": {
+                    "type": "string"
+                },
+                "UnidadEjecutoraId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "Vigencia": {
+                    "type": "integer",
+                    "format": "int32"
+                }
+            }
         }
     },
     "tags": [
@@ -5350,6 +5532,10 @@
         {
             "name": "rel_mst_solicitud_cotizacion_documento",
             "description": "RelMstSolicitudCotizacionDocumentoController operations for RelMstSolicitudCotizacionDocumento\n"
+        },
+        {
+            "name": "solicitudes-cotizacion",
+            "description": "SolicitudCotizacionListadoController operations for the listing of versions\n"
         }
     ]
 }

@@ -31,24 +31,31 @@ func (c *SolicitudCotizacionListadoController) URLMapping() {
 	c.Mapping("GetListadoVersiones", c.GetListadoVersiones)
 }
 
-// GetListadoVersiones ...
+// GetListadoVersiones devuelve versiones de solicitud según su prioridad o los
+// estados indicados. Valida los filtros, consulta el modelo y responde con el
+// envelope CRUD; puede devolver 400 por parámetros inválidos, 409 por conflicto
+// de integridad o 500 por un fallo interno.
 // @Title Get Listado Versiones
-// @Description get the versions of the quotation requests: in modo prioritaria one version per request chosen by priority, in modo estados every active version whose state is listed
-// @Param	modo	query	string	true	"prioritaria o estados"
-// @Param	visibilidad	query	string	true	"solicitante o encargado"
-// @Param	terceroId	query	int	true	"Id positivo del tercero de la visibilidad"
-// @Param	estadoModificandoId	query	int	false	"Id de MODIFICANDO_SOL_COT; requerido en modo prioritaria"
-// @Param	estadoRevisionId	query	int	false	"Id de EN_REVISION_ORD_COT; requerido en modo prioritaria"
-// @Param	estados	query	string	false	"Ids separados por |; requerido en modo estados"
-// @Param	vigencia	query	int	false	"vigencia de las versiones"
-// @Param	unidadEjecutoraId	query	int	false	"unidad ejecutora de la versión elegida"
-// @Param	tipoBienServicioId	query	int	false	"clasificación de la versión elegida"
-// @Param	busqueda	query	string	false	"texto literal en el título"
-// @Param	pagina	query	int	false	"página base 0; default 0"
-// @Param	tamanio	query	int	false	"tamaño de página entre 1 y 100; default 10"
-// @Success 200 {object} models.VersionSolicitudListado
-// @Failure 400 invalid parameters
-// @Failure 409 version integrity conflict
+// @Description Lista versiones activas de maestros activos con visibilidad de solicitante o encargado.
+// @Description En modo prioritaria devuelve una versión por solicitud: modificación, revisión y luego RegistroActual como fallback.
+// @Description En modo estados devuelve todas las versiones coincidentes, sin deduplicar por maestro ni aplicar fallback.
+// @Description Ordena por Id descendente. Total cuenta versiones después de seleccionar y filtrar, antes de paginar.
+// @Param modo query string true "Modo de selección: prioritaria o estados"
+// @Param visibilidad query string true "Alcance: solicitante o encargado"
+// @Param terceroId query int true "Id positivo del tercero usado para filtrar la visibilidad"
+// @Param estadoModificandoId query int false "Id positivo de MODIFICANDO_SOL_COT; requerido en modo prioritaria"
+// @Param estadoRevisionId query int false "Id positivo de EN_REVISION_ORD_COT y distinto de estadoModificandoId; requerido en modo prioritaria"
+// @Param estados query string false "Ids positivos y distintos separados por |; requerido en modo estados"
+// @Param vigencia query int false "Vigencia positiva (1 a 32767); opcional"
+// @Param unidadEjecutoraId query int false "Id positivo de unidad ejecutora; opcional"
+// @Param tipoBienServicioId query int false "Id positivo de clasificación; opcional"
+// @Param busqueda query string false "Búsqueda literal sin distinción de mayúsculas en el título; opcional"
+// @Param pagina query int false "Página base 0; default 0"
+// @Param tamanio query int false "Tamaño de página entre 1 y 100; default 10"
+// @Success 200 {object} models.ListadoVersionesResponse "Envelope CRUD con Data y Total"
+// @Failure 400 "Parámetros inválidos"
+// @Failure 409 "Conflicto de integridad por varias versiones prioritarias activas"
+// @Failure 500 "Fallo interno al consultar el listado"
 // @router /listado-versiones [get]
 func (c *SolicitudCotizacionListadoController) GetListadoVersiones() {
 	// Los modos y las visibilidades son listas cerradas: un valor desconocido
@@ -159,7 +166,13 @@ func (c *SolicitudCotizacionListadoController) GetListadoVersiones() {
 	if lista == nil {
 		lista = []models.VersionSolicitudListado{}
 	}
-	c.Data["json"] = map[string]interface{}{"Success": true, "Status": "200", "Message": "Request successful", "Data": lista, "Total": total}
+	c.Data["json"] = models.ListadoVersionesResponse{
+		Success: true,
+		Status:  "200",
+		Message: "Request successful",
+		Data:    lista,
+		Total:   total,
+	}
 	c.ServeJSON()
 }
 
