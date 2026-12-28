@@ -49,6 +49,11 @@ func TestSolicitudCotizacionObservacionProveedorPost(t *testing.T) {
 	sinRelSolicitudCotizacionProveedorId["RelSolicitudCotizacionProveedorId"] = nil
 	helpers.VerificarError(t, helpers.Peticion(http.MethodPost, rutaSolicitudCotizacionObservacionProveedor+"/", helpers.JSON(t, sinRelSolicitudCotizacionProveedorId)), http.StatusBadRequest)
 
+	// La llave foránea HistMstSolicitudCotizacionId es obligatoria
+	sinHistMstSolicitudCotizacionId := cuerpoPostSolicitudCotizacionObservacionProveedor(t)
+	sinHistMstSolicitudCotizacionId["HistMstSolicitudCotizacionId"] = nil
+	helpers.VerificarError(t, helpers.Peticion(http.MethodPost, rutaSolicitudCotizacionObservacionProveedor+"/", helpers.JSON(t, sinHistMstSolicitudCotizacionId)), http.StatusBadRequest)
+
 	helpers.ProbarPostInvalido(t, rutaSolicitudCotizacionObservacionProveedor)
 	t.Log("TestSolicitudCotizacionObservacionProveedorPost Finalizado Correctamente (OK)")
 }
@@ -63,6 +68,13 @@ func TestSolicitudCotizacionObservacionProveedorGetOne(t *testing.T) {
 		t.Fatal("No se pudo consultar RelSolicitudCotizacionProveedor:", err)
 	} else {
 		helpers.VerificarFKExpandida(t, dato, "RelSolicitudCotizacionProveedorId", relacionado)
+	}
+
+	// La llave foránea HistMstSolicitudCotizacionId viene expandida
+	if relacionado, err := models.GetHistMstSolicitudCotizacionById(creado.HistMstSolicitudCotizacionId.Id); err != nil {
+		t.Fatal("No se pudo consultar HistMstSolicitudCotizacion:", err)
+	} else {
+		helpers.VerificarFKExpandida(t, dato, "HistMstSolicitudCotizacionId", relacionado)
 	}
 
 	helpers.ProbarGetOneInexistente(t, rutaSolicitudCotizacionObservacionProveedor)
@@ -82,6 +94,16 @@ func TestSolicitudCotizacionObservacionProveedorGetAll(t *testing.T) {
 	}
 	if l := helpers.ConsultarGetAll(t, rutaSolicitudCotizacionObservacionProveedor, fmt.Sprintf("query=RelSolicitudCotizacionProveedorId.Id:%d", creado.RelSolicitudCotizacionProveedorId.Id)); !helpers.ContieneId(l, creado.Id) {
 		t.Error("Se esperaba el registro al filtrar por RelSolicitudCotizacionProveedorId.Id y se obtuvo", l)
+	}
+
+	// La llave foránea HistMstSolicitudCotizacionId viene expandida y se puede filtrar por ella
+	if relacionado, err := models.GetHistMstSolicitudCotizacionById(creado.HistMstSolicitudCotizacionId.Id); err != nil {
+		t.Fatal("No se pudo consultar HistMstSolicitudCotizacion:", err)
+	} else {
+		helpers.VerificarFKExpandida(t, dato, "HistMstSolicitudCotizacionId", relacionado)
+	}
+	if l := helpers.ConsultarGetAll(t, rutaSolicitudCotizacionObservacionProveedor, fmt.Sprintf("query=HistMstSolicitudCotizacionId.Id:%d", creado.HistMstSolicitudCotizacionId.Id)); !helpers.ContieneId(l, creado.Id) {
+		t.Error("Se esperaba el registro al filtrar por HistMstSolicitudCotizacionId.Id y se obtuvo", l)
 	}
 	t.Log("TestSolicitudCotizacionObservacionProveedorGetAll Finalizado Correctamente (OK)")
 }
@@ -108,6 +130,16 @@ func TestSolicitudCotizacionObservacionProveedorRelSolicitudCotizacionProveedorI
 	creado := helpers.CrearSolicitudCotizacionObservacionProveedor(t)
 	helpers.ProbarPutFKInexistente(t, rutaSolicitudCotizacionObservacionProveedor, tablaSolicitudCotizacionObservacionProveedor, creado.Id, "RelSolicitudCotizacionProveedorId")
 	t.Log("TestSolicitudCotizacionObservacionProveedorRelSolicitudCotizacionProveedorIdInexistente Finalizado Correctamente (OK)")
+}
+
+// La llave foránea HistMstSolicitudCotizacionId debe referenciar un registro existente: POST y PUT
+// responden 400 y no crean ni modifican registros.
+func TestSolicitudCotizacionObservacionProveedorHistMstSolicitudCotizacionIdInexistente(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	helpers.ProbarPostFKInexistente(t, rutaSolicitudCotizacionObservacionProveedor, tablaSolicitudCotizacionObservacionProveedor, cuerpoPostSolicitudCotizacionObservacionProveedor(t), "HistMstSolicitudCotizacionId")
+	creado := helpers.CrearSolicitudCotizacionObservacionProveedor(t)
+	helpers.ProbarPutFKInexistente(t, rutaSolicitudCotizacionObservacionProveedor, tablaSolicitudCotizacionObservacionProveedor, creado.Id, "HistMstSolicitudCotizacionId")
+	t.Log("TestSolicitudCotizacionObservacionProveedorHistMstSolicitudCotizacionIdInexistente Finalizado Correctamente (OK)")
 }
 
 // El campo Texto es opcional: si se omite del payload, o se envía null, el

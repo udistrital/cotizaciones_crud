@@ -16,6 +16,7 @@ import (
 // TestDocumentoCotizacionUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestDocumentoCotizacionUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearDocumentoCotizacion(t)
 	antes := helpers.Fila(t, tablaDocumentoCotizacion, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestDocumentoCotizacionUsuarioCreacionIdInmutable(t *testing.T) {
 // TestDocumentoCotizacionAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestDocumentoCotizacionAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearDocumentoCotizacion(t)
 	antes := helpers.Fila(t, tablaDocumentoCotizacion, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaDocumentoCotizacion, creado.Id)

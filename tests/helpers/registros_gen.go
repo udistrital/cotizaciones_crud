@@ -71,6 +71,7 @@ func NuevoDocumento(t *testing.T) *models.Documento {
 	t.Helper()
 	return &models.Documento{
 		TipoDocumentoId:       1,
+		Nombre:                Ptr("Prueba"),
 		Enlace:                "Prueba",
 		UsuarioCreacionId:     Ptr(1),
 		UsuarioModificacionId: Ptr(1),
@@ -267,6 +268,7 @@ func NuevoHistMstSolicitudCotizacion(t *testing.T) *models.HistMstSolicitudCotiz
 		Titulo:                   Ptr("Prueba"),
 		FechaApertura:            models.NuevaFecha(2026, time.January, 15),
 		FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+		FechaLimiteObservaciones: Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		Objetivo:                 Ptr("Prueba"),
 		Requisitos:               Ptr("Prueba"),
 		Observaciones:            Ptr("Prueba"),
@@ -538,6 +540,7 @@ func NuevoSolicitudCotizacionObservacionProveedor(t *testing.T) *models.Solicitu
 	return &models.SolicitudCotizacionObservacionProveedor{
 		Texto:                             Ptr("Prueba"),
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: CrearRelSolicitudCotizacionProveedor(t).Id},
+		HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: CrearHistMstSolicitudCotizacion(t).Id},
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		UsuarioCreacionId:                 Ptr(1),

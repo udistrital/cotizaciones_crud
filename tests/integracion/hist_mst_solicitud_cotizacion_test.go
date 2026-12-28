@@ -333,6 +333,36 @@ func TestHistMstSolicitudCotizacionTituloOpcionalNulo(t *testing.T) {
 	t.Log("TestHistMstSolicitudCotizacionTituloOpcionalNulo Finalizado Correctamente (OK)")
 }
 
+// El campo FechaLimiteObservaciones es opcional: si se omite del payload, o se envía null, el
+// servicio lo devuelve como null y la base de datos lo guarda como NULL.
+func TestHistMstSolicitudCotizacionFechaLimiteObservacionesOpcionalOmitido(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	delete(cuerpo, "FechaLimiteObservaciones")
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["FechaLimiteObservaciones"] != nil {
+		t.Error("Se esperaba FechaLimiteObservaciones nulo al omitirlo y se obtuvo", dato["FechaLimiteObservaciones"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["fecha_limite_observaciones"]; valor != nil {
+		t.Error("Se esperaba fecha_limite_observaciones NULL en la base de datos al omitir FechaLimiteObservaciones y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionFechaLimiteObservacionesOpcionalOmitido Finalizado Correctamente (OK)")
+}
+
+func TestHistMstSolicitudCotizacionFechaLimiteObservacionesOpcionalNulo(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
+	cuerpo := cuerpoPostHistMstSolicitudCotizacion(t)
+	cuerpo["FechaLimiteObservaciones"] = nil
+	id := helpers.CrearPorPost(t, rutaHistMstSolicitudCotizacion, tablaHistMstSolicitudCotizacion, cuerpo)
+	if dato := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacion, id); dato["FechaLimiteObservaciones"] != nil {
+		t.Error("Se esperaba FechaLimiteObservaciones nulo al enviar null y se obtuvo", dato["FechaLimiteObservaciones"])
+	}
+	if valor := helpers.Fila(t, tablaHistMstSolicitudCotizacion, id)["fecha_limite_observaciones"]; valor != nil {
+		t.Error("Se esperaba fecha_limite_observaciones NULL en la base de datos al enviar null y se obtuvo", valor)
+	}
+	t.Log("TestHistMstSolicitudCotizacionFechaLimiteObservacionesOpcionalNulo Finalizado Correctamente (OK)")
+}
+
 // El campo Objetivo es opcional: si se omite del payload, o se envía null, el
 // servicio lo devuelve como null y la base de datos lo guarda como NULL.
 func TestHistMstSolicitudCotizacionObjetivoOpcionalOmitido(t *testing.T) {

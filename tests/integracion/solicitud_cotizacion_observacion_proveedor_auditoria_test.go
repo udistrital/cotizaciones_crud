@@ -16,6 +16,7 @@ import (
 // TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearSolicitudCotizacionObservacionProveedor(t)
 	antes := helpers.Fila(t, tablaSolicitudCotizacionObservacionProveedor, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdInmutable(t *te
 // TestSolicitudCotizacionObservacionProveedorAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestSolicitudCotizacionObservacionProveedorAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearSolicitudCotizacionObservacionProveedor(t)
 	antes := helpers.Fila(t, tablaSolicitudCotizacionObservacionProveedor, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaSolicitudCotizacionObservacionProveedor, creado.Id)

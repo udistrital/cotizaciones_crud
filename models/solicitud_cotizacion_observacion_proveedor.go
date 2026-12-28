@@ -12,6 +12,7 @@ type SolicitudCotizacionObservacionProveedor struct {
 	Id                                int                              `orm:"column(id);pk;auto"`
 	Texto                             *string                          `orm:"column(texto);null"`
 	RelSolicitudCotizacionProveedorId *RelSolicitudCotizacionProveedor `orm:"column(rel_solicitud_cotizacion_proveedor_id);rel(fk)"`
+	HistMstSolicitudCotizacionId      *HistMstSolicitudCotizacion      `orm:"column(hist_mst_solicitud_cotizacion_id);rel(fk);null"`
 	VistoSolicitante                  bool                             `orm:"column(visto_solicitante)"`
 	FechaVistoSolicitante             *time.Time                       `orm:"column(fecha_visto_solicitante);type(timestamp without time zone);null"`
 	Activo                            bool                             `orm:"column(activo)"`
@@ -108,6 +109,8 @@ func UpdateSolicitudCotizacionObservacionProveedorById(m *SolicitudCotizacionObs
 	if err = o.Read(&v); err == nil {
 		var num int64
 		if len(columnas) == 0 {
+			// La versión original de una observación es inmutable después de su creación.
+			// HistMstSolicitudCotizacionId se asigna únicamente mediante POST.
 			columnas = []string{"Texto", "RelSolicitudCotizacionProveedorId", "VistoSolicitante",
 				"FechaVistoSolicitante", "Activo", "FechaModificacion", "UsuarioModificacionId"}
 			// usuario_creacion_id solo se asigna cuando el almacenado es null (D1); con valor no cambia (D2)

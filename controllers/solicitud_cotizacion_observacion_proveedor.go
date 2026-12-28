@@ -47,7 +47,17 @@ func (c *SolicitudCotizacionObservacionProveedorController) Post() {
 		if err := validarObligatorios(c.Ctx.Input.RequestBody, obligatoriosSolicitudCotizacionObservacionProveedor...); err != nil {
 			c.Data["message"] = "Error service POST: " + err.Error()
 			c.Abort("400")
+			return
 		}
+
+		// Toda observación nueva debe quedar asociada a una versión de la solicitud.
+		// La columna sigue siendo nullable para conservar observaciones históricas.
+		if err := validarRelacionRequerida(c.Ctx.Input.RequestBody, "HistMstSolicitudCotizacionId"); err != nil {
+			c.Data["message"] = "Error service POST: " + err.Error()
+			c.Abort("400")
+			return
+		}
+
 		// El Id lo asigna la base de datos (serial): se ignora el enviado por el cliente
 		v.Id = 0
 		v.Activo = true
@@ -210,6 +220,26 @@ func (c *SolicitudCotizacionObservacionProveedorController) Put() {
 			c.Data["message"] = "Error service Put: The request contains an incorrect parameter or no record exists"
 			c.Abort("404")
 		}
+		// Las relaciones de una observación son inmutables después de su creación.
+		var idRelacion *int
+		if almacenado.RelSolicitudCotizacionProveedorId != nil {
+			idRelacion = &almacenado.RelSolicitudCotizacionProveedorId.Id
+		}
+		if err := validarRelacionInmutable(c.Ctx.Input.RequestBody, "RelSolicitudCotizacionProveedorId", idRelacion); err != nil {
+			c.Data["message"] = "Error service Put: " + err.Error()
+			c.Abort("400")
+			return
+		}
+		var idVersion *int
+		if almacenado.HistMstSolicitudCotizacionId != nil {
+			idVersion = &almacenado.HistMstSolicitudCotizacionId.Id
+		}
+		if err := validarRelacionInmutable(c.Ctx.Input.RequestBody, "HistMstSolicitudCotizacionId", idVersion); err != nil {
+			c.Data["message"] = "Error service Put: " + err.Error()
+			c.Abort("400")
+			return
+		}
+
 		// Los campos que el cuerpo omite conservan su valor almacenado (D3); usuario_creacion_id
 		// con valor no cambia por PUT (D2)
 		v = *almacenado
@@ -221,6 +251,9 @@ func (c *SolicitudCotizacionObservacionProveedorController) Put() {
 			c.Data["message"] = "Error service Put: The request contains an incorrect data type or an invalid parameter"
 			c.Abort("400")
 		}
+		// Las relaciones originales de la observación no pueden modificarse mediante PUT.
+		v.RelSolicitudCotizacionProveedorId = almacenado.RelSolicitudCotizacionProveedorId
+		v.HistMstSolicitudCotizacionId = almacenado.HistMstSolicitudCotizacionId
 		if almacenado.UsuarioCreacionId != nil {
 			v.UsuarioCreacionId = almacenado.UsuarioCreacionId
 		}

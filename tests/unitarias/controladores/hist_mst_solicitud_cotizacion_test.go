@@ -30,6 +30,7 @@ func ejemploHistMstSolicitudCotizacion() *models.HistMstSolicitudCotizacion {
 		Titulo:                   helpers.Ptr("Prueba"),
 		FechaApertura:            models.NuevaFecha(2026, time.January, 15),
 		FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+		FechaLimiteObservaciones: helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		Objetivo:                 helpers.Ptr("Prueba"),
 		Requisitos:               helpers.Ptr("Prueba"),
 		Observaciones:            helpers.Ptr("Prueba"),
@@ -67,6 +68,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "UnidadEjecutoraId")
 	delete(cuerpo, "TipoBienServicioId")
 	delete(cuerpo, "Titulo")
+	delete(cuerpo, "FechaLimiteObservaciones")
 	delete(cuerpo, "Objetivo")
 	delete(cuerpo, "Requisitos")
 	delete(cuerpo, "Observaciones")
@@ -92,6 +94,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: nil},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: nil},
 		{Campo: "Titulo", Columna: "titulo", Valor: nil},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: nil},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: nil},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: nil},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
@@ -122,6 +125,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["UnidadEjecutoraId"] = nil
 	cuerpo["TipoBienServicioId"] = nil
 	cuerpo["Titulo"] = nil
+	cuerpo["FechaLimiteObservaciones"] = nil
 	cuerpo["Objetivo"] = nil
 	cuerpo["Requisitos"] = nil
 	cuerpo["Observaciones"] = nil
@@ -147,6 +151,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: nil},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: nil},
 		{Campo: "Titulo", Columna: "titulo", Valor: nil},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: nil},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: nil},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: nil},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
@@ -178,6 +183,7 @@ func TestPostHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: helpers.Desreferenciar(ejemplo.UnidadEjecutoraId)},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: helpers.Desreferenciar(ejemplo.TipoBienServicioId)},
 		{Campo: "Titulo", Columna: "titulo", Valor: helpers.Desreferenciar(ejemplo.Titulo)},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: helpers.Desreferenciar(ejemplo.FechaLimiteObservaciones)},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: helpers.Desreferenciar(ejemplo.Objetivo)},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: helpers.Desreferenciar(ejemplo.Requisitos)},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: helpers.Desreferenciar(ejemplo.Observaciones)},
@@ -208,6 +214,7 @@ func TestGetHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: nil},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: nil},
 		{Campo: "Titulo", Columna: "titulo", Valor: nil},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: nil},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: nil},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: nil},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil},
@@ -239,6 +246,7 @@ func TestGetHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: helpers.Desreferenciar(ejemplo.UnidadEjecutoraId)},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: helpers.Desreferenciar(ejemplo.TipoBienServicioId)},
 		{Campo: "Titulo", Columna: "titulo", Valor: helpers.Desreferenciar(ejemplo.Titulo)},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: helpers.Desreferenciar(ejemplo.FechaLimiteObservaciones)},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: helpers.Desreferenciar(ejemplo.Objetivo)},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: helpers.Desreferenciar(ejemplo.Requisitos)},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: helpers.Desreferenciar(ejemplo.Observaciones)},
@@ -271,6 +279,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 	delete(cuerpo, "UnidadEjecutoraId")
 	delete(cuerpo, "TipoBienServicioId")
 	delete(cuerpo, "Titulo")
+	delete(cuerpo, "FechaLimiteObservaciones")
 	delete(cuerpo, "Objetivo")
 	delete(cuerpo, "Requisitos")
 	delete(cuerpo, "Observaciones")
@@ -296,6 +305,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesOmitidos(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: nil, NoEnviada: false},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: nil, NoEnviada: false},
 		{Campo: "Titulo", Columna: "titulo", Valor: nil, NoEnviada: false},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: nil, NoEnviada: false},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: nil, NoEnviada: false},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: nil, NoEnviada: false},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil, NoEnviada: false},
@@ -326,6 +336,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 	cuerpo["UnidadEjecutoraId"] = nil
 	cuerpo["TipoBienServicioId"] = nil
 	cuerpo["Titulo"] = nil
+	cuerpo["FechaLimiteObservaciones"] = nil
 	cuerpo["Objetivo"] = nil
 	cuerpo["Requisitos"] = nil
 	cuerpo["Observaciones"] = nil
@@ -351,6 +362,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesNull(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: nil, NoEnviada: false},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: nil, NoEnviada: false},
 		{Campo: "Titulo", Columna: "titulo", Valor: nil, NoEnviada: false},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: nil, NoEnviada: false},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: nil, NoEnviada: false},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: nil, NoEnviada: false},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: nil, NoEnviada: false},
@@ -382,6 +394,7 @@ func TestPutHistMstSolicitudCotizacionOpcionalesConValor(t *testing.T) {
 		{Campo: "UnidadEjecutoraId", Columna: "unidad_ejecutora_id", Valor: helpers.Desreferenciar(ejemplo.UnidadEjecutoraId)},
 		{Campo: "TipoBienServicioId", Columna: "tipo_bien_servicio_id", Valor: helpers.Desreferenciar(ejemplo.TipoBienServicioId)},
 		{Campo: "Titulo", Columna: "titulo", Valor: helpers.Desreferenciar(ejemplo.Titulo)},
+		{Campo: "FechaLimiteObservaciones", Columna: "fecha_limite_observaciones", Valor: helpers.Desreferenciar(ejemplo.FechaLimiteObservaciones)},
 		{Campo: "Objetivo", Columna: "objetivo", Valor: helpers.Desreferenciar(ejemplo.Objetivo)},
 		{Campo: "Requisitos", Columna: "requisitos", Valor: helpers.Desreferenciar(ejemplo.Requisitos)},
 		{Campo: "Observaciones", Columna: "observaciones", Valor: helpers.Desreferenciar(ejemplo.Observaciones)},

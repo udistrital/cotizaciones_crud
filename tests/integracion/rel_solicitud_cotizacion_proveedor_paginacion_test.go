@@ -14,6 +14,7 @@ import (
 
 // GetAll con limit=0 devuelve el registro creado: no hay límite de filas.
 func TestRelSolicitudCotizacionProveedorGetAllLimitCero(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearRelSolicitudCotizacionProveedor(t)
 	lista := helpers.ConsultarGetAll(t, rutaRelSolicitudCotizacionProveedor, "limit=0")
 	if !helpers.ContieneId(lista, creado.Id) {

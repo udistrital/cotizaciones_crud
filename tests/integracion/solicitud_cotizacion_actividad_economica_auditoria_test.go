@@ -16,6 +16,7 @@ import (
 // TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearSolicitudCotizacionActividadEconomica(t)
 	antes := helpers.Fila(t, tablaSolicitudCotizacionActividadEconomica, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestSolicitudCotizacionActividadEconomicaUsuarioCreacionIdInmutable(t *test
 // TestSolicitudCotizacionActividadEconomicaAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestSolicitudCotizacionActividadEconomicaAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearSolicitudCotizacionActividadEconomica(t)
 	antes := helpers.Fila(t, tablaSolicitudCotizacionActividadEconomica, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaSolicitudCotizacionActividadEconomica, creado.Id)

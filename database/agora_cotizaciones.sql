@@ -79,6 +79,7 @@ CREATE TABLE "cotizaciones"."hist_mst_solicitud_cotizacion" (
   "titulo" text,
   "fecha_apertura" date,
   "fecha_cierre" date,
+  "fecha_limite_observaciones" timestamp with time zone,
   "objetivo" text,
   "requisitos" text,
   "observaciones" text,
@@ -184,6 +185,7 @@ CREATE TABLE "cotizaciones"."solicitud_cotizacion_observacion_proveedor" (
   "id" serial PRIMARY KEY,
   "texto" text,
   "rel_solicitud_cotizacion_proveedor_id" integer NOT NULL,
+  "hist_mst_solicitud_cotizacion_id" integer,
   "visto_solicitante" boolean NOT NULL,
   "fecha_visto_solicitante" timestamp,
   "activo" boolean NOT NULL DEFAULT (true),
@@ -522,6 +524,7 @@ CREATE INDEX "idx_solicitud_cotizacion_nucleo_basico_usuario_modificacion_id" ON
 CREATE INDEX "pk_solicitud_cotizacion_observacion_proveedor" ON "cotizaciones"."solicitud_cotizacion_observacion_proveedor" ("id");
 
 CREATE INDEX "idx_slctd_ctzcn_obsrvcn_prvdr_rl_slctd_ctzcn_prvdr_id" ON "cotizaciones"."solicitud_cotizacion_observacion_proveedor" ("rel_solicitud_cotizacion_proveedor_id");
+CREATE INDEX "idx_solicitud_cotizacion_observacion_proveedor_hist_mst_id" ON "cotizaciones"."solicitud_cotizacion_observacion_proveedor" ("hist_mst_solicitud_cotizacion_id");
 
 CREATE INDEX "idx_solicitud_cotizacion_observacion_proveedor_activo" ON "cotizaciones"."solicitud_cotizacion_observacion_proveedor" ("activo");
 
@@ -812,6 +815,7 @@ ALTER TABLE "cotizaciones"."rel_mst_solicitud_cotizacion_documento" ADD CONSTRAI
 ALTER TABLE "cotizaciones"."solicitud_cotizacion_nucleo_basico" ADD CONSTRAINT "fk_solicitud_cotizacion_nucleo_basico_mst_solicitud_cotizacion" FOREIGN KEY ("mst_solicitud_cotizacion_id") REFERENCES "cotizaciones"."mst_solicitud_cotizacion" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "cotizaciones"."solicitud_cotizacion_observacion_proveedor" ADD CONSTRAINT "fk_slctd_ctzcn_obsrvcn_prvdr_rl_slctd_ctzcn_prvdr" FOREIGN KEY ("rel_solicitud_cotizacion_proveedor_id") REFERENCES "cotizaciones"."rel_solicitud_cotizacion_proveedor" ("id") DEFERRABLE INITIALLY IMMEDIATE;
+ALTER TABLE "cotizaciones"."solicitud_cotizacion_observacion_proveedor" ADD CONSTRAINT "fk_solicitud_cotizacion_observacion_proveedor_hist_mst" FOREIGN KEY ("hist_mst_solicitud_cotizacion_id") REFERENCES "cotizaciones"."hist_mst_solicitud_cotizacion" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 
 ALTER TABLE "cotizaciones"."decision_solicitante" ADD CONSTRAINT "fk_decision_solicitante_rel_solicitud_cotizacion_proveedor" FOREIGN KEY ("rel_solicitud_cotizacion_proveedor_id") REFERENCES "cotizaciones"."rel_solicitud_cotizacion_proveedor" ("id") DEFERRABLE INITIALLY IMMEDIATE;
 

@@ -16,6 +16,7 @@ import (
 // TestNotificacionUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestNotificacionUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearNotificacion(t)
 	antes := helpers.Fila(t, tablaNotificacion, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestNotificacionUsuarioCreacionIdInmutable(t *testing.T) {
 // TestNotificacionAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestNotificacionAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearNotificacion(t)
 	antes := helpers.Fila(t, tablaNotificacion, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaNotificacion, creado.Id)

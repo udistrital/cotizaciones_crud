@@ -23,6 +23,7 @@ func cuerpoValidacionSolicitudCotizacionObservacionProveedor(t *testing.T) map[s
 	return helpers.AMapa(t, &models.SolicitudCotizacionObservacionProveedor{
 		Texto:                             helpers.Ptr("Prueba"),
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+		HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		UsuarioCreacionId:                 helpers.Ptr(1),

@@ -32,6 +32,7 @@ func cuerpoValidacionHistMstSolicitudCotizacion(t *testing.T) map[string]interfa
 		Titulo:                   helpers.Ptr("Prueba"),
 		FechaApertura:            models.NuevaFecha(2026, time.January, 15),
 		FechaCierre:              models.NuevaFecha(2026, time.January, 15),
+		FechaLimiteObservaciones: helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		Objetivo:                 helpers.Ptr("Prueba"),
 		Requisitos:               helpers.Ptr("Prueba"),
 		Observaciones:            helpers.Ptr("Prueba"),

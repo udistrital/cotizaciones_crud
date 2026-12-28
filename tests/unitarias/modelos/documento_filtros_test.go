@@ -77,3 +77,33 @@ func TestDocumentoGetAllFiltroAnd(t *testing.T) {
 	}
 	helpers.VerificarSQL(t, " AND ")
 }
+
+// Pruebas adicionales para campos de texto opcionales.
+func TestDocumentoGetAllFiltroOrOpcional(t *testing.T) {
+	helpers.LimpiarSentencia()
+	helpers.DefinirFilas(map[string]interface{}{"id": 1})
+	if _, _, err := models.GetAllDocumento(map[string]string{"Nombre__icontains": "verif|hola"}, nil, nil, nil, 0, 10); err != nil {
+		t.Fatal("Se esperaba __icontains opcional con | sin error y se obtuvo:", err)
+	}
+	helpers.VerificarSQL(t, " OR ")
+	helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 2)
+}
+
+func TestDocumentoGetAllFiltroEscapeOpcional(t *testing.T) {
+	helpers.LimpiarSentencia()
+	helpers.DefinirFilas(map[string]interface{}{"id": 1})
+	if _, _, err := models.GetAllDocumento(map[string]string{"Nombre__icontains": "a\\|b"}, nil, nil, nil, 0, 10); err != nil {
+		t.Fatal("Se esperaba __icontains opcional con \\| sin error y se obtuvo:", err)
+	}
+	helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 1)
+	helpers.VerificarIgual(t, "Valor con | literal", helpers.UltimaSentencia().Args[0], "%a|b%")
+}
+
+func TestDocumentoGetAllFiltroAndOpcional(t *testing.T) {
+	helpers.LimpiarSentencia()
+	helpers.DefinirFilas(map[string]interface{}{"id": 1})
+	if _, _, err := models.GetAllDocumento(map[string]string{"Id": "1", "Nombre__icontains": "x"}, nil, nil, nil, 0, 10); err != nil {
+		t.Fatal("Se esperaba filtro compuesto opcional sin error y se obtuvo:", err)
+	}
+	helpers.VerificarSQL(t, " AND ")
+}
