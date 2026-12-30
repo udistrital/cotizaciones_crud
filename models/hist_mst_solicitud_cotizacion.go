@@ -21,7 +21,6 @@ type HistMstSolicitudCotizacion struct {
 	Titulo                   *string                     `orm:"column(titulo);null"`
 	FechaApertura            Fecha                       `orm:"column(fecha_apertura);type(date);null"`
 	FechaCierre              Fecha                       `orm:"column(fecha_cierre);type(date);null"`
-	FechaLimiteObservaciones *time.Time                  `orm:"column(fecha_limite_observaciones);type(timestamp with time zone);null"`
 	Objetivo                 *string                     `orm:"column(objetivo);null"`
 	Requisitos               *string                     `orm:"column(requisitos);null"`
 	Observaciones            *string                     `orm:"column(observaciones);null"`
@@ -135,7 +134,7 @@ func UpdateHistMstSolicitudCotizacionById(m *HistMstSolicitudCotizacion, columna
 		if len(columnas) == 0 {
 			columnas = []string{"MstSolicitudCotizacionId", "NumeroSolicitud", "Vigencia", "Consecutivo",
 				"FechaProcesamiento", "EstadoId", "UnidadEjecutoraId", "TipoBienServicioId", "Titulo",
-				"FechaApertura", "FechaCierre", "FechaLimiteObservaciones", "Objetivo", "Requisitos", "Observaciones",
+				"FechaApertura", "FechaCierre", "Objetivo", "Requisitos", "Observaciones",
 				"OrdenadorGastoId", "DependenciaSolicitanteId", "JustificacionSeleccion", "MedioPagoId",
 				"PlanAccion", "ResponsableTerceroId", "MetodoSeleccionId", "NumeroNecesidad",
 				"DependenciaDestinoId", "TipoContratoId", "CriterioSeleccion", "PlazoEjecucion", "RegistroActual",

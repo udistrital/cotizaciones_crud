@@ -151,7 +151,6 @@ Table cotizaciones.hist_mst_solicitud_cotizacion {
   plazo_ejecucion text
   registro_actual boolean [not null]
   anterior_id integer
-  fecha_limite_observaciones timestamp with time zone
   ~campos_auditoria
 
   indexes {
