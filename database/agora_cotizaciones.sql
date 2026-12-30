@@ -79,6 +79,7 @@ CREATE TABLE "cotizaciones"."hist_mst_solicitud_cotizacion" (
   "titulo" text,
   "fecha_apertura" date,
   "fecha_cierre" date,
+  "fecha_limite_observaciones" timestamptz,
   "objetivo" text,
   "requisitos" text,
   "observaciones" text,
