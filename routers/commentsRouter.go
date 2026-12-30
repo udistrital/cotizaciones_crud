@@ -1087,4 +1087,13 @@ func init() {
             Filters: nil,
             Params: nil})
 
+    beego.GlobalControllerRouter["github.com/udistrital/cotizaciones_crud/controllers:SolicitudCotizacionListadoController"] = append(beego.GlobalControllerRouter["github.com/udistrital/cotizaciones_crud/controllers:SolicitudCotizacionListadoController"],
+        beego.ControllerComments{
+            Method: "GetListadoVersiones",
+            Router: `/listado-versiones`,
+            AllowHTTPMethods: []string{"get"},
+            MethodParams: param.Make(),
+            Filters: nil,
+            Params: nil})
+
 }

@@ -157,6 +157,12 @@ func init() {
 				&controllers.RelMstSolicitudCotizacionDocumentoController{},
 			),
 		),
+
+		beego.NSNamespace("/solicitudes-cotizacion",
+			beego.NSInclude(
+				&controllers.SolicitudCotizacionListadoController{},
+			),
+		),
 	)
 	beego.AddNamespace(ns)
 }
