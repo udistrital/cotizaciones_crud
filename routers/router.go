@@ -22,6 +22,12 @@ func init() {
 			),
 		),
 
+		beego.NSNamespace("/hist_mst_cotizacion_estado_hist",
+			beego.NSInclude(
+				&controllers.HistMstCotizacionEstadoHistController{},
+			),
+		),
+
 		beego.NSNamespace("/mst_cotizacion",
 			beego.NSInclude(
 				&controllers.MstCotizacionController{},
@@ -149,6 +155,12 @@ func init() {
 		beego.NSNamespace("/rel_mst_solicitud_cotizacion_documento",
 			beego.NSInclude(
 				&controllers.RelMstSolicitudCotizacionDocumentoController{},
+			),
+		),
+
+		beego.NSNamespace("/solicitudes-cotizacion",
+			beego.NSInclude(
+				&controllers.SolicitudCotizacionListadoController{},
 			),
 		),
 	)

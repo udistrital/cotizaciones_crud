@@ -1155,6 +1155,133 @@ paths:
           description: '{string} delete success!'
         "404":
           description: not found resource
+  /hist_mst_cotizacion_estado_hist/:
+    get:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        get HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Get All
+      parameters:
+      - in: query
+        name: query
+        description: Filter. e.g. col1:v1,col2:v2 ... Varios valores con |, e.g. Id__in:1|2
+          o campo__icontains:a|b. Un | literal se escribe \|
+        type: string
+      - in: query
+        name: fields
+        description: Fields returned. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: sortby
+        description: Sorted-by fields. e.g. col1,col2 ...
+        type: string
+      - in: query
+        name: order
+        description: Order corresponding to each sortby field, if single value, apply
+          to all sortby fields. e.g. desc,asc ...
+        type: string
+      - in: query
+        name: limit
+        description: Limit the size of result set. Must be a non-negative integer;
+          0 means no limit
+        type: string
+      - in: query
+        name: offset
+        description: Start position of result set. Must be a non-negative integer
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+        "404":
+          description: not found resource
+    post:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        create HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Post
+      parameters:
+      - in: body
+        name: body
+        description: body for HistMstCotizacionEstadoHist content
+        required: true
+        schema:
+          $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+      responses:
+        "201":
+          description: '{int} models.HistMstCotizacionEstadoHist'
+        "400":
+          description: the request contains incorrect syntax
+  /hist_mst_cotizacion_estado_hist/{id}:
+    get:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        get HistMstCotizacionEstadoHist by id
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Get One
+      parameters:
+      - in: path
+        name: id
+        description: The key for staticblock
+        required: true
+        type: string
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+        "404":
+          description: not found resource
+    put:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        update the HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Put
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to update
+        required: true
+        type: string
+      - in: body
+        name: body
+        description: body for HistMstCotizacionEstadoHist content
+        required: true
+        schema:
+          $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+      responses:
+        "200":
+          description: ""
+          schema:
+            $ref: '#/definitions/models.HistMstCotizacionEstadoHist'
+        "400":
+          description: the request contains incorrect syntax
+    delete:
+      tags:
+      - hist_mst_cotizacion_estado_hist
+      description: |-
+        delete the HistMstCotizacionEstadoHist
+        <br>
+      operationId: HistMstCotizacionEstadoHistController.Delete
+      parameters:
+      - in: path
+        name: id
+        description: The id you want to delete
+        required: true
+        type: string
+      responses:
+        "200":
+          description: '{string} delete success!'
+        "404":
+          description: not found resource
   /hist_mst_solicitud_cotizacion/:
     get:
       tags:
@@ -2808,6 +2935,91 @@ paths:
           description: '{string} delete success!'
         "404":
           description: not found resource
+  /solicitudes-cotizacion/listado-versiones:
+    get:
+      tags:
+      - solicitudes-cotizacion
+      description: |-
+        Lista versiones activas de maestros activos con visibilidad de solicitante o encargado.
+        <br>En modo prioritaria devuelve una versión por solicitud: modificación, revisión y luego RegistroActual como fallback.
+        <br>En modo estados devuelve todas las versiones coincidentes, sin deduplicar por maestro ni aplicar fallback.
+        <br>Ordena por Id descendente. Total cuenta versiones después de seleccionar y filtrar, antes de paginar.
+        <br>
+      operationId: SolicitudCotizacionListadoController.Get Listado Versiones
+      parameters:
+      - in: query
+        name: modo
+        description: 'Modo de selección: prioritaria o estados'
+        required: true
+        type: string
+      - in: query
+        name: visibilidad
+        description: 'Alcance: solicitante o encargado'
+        required: true
+        type: string
+      - in: query
+        name: terceroId
+        description: Id positivo del tercero usado para filtrar la visibilidad
+        required: true
+        type: integer
+        format: int64
+      - in: query
+        name: estadoModificandoId
+        description: Id positivo de MODIFICANDO_SOL_COT; requerido en modo prioritaria
+        type: integer
+        format: int64
+      - in: query
+        name: estadoRevisionId
+        description: Id positivo de EN_REVISION_ORD_COT y distinto de estadoModificandoId;
+          requerido en modo prioritaria
+        type: integer
+        format: int64
+      - in: query
+        name: estados
+        description: Ids positivos y distintos separados por |; requerido en modo
+          estados
+        type: string
+      - in: query
+        name: vigencia
+        description: Vigencia positiva (1 a 32767); opcional
+        type: integer
+        format: int64
+      - in: query
+        name: unidadEjecutoraId
+        description: Id positivo de unidad ejecutora; opcional
+        type: integer
+        format: int64
+      - in: query
+        name: tipoBienServicioId
+        description: Id positivo de clasificación; opcional
+        type: integer
+        format: int64
+      - in: query
+        name: busqueda
+        description: Búsqueda literal sin distinción de mayúsculas en el título; opcional
+        type: string
+      - in: query
+        name: pagina
+        description: Página base 0; default 0
+        type: integer
+        format: int64
+      - in: query
+        name: tamanio
+        description: Tamaño de página entre 1 y 100; default 10
+        type: integer
+        format: int64
+      responses:
+        "200":
+          description: '"Envelope CRUD con Data y Total"'
+          schema:
+            $ref: '#/definitions/models.ListadoVersionesResponse'
+        "400":
+          description: '"Parámetros inválidos"'
+        "409":
+          description: '"Conflicto de integridad por varias versiones prioritarias
+            activas"'
+        "500":
+          description: '"Fallo interno al consultar el listado"'
   /validacion_ordenador/:
     get:
       tags:
@@ -3216,6 +3428,9 @@ definitions:
         type: string
       Descuentos:
         type: string
+      EstadoId:
+        type: integer
+        format: int64
       FechaCreacion:
         type: string
         format: datetime
@@ -3241,6 +3456,37 @@ definitions:
         type: boolean
       SoporteCotizacion:
         type: string
+      UsuarioCreacionId:
+        type: integer
+        format: int64
+      UsuarioModificacionId:
+        type: integer
+        format: int64
+  models.HistMstCotizacionEstadoHist:
+    title: HistMstCotizacionEstadoHist
+    type: object
+    properties:
+      Activo:
+        type: boolean
+      EstadoHistId:
+        type: integer
+        format: int64
+      FechaCreacion:
+        type: string
+        format: datetime
+      FechaModificacion:
+        type: string
+        format: datetime
+      HistMstCotizacionId:
+        $ref: '#/definitions/models.HistMstCotizacion'
+      Id:
+        type: integer
+        format: int64
+      Justificacion:
+        type: string
+      ResponsableTerceroId:
+        type: integer
+        format: int64
       UsuarioCreacionId:
         type: integer
         format: int64
@@ -3318,10 +3564,10 @@ definitions:
       ResponsableTerceroId:
         type: integer
         format: int64
-      TipoContratoId:
+      TipoBienServicioId:
         type: integer
         format: int64
-      TipoBienServicioId:
+      TipoContratoId:
         type: integer
         format: int64
       Titulo:
@@ -3367,6 +3613,23 @@ definitions:
         type: integer
         format: int64
       UsuarioModificacionId:
+        type: integer
+        format: int64
+  models.ListadoVersionesResponse:
+    title: ListadoVersionesResponse
+    type: object
+    properties:
+      Data:
+        type: array
+        items:
+          $ref: '#/definitions/models.VersionSolicitudListado'
+      Message:
+        type: string
+      Status:
+        type: string
+      Success:
+        type: boolean
+      Total:
         type: integer
         format: int64
   models.MstCotizacion:
@@ -3680,10 +3943,46 @@ definitions:
       UsuarioModificacionId:
         type: integer
         format: int64
+  models.VersionSolicitudListado:
+    title: VersionSolicitudListado
+    type: object
+    properties:
+      DependenciaSolicitanteId:
+        type: integer
+        format: int64
+      EstadoId:
+        type: integer
+        format: int64
+      FechaApertura:
+        type: string
+      FechaCierre:
+        type: string
+      Id:
+        type: integer
+        format: int64
+      MstSolicitudCotizacionId:
+        type: integer
+        format: int64
+      NumeroSolicitud:
+        type: string
+      TipoBienServicioId:
+        type: integer
+        format: int64
+      Titulo:
+        type: string
+      UnidadEjecutoraId:
+        type: integer
+        format: int64
+      Vigencia:
+        type: integer
+        format: int32
 tags:
 - name: hist_mst_solicitud_cotizacion_estado_hist
   description: |
     HistMstSolicitudCotizacionEstadoHistController operations for HistMstSolicitudCotizacionEstadoHist
+- name: hist_mst_cotizacion_estado_hist
+  description: |
+    HistMstCotizacionEstadoHistController operations for HistMstCotizacionEstadoHist
 - name: mst_cotizacion
   description: |
     MstCotizacionController operations for MstCotizacion
@@ -3750,3 +4049,6 @@ tags:
 - name: rel_mst_solicitud_cotizacion_documento
   description: |
     RelMstSolicitudCotizacionDocumentoController operations for RelMstSolicitudCotizacionDocumento
+- name: solicitudes-cotizacion
+  description: |
+    SolicitudCotizacionListadoController operations for the listing of versions

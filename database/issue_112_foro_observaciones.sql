@@ -1,13 +1,5 @@
 BEGIN;
 
--- Plazo independiente de observaciones para cada versión de la solicitud.
-ALTER TABLE "cotizaciones"."hist_mst_solicitud_cotizacion"
-ADD COLUMN IF NOT EXISTS "fecha_limite_observaciones" timestamptz;
-
-COMMENT ON COLUMN
-"cotizaciones"."hist_mst_solicitud_cotizacion"."fecha_limite_observaciones"
-IS 'Fecha y hora límite para recibir observaciones de proveedores correspondientes a esta versión.';
-
 -- Vinculación de cada observación con su versión original.
 -- Nullable para conservar registros históricos sin asignación arbitraria.
 ALTER TABLE "cotizaciones"."solicitud_cotizacion_observacion_proveedor"

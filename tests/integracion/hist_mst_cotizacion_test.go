@@ -83,7 +83,7 @@ func TestHistMstCotizacionGetAll(t *testing.T) {
 func TestHistMstCotizacionPut(t *testing.T) {
 	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearHistMstCotizacion(t)
-	helpers.ProbarPut(t, rutaHistMstCotizacion, tablaHistMstCotizacion, creado.Id, "UsuarioModificacionId", 2, "usuario_modificacion_id")
+	helpers.ProbarPut(t, rutaHistMstCotizacion, tablaHistMstCotizacion, creado.Id, "EstadoId", 2, "estado_id")
 	t.Log("TestHistMstCotizacionPut Finalizado Correctamente (OK)")
 }
 
@@ -118,7 +118,7 @@ func TestHistMstCotizacionMstCotizacionIdOpcional(t *testing.T) {
 	if l := helpers.ConsultarGetAll(t, rutaHistMstCotizacion, fmt.Sprintf("query=Id:%d", id)); !helpers.ContieneId(l, id) {
 		t.Error("Se esperaba el registro sin MstCotizacionId en GetAll y se obtuvo", l)
 	}
-	helpers.ProbarPut(t, rutaHistMstCotizacion, tablaHistMstCotizacion, id, "UsuarioModificacionId", 2, "usuario_modificacion_id")
+	helpers.ProbarPut(t, rutaHistMstCotizacion, tablaHistMstCotizacion, id, "EstadoId", 2, "estado_id")
 	helpers.ProbarDelete(t, rutaHistMstCotizacion, tablaHistMstCotizacion, id)
 	t.Log("TestHistMstCotizacionMstCotizacionIdOpcional Finalizado Correctamente (OK)")
 }

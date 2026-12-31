@@ -33,7 +33,7 @@ func TestDocumentoGetAllFiltroInIntegracion(t *testing.T) {
 func TestDocumentoGetAllFiltroIcontainsOrIntegracion(t *testing.T) {
 	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearDocumento(t)
-	lista := helpers.ConsultarGetAll(t, rutaDocumento, "query=Enlace__icontains:zzzzzz|pru")
+	lista := helpers.ConsultarGetAll(t, rutaDocumento, "query=Nombre__icontains:zzzzzz|pru")
 	if !helpers.ContieneId(lista, creado.Id) {
 		t.Error("__icontains con | debía incluir el registro creado")
 	}

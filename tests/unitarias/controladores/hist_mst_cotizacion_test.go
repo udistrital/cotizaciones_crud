@@ -29,6 +29,7 @@ func ejemploHistMstCotizacion() *models.HistMstCotizacion {
 		SoporteCotizacion:     "3f2b6c1e-8a4d-4f5e-9b7a-1c2d3e4f5a6b",
 		RegistroActual:        true,
 		AnteriorId:            &models.HistMstCotizacion{Id: 1},
+		EstadoId:              1,
 		UsuarioCreacionId:     helpers.Ptr(1),
 		UsuarioModificacionId: helpers.Ptr(1),
 	}
