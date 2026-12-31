@@ -16,6 +16,7 @@ import (
 // TestCargueMasivoUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestCargueMasivoUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearCargueMasivo(t)
 	antes := helpers.Fila(t, tablaCargueMasivo, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestCargueMasivoUsuarioCreacionIdInmutable(t *testing.T) {
 // TestCargueMasivoAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestCargueMasivoAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearCargueMasivo(t)
 	antes := helpers.Fila(t, tablaCargueMasivo, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaCargueMasivo, creado.Id)

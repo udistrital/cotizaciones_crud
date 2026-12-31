@@ -16,6 +16,7 @@ import (
 // TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearHistMstSolicitudCotizacionEstadoHist(t)
 	antes := helpers.Fila(t, tablaHistMstSolicitudCotizacionEstadoHist, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestHistMstSolicitudCotizacionEstadoHistUsuarioCreacionIdInmutable(t *testi
 // TestHistMstSolicitudCotizacionEstadoHistAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestHistMstSolicitudCotizacionEstadoHistAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearHistMstSolicitudCotizacionEstadoHist(t)
 	antes := helpers.Fila(t, tablaHistMstSolicitudCotizacionEstadoHist, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaHistMstSolicitudCotizacionEstadoHist, creado.Id)

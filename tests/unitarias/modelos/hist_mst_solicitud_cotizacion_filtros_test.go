@@ -46,34 +46,32 @@ func TestHistMstSolicitudCotizacionGetAllFiltroIn(t *testing.T) {
 	helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 2)
 }
 
-// __icontains con | en el valor produce un OR entre dos condiciones LIKE.
-func TestHistMstSolicitudCotizacionGetAllFiltroOr(t *testing.T) {
+// Pruebas adicionales para campos de texto opcionales.
+func TestHistMstSolicitudCotizacionGetAllFiltroOrOpcional(t *testing.T) {
 	helpers.LimpiarSentencia()
 	helpers.DefinirFilas(map[string]interface{}{"id": 1})
 	if _, _, err := models.GetAllHistMstSolicitudCotizacion(map[string]string{"NumeroSolicitud__icontains": "verif|hola"}, nil, nil, nil, 0, 10); err != nil {
-		t.Fatal("Se esperaba __icontains con | sin error y se obtuvo:", err)
+		t.Fatal("Se esperaba __icontains opcional con | sin error y se obtuvo:", err)
 	}
 	helpers.VerificarSQL(t, " OR ")
 	helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 2)
 }
 
-// \| dentro de un valor es un | literal: no separa valores.
-func TestHistMstSolicitudCotizacionGetAllFiltroEscape(t *testing.T) {
+func TestHistMstSolicitudCotizacionGetAllFiltroEscapeOpcional(t *testing.T) {
 	helpers.LimpiarSentencia()
 	helpers.DefinirFilas(map[string]interface{}{"id": 1})
 	if _, _, err := models.GetAllHistMstSolicitudCotizacion(map[string]string{"NumeroSolicitud__icontains": "a\\|b"}, nil, nil, nil, 0, 10); err != nil {
-		t.Fatal("Se esperaba __icontains con \\| sin error y se obtuvo:", err)
+		t.Fatal("Se esperaba __icontains opcional con \\| sin error y se obtuvo:", err)
 	}
 	helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 1)
 	helpers.VerificarIgual(t, "Valor con | literal", helpers.UltimaSentencia().Args[0], "%a|b%")
 }
 
-// Varias claves se combinan con AND.
-func TestHistMstSolicitudCotizacionGetAllFiltroAnd(t *testing.T) {
+func TestHistMstSolicitudCotizacionGetAllFiltroAndOpcional(t *testing.T) {
 	helpers.LimpiarSentencia()
 	helpers.DefinirFilas(map[string]interface{}{"id": 1})
 	if _, _, err := models.GetAllHistMstSolicitudCotizacion(map[string]string{"Id": "1", "NumeroSolicitud__icontains": "x"}, nil, nil, nil, 0, 10); err != nil {
-		t.Fatal("Se esperaba un filtro compuesto sin error y se obtuvo:", err)
+		t.Fatal("Se esperaba filtro compuesto opcional sin error y se obtuvo:", err)
 	}
 	helpers.VerificarSQL(t, " AND ")
 }

@@ -19,6 +19,7 @@ func TestSolicitudCotizacionObservacionProveedorTexto(t *testing.T) {
 	t.Run("omitido", func(t *testing.T) {
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -33,6 +34,7 @@ func TestSolicitudCotizacionObservacionProveedorTexto(t *testing.T) {
 	t.Run("null", func(t *testing.T) {
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -49,6 +51,7 @@ func TestSolicitudCotizacionObservacionProveedorTexto(t *testing.T) {
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -93,6 +96,7 @@ func TestSolicitudCotizacionObservacionProveedorTextoUpdate(t *testing.T) {
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Id:                                1,
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -109,6 +113,7 @@ func TestSolicitudCotizacionObservacionProveedorTextoUpdate(t *testing.T) {
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Id:                                1,
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -127,6 +132,7 @@ func TestSolicitudCotizacionObservacionProveedorTextoUpdate(t *testing.T) {
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -147,6 +153,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitante(t *testing
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -161,6 +168,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitante(t *testing
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -176,6 +184,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitante(t *testing
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -221,6 +230,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitanteUpdate(t *t
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -237,6 +247,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitanteUpdate(t *t
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			UsuarioCreacionId:                 helpers.Ptr(1),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -254,6 +265,7 @@ func TestSolicitudCotizacionObservacionProveedorFechaVistoSolicitanteUpdate(t *t
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -274,6 +286,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionId(t *testing.T) 
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -288,6 +301,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionId(t *testing.T) 
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -303,6 +317,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionId(t *testing.T) 
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -348,6 +363,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -364,6 +380,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -381,6 +398,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -398,6 +416,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioCreacionIdUpdate(t *testi
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioModificacionId:             helpers.Ptr(1),
@@ -417,6 +436,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionId(t *testing
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -431,6 +451,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionId(t *testing
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -446,6 +467,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionId(t *testing
 		m := &models.SolicitudCotizacionObservacionProveedor{
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -491,6 +513,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdUpdate(t *t
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -507,6 +530,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdUpdate(t *t
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),
@@ -524,6 +548,7 @@ func TestSolicitudCotizacionObservacionProveedorUsuarioModificacionIdUpdate(t *t
 			Id:                                1,
 			Texto:                             helpers.Ptr("Prueba"),
 			RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: 1},
+			HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: 1},
 			VistoSolicitante:                  true,
 			FechaVistoSolicitante:             helpers.Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 			UsuarioCreacionId:                 helpers.Ptr(1),

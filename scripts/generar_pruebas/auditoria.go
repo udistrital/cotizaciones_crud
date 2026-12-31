@@ -50,6 +50,122 @@ func TestPut{{.Nombre}}AuditoriaConservada(t *testing.T) {
 	helpers.VerificarColumnaEnviada(t, "activo", true)
 	helpers.VerificarColumnaEnviada(t, "usuario_modificacion_id", 7)
 }
+
+{{if eq .Archivo "solicitud_cotizacion_observacion_proveedor"}}
+func TestPutSolicitudCotizacionObservacionProveedorRelacionesInmutables(t *testing.T) {
+        fila := func() {
+                helpers.DefinirFila(map[string]interface{}{
+                        "rel_solicitud_cotizacion_proveedor_id": int64(1),
+                        "hist_mst_solicitud_cotizacion_id": int64(1),
+                })
+        }
+
+        t.Run("cambio de proveedor rechazado", func(t *testing.T) {
+                fila()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                cuerpo["RelSolicitudCotizacionProveedorId"] = map[string]interface{}{"Id": 2}
+                helpers.VerificarError(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusBadRequest)
+        })
+
+        t.Run("cambio de version rechazado", func(t *testing.T) {
+                fila()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                cuerpo["HistMstSolicitudCotizacionId"] = map[string]interface{}{"Id": 11}
+                helpers.VerificarError(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusBadRequest)
+        })
+
+        for _, campo := range []string{"RelSolicitudCotizacionProveedorId", "HistMstSolicitudCotizacionId"} {
+                t.Run(campo+" null rechazado", func(t *testing.T) {
+                        fila()
+                        cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                        cuerpo["Id"] = 1
+                        cuerpo[campo] = nil
+                        helpers.VerificarError(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusBadRequest)
+                })
+        }
+
+        t.Run("mismos identificadores permitidos", func(t *testing.T) {
+                fila()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
+                helpers.VerificarColumnaEnviada(t, "rel_solicitud_cotizacion_proveedor_id", 1)
+                helpers.VerificarColumnaNoEnviada(t, "hist_mst_solicitud_cotizacion_id")
+        })
+
+        t.Run("relaciones omitidas se conservan", func(t *testing.T) {
+                fila()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                delete(cuerpo, "RelSolicitudCotizacionProveedorId")
+                delete(cuerpo, "HistMstSolicitudCotizacionId")
+                helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
+                helpers.VerificarColumnaEnviada(t, "rel_solicitud_cotizacion_proveedor_id", 1)
+                helpers.VerificarColumnaNoEnviada(t, "hist_mst_solicitud_cotizacion_id")
+        })
+
+        filaVersionNula := func() {
+                helpers.DefinirFila(map[string]interface{}{
+                        "rel_solicitud_cotizacion_proveedor_id": int64(1),
+                        "hist_mst_solicitud_cotizacion_id":      nil,
+                })
+        }
+
+        t.Run("version historica null y campo omitido permitido", func(t *testing.T) {
+                filaVersionNula()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                delete(cuerpo, "HistMstSolicitudCotizacionId")
+                helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
+                helpers.VerificarColumnaNoEnviada(t, "hist_mst_solicitud_cotizacion_id")
+        })
+
+        t.Run("version historica null y null explicito permitido", func(t *testing.T) {
+                filaVersionNula()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                cuerpo["HistMstSolicitudCotizacionId"] = nil
+                helpers.VerificarExito(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusOK)
+                helpers.VerificarColumnaNoEnviada(t, "hist_mst_solicitud_cotizacion_id")
+        })
+
+        t.Run("version historica null no permite asignar version", func(t *testing.T) {
+                filaVersionNula()
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["Id"] = 1
+                cuerpo["HistMstSolicitudCotizacionId"] = map[string]interface{}{"Id": 2}
+                helpers.VerificarError(t, helpers.Peticion(http.MethodPut, rutaSolicitudCotizacionObservacionProveedor+"/1", helpers.JSON(t, cuerpo)), http.StatusBadRequest)
+        })
+}
+
+func TestPostSolicitudCotizacionObservacionProveedorRelacionVersionRequerida(t *testing.T) {
+        t.Run("relacion omitida", func(t *testing.T) {
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                delete(cuerpo, "HistMstSolicitudCotizacionId")
+                helpers.ProbarPostRechazado(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo)
+        })
+
+        t.Run("relacion null", func(t *testing.T) {
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["HistMstSolicitudCotizacionId"] = nil
+                helpers.ProbarPostRechazado(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo)
+        })
+
+        t.Run("relacion vacia", func(t *testing.T) {
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["HistMstSolicitudCotizacionId"] = map[string]interface{}{}
+                helpers.ProbarPostRechazado(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo)
+        })
+
+        t.Run("Id cero", func(t *testing.T) {
+                cuerpo := cuerpoValidacionSolicitudCotizacionObservacionProveedor(t)
+                cuerpo["HistMstSolicitudCotizacionId"] = map[string]interface{}{"Id": 0}
+                helpers.ProbarPostRechazado(t, rutaSolicitudCotizacionObservacionProveedor, cuerpo)
+        })
+}
+{{end}}
 `))
 
 // plantillaAuditoriaIntegracion son las pruebas de integración contra cotizaciones_db.
@@ -59,6 +175,7 @@ var plantillaAuditoriaIntegracion = template.Must(template.New("auditoriaIntegra
 // Test{{.Nombre}}UsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func Test{{.Nombre}}UsuarioCreacionIdInmutable(t *testing.T) {
+        helpers.RequerirBaseDatos(t)
 	creado := helpers.Crear{{.Nombre}}(t)
 	antes := helpers.Fila(t, tabla{{.Nombre}}, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -77,6 +194,7 @@ func Test{{.Nombre}}UsuarioCreacionIdInmutable(t *testing.T) {
 // Test{{.Nombre}}AuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func Test{{.Nombre}}AuditoriaConservadaIntegracion(t *testing.T) {
+        helpers.RequerirBaseDatos(t)
 	creado := helpers.Crear{{.Nombre}}(t)
 	antes := helpers.Fila(t, tabla{{.Nombre}}, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, ruta{{.Nombre}}, creado.Id)

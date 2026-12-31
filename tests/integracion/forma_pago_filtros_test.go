@@ -15,11 +15,13 @@ import (
 
 // Un campo de filtro inexistente responde 400 con la base real.
 func TestFormaPagoGetAllFiltroInexistente400Integracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	helpers.VerificarError(t, helpers.Peticion(http.MethodGet, rutaFormaPago+"?query=CampoInexistente:1", ""), http.StatusBadRequest)
 }
 
 // Id__in con el Id creado y uno inexistente devuelve el registro creado.
 func TestFormaPagoGetAllFiltroInIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearFormaPago(t)
 	lista := helpers.ConsultarGetAll(t, rutaFormaPago, fmt.Sprintf("query=Id__in:%d|%d", creado.Id, helpers.IdInexistente))
 	if !helpers.ContieneId(lista, creado.Id) {
@@ -29,6 +31,7 @@ func TestFormaPagoGetAllFiltroInIntegracion(t *testing.T) {
 
 // __icontains con | devuelve el registro creado si contiene cualquiera de los textos.
 func TestFormaPagoGetAllFiltroIcontainsOrIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearFormaPago(t)
 	lista := helpers.ConsultarGetAll(t, rutaFormaPago, "query=Condicion__icontains:zzzzzz|pru")
 	if !helpers.ContieneId(lista, creado.Id) {

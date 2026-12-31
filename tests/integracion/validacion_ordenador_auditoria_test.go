@@ -16,6 +16,7 @@ import (
 // TestValidacionOrdenadorUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestValidacionOrdenadorUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearValidacionOrdenador(t)
 	antes := helpers.Fila(t, tablaValidacionOrdenador, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestValidacionOrdenadorUsuarioCreacionIdInmutable(t *testing.T) {
 // TestValidacionOrdenadorAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestValidacionOrdenadorAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearValidacionOrdenador(t)
 	antes := helpers.Fila(t, tablaValidacionOrdenador, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaValidacionOrdenador, creado.Id)

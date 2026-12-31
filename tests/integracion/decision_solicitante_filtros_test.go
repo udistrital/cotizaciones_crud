@@ -15,11 +15,13 @@ import (
 
 // Un campo de filtro inexistente responde 400 con la base real.
 func TestDecisionSolicitanteGetAllFiltroInexistente400Integracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	helpers.VerificarError(t, helpers.Peticion(http.MethodGet, rutaDecisionSolicitante+"?query=CampoInexistente:1", ""), http.StatusBadRequest)
 }
 
 // Id__in con el Id creado y uno inexistente devuelve el registro creado.
 func TestDecisionSolicitanteGetAllFiltroInIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearDecisionSolicitante(t)
 	lista := helpers.ConsultarGetAll(t, rutaDecisionSolicitante, fmt.Sprintf("query=Id__in:%d|%d", creado.Id, helpers.IdInexistente))
 	if !helpers.ContieneId(lista, creado.Id) {
@@ -29,6 +31,7 @@ func TestDecisionSolicitanteGetAllFiltroInIntegracion(t *testing.T) {
 
 // __icontains con | devuelve el registro creado si contiene cualquiera de los textos.
 func TestDecisionSolicitanteGetAllFiltroIcontainsOrIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearDecisionSolicitante(t)
 	lista := helpers.ConsultarGetAll(t, rutaDecisionSolicitante, "query=MensajeAProveedor__icontains:zzzzzz|pru")
 	if !helpers.ContieneId(lista, creado.Id) {

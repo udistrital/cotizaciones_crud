@@ -16,14 +16,17 @@ import (
 // pruebas no se generan.
 type filtroDatos struct {
 	*Entidad
-	Texto string
+	Texto         string
+	TextoOpcional string
 }
 
-// campoTextoFiltro devuelve el primer campo string de la entidad que no es llave foránea
-// ni UUID, o "" si no hay ninguno.
-func campoTextoFiltro(e *Entidad) string {
+// campoTextoFiltro devuelve el primer campo de texto que coincide con la
+// nulabilidad solicitada, excluyendo llaves foráneas, UUID y campos de servicio.
+func campoTextoFiltro(e *Entidad, opcional bool) string {
 	for _, c := range e.Campos {
-		if strings.TrimPrefix(c.Tipo, "*") == "string" && c.Relacion == "" && !c.UUID && !camposServicio[c.Nombre] {
+		if strings.TrimPrefix(c.Tipo, "*") == "string" &&
+			c.Puntero == opcional &&
+			c.Relacion == "" && !c.UUID && !camposServicio[c.Nombre] {
 			return c.Nombre
 		}
 	}
@@ -100,6 +103,41 @@ func Test{{.Nombre}}GetAllFiltroAnd(t *testing.T) {
 	}
 	helpers.VerificarSQL(t, " AND ")
 }
+
+{{- end}}
+
+{{- if .TextoOpcional}}
+
+// Pruebas adicionales para campos de texto opcionales.
+func Test{{.Nombre}}GetAllFiltroOrOpcional(t *testing.T) {
+        helpers.LimpiarSentencia()
+        helpers.DefinirFilas(map[string]interface{}{"id": 1})
+        if _, _, err := models.GetAll{{.Nombre}}(map[string]string{"{{.TextoOpcional}}__icontains": "verif|hola"}, nil, nil, nil, 0, 10); err != nil {
+                t.Fatal("Se esperaba __icontains opcional con | sin error y se obtuvo:", err)
+        }
+        helpers.VerificarSQL(t, " OR ")
+        helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 2)
+}
+
+func Test{{.Nombre}}GetAllFiltroEscapeOpcional(t *testing.T) {
+        helpers.LimpiarSentencia()
+        helpers.DefinirFilas(map[string]interface{}{"id": 1})
+        if _, _, err := models.GetAll{{.Nombre}}(map[string]string{"{{.TextoOpcional}}__icontains": "a\\|b"}, nil, nil, nil, 0, 10); err != nil {
+                t.Fatal("Se esperaba __icontains opcional con \\| sin error y se obtuvo:", err)
+        }
+        helpers.VerificarIgual(t, "Argumentos de la sentencia", len(helpers.UltimaSentencia().Args), 1)
+        helpers.VerificarIgual(t, "Valor con | literal", helpers.UltimaSentencia().Args[0], "%a|b%")
+}
+
+func Test{{.Nombre}}GetAllFiltroAndOpcional(t *testing.T) {
+        helpers.LimpiarSentencia()
+        helpers.DefinirFilas(map[string]interface{}{"id": 1})
+        if _, _, err := models.GetAll{{.Nombre}}(map[string]string{"Id": "1", "{{.TextoOpcional}}__icontains": "x"}, nil, nil, nil, 0, 10); err != nil {
+                t.Fatal("Se esperaba filtro compuesto opcional sin error y se obtuvo:", err)
+        }
+        helpers.VerificarSQL(t, " AND ")
+}
+
 {{- end}}
 `))
 
@@ -135,11 +173,13 @@ var plantillaFiltrosIntegracion = template.Must(template.New("filtrosIntegracion
 
 // Un campo de filtro inexistente responde 400 con la base real.
 func Test{{.Nombre}}GetAllFiltroInexistente400Integracion(t *testing.T) {
+        helpers.RequerirBaseDatos(t)
 	helpers.VerificarError(t, helpers.Peticion(http.MethodGet, ruta{{.Nombre}}+"?query=CampoInexistente:1", ""), http.StatusBadRequest)
 }
 
 // Id__in con el Id creado y uno inexistente devuelve el registro creado.
 func Test{{.Nombre}}GetAllFiltroInIntegracion(t *testing.T) {
+        helpers.RequerirBaseDatos(t)
 	creado := helpers.Crear{{.Nombre}}(t)
 	lista := helpers.ConsultarGetAll(t, ruta{{.Nombre}}, fmt.Sprintf("query=Id__in:%d|%d", creado.Id, helpers.IdInexistente))
 	if !helpers.ContieneId(lista, creado.Id) {
@@ -150,6 +190,7 @@ func Test{{.Nombre}}GetAllFiltroInIntegracion(t *testing.T) {
 
 // __icontains con | devuelve el registro creado si contiene cualquiera de los textos.
 func Test{{.Nombre}}GetAllFiltroIcontainsOrIntegracion(t *testing.T) {
+        helpers.RequerirBaseDatos(t)
 	creado := helpers.Crear{{.Nombre}}(t)
 	lista := helpers.ConsultarGetAll(t, ruta{{.Nombre}}, "query={{.Texto}}__icontains:zzzzzz|pru")
 	if !helpers.ContieneId(lista, creado.Id) {
@@ -157,12 +198,23 @@ func Test{{.Nombre}}GetAllFiltroIcontainsOrIntegracion(t *testing.T) {
 	}
 }
 {{- end}}
+
+{{- if .TextoOpcional}}
+func Test{{.Nombre}}GetAllFiltroIcontainsOrOpcionalIntegracion(t *testing.T) {
+        helpers.RequerirBaseDatos(t)
+        creado := helpers.Crear{{.Nombre}}(t)
+        lista := helpers.ConsultarGetAll(t, ruta{{.Nombre}}, "query={{.TextoOpcional}}__icontains:zzzzzz|pru")
+        if !helpers.ContieneId(lista, creado.Id) {
+                t.Error("__icontains opcional con | debía incluir el registro creado")
+        }
+}
+{{- end}}
 `))
 
 // generarFiltros escribe las pruebas de filtros de cada entidad en las tres capas.
 func generarFiltros(lista []*Entidad) error {
 	for _, e := range lista {
-		datos := filtroDatos{Entidad: e, Texto: campoTextoFiltro(e)}
+		datos := filtroDatos{Entidad: e, Texto: campoTextoFiltro(e, false), TextoOpcional: campoTextoFiltro(e, true)}
 		if err := escribir(filepath.Join(dirUnitModelos, e.Archivo+"_filtros_test.go"), plantillaFiltrosModelo, datos); err != nil {
 			return err
 		}

@@ -292,7 +292,9 @@ func completar(e *Entidad, t *tablaSQL, porTabla map[string]*Entidad) {
 					advertir("%s.%s: llave foránea NOT NULL a la misma tabla; el primer registro no se puede crear", e.Nombre, c.Nombre)
 				}
 			}
-			c.Requerido = !c.Nulo
+			c.Requerido = !c.Nulo ||
+				(e.Nombre == "SolicitudCotizacionObservacionProveedor" &&
+					c.Nombre == "HistMstSolicitudCotizacionId")
 			// Una llave foránea a la misma entidad no tiene registro relacionado que expandir ni que crear
 			if c.Relacion != e.Nombre {
 				e.Relaciones = append(e.Relaciones, *c)

@@ -15,11 +15,13 @@ import (
 
 // Un campo de filtro inexistente responde 400 con la base real.
 func TestRelSolicitudCotizacionProveedorGetAllFiltroInexistente400Integracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	helpers.VerificarError(t, helpers.Peticion(http.MethodGet, rutaRelSolicitudCotizacionProveedor+"?query=CampoInexistente:1", ""), http.StatusBadRequest)
 }
 
 // Id__in con el Id creado y uno inexistente devuelve el registro creado.
 func TestRelSolicitudCotizacionProveedorGetAllFiltroInIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearRelSolicitudCotizacionProveedor(t)
 	lista := helpers.ConsultarGetAll(t, rutaRelSolicitudCotizacionProveedor, fmt.Sprintf("query=Id__in:%d|%d", creado.Id, helpers.IdInexistente))
 	if !helpers.ContieneId(lista, creado.Id) {

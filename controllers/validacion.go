@@ -43,3 +43,66 @@ func buscarCampo(recibido map[string]json.RawMessage, campo string) (json.RawMes
 	}
 	return nil, false
 }
+
+// validarRelacionInmutable impide modificar una relación existente mediante PUT.
+// Si el campo se omite, se conserva el valor almacenado.
+// Si se envía, su Id debe coincidir con el Id original.
+func validarRelacionInmutable(cuerpo []byte, campo string, idAlmacenado *int) error {
+	var recibido map[string]json.RawMessage
+	if err := json.Unmarshal(cuerpo, &recibido); err != nil {
+		return err
+	}
+
+	valor, existe := buscarCampo(recibido, campo)
+	if !existe {
+		return nil
+	}
+
+	valor = bytes.TrimSpace(valor)
+	if bytes.Equal(valor, []byte("null")) {
+		if idAlmacenado == nil {
+			return nil
+		}
+		return fmt.Errorf("the relationship %s cannot be modified", campo)
+	}
+
+	var relacion struct {
+		Id *int
+	}
+	if err := json.Unmarshal(valor, &relacion); err != nil {
+		return fmt.Errorf("invalid relationship %s", campo)
+	}
+
+	if idAlmacenado == nil || relacion.Id == nil || *relacion.Id != *idAlmacenado {
+		return fmt.Errorf("the relationship %s cannot be modified", campo)
+	}
+
+	return nil
+}
+
+// validarRelacionRequerida comprueba que una relación esté presente en el JSON,
+// no sea null y contenga un Id entero mayor que cero.
+func validarRelacionRequerida(cuerpo []byte, campo string) error {
+	var recibido map[string]json.RawMessage
+	if err := json.Unmarshal(cuerpo, &recibido); err != nil {
+		return err
+	}
+
+	valor, existe := buscarCampo(recibido, campo)
+	if !existe || bytes.Equal(bytes.TrimSpace(valor), []byte("null")) {
+		return fmt.Errorf("the relationship %s is required", campo)
+	}
+
+	var relacion struct {
+		Id *int
+	}
+	if err := json.Unmarshal(valor, &relacion); err != nil {
+		return fmt.Errorf("invalid relationship %s", campo)
+	}
+
+	if relacion.Id == nil || *relacion.Id <= 0 {
+		return fmt.Errorf("the relationship %s must contain a valid Id", campo)
+	}
+
+	return nil
+}

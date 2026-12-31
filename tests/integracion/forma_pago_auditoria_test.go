@@ -16,6 +16,7 @@ import (
 // TestFormaPagoUsuarioCreacionIdInmutable: un PUT con otro usuario_creacion_id no cambia el
 // valor almacenado.
 func TestFormaPagoUsuarioCreacionIdInmutable(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearFormaPago(t)
 	antes := helpers.Fila(t, tablaFormaPago, creado.Id)
 	if antes["usuario_creacion_id"] == nil {
@@ -34,6 +35,7 @@ func TestFormaPagoUsuarioCreacionIdInmutable(t *testing.T) {
 // TestFormaPagoAuditoriaConservadaIntegracion: un PUT sin activo ni usuario_modificacion_id
 // conserva los valores almacenados.
 func TestFormaPagoAuditoriaConservadaIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearFormaPago(t)
 	antes := helpers.Fila(t, tablaFormaPago, creado.Id)
 	cuerpo := helpers.ProbarGetOne(t, rutaFormaPago, creado.Id)

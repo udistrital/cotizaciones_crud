@@ -565,6 +565,7 @@ func NuevoSolicitudCotizacionObservacionProveedor(t *testing.T) *models.Solicitu
 	return &models.SolicitudCotizacionObservacionProveedor{
 		Texto:                             Ptr("Prueba"),
 		RelSolicitudCotizacionProveedorId: &models.RelSolicitudCotizacionProveedor{Id: CrearRelSolicitudCotizacionProveedor(t).Id},
+		HistMstSolicitudCotizacionId:      &models.HistMstSolicitudCotizacion{Id: CrearHistMstSolicitudCotizacion(t).Id},
 		VistoSolicitante:                  true,
 		FechaVistoSolicitante:             Ptr(time.Date(2026, 1, 15, 0, 0, 0, 0, time.UTC)),
 		UsuarioCreacionId:                 Ptr(1),

@@ -15,11 +15,13 @@ import (
 
 // Un campo de filtro inexistente responde 400 con la base real.
 func TestValidacionOrdenadorGetAllFiltroInexistente400Integracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	helpers.VerificarError(t, helpers.Peticion(http.MethodGet, rutaValidacionOrdenador+"?query=CampoInexistente:1", ""), http.StatusBadRequest)
 }
 
 // Id__in con el Id creado y uno inexistente devuelve el registro creado.
 func TestValidacionOrdenadorGetAllFiltroInIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearValidacionOrdenador(t)
 	lista := helpers.ConsultarGetAll(t, rutaValidacionOrdenador, fmt.Sprintf("query=Id__in:%d|%d", creado.Id, helpers.IdInexistente))
 	if !helpers.ContieneId(lista, creado.Id) {
@@ -29,6 +31,7 @@ func TestValidacionOrdenadorGetAllFiltroInIntegracion(t *testing.T) {
 
 // __icontains con | devuelve el registro creado si contiene cualquiera de los textos.
 func TestValidacionOrdenadorGetAllFiltroIcontainsOrIntegracion(t *testing.T) {
+	helpers.RequerirBaseDatos(t)
 	creado := helpers.CrearValidacionOrdenador(t)
 	lista := helpers.ConsultarGetAll(t, rutaValidacionOrdenador, "query=Observaciones__icontains:zzzzzz|pru")
 	if !helpers.ContieneId(lista, creado.Id) {

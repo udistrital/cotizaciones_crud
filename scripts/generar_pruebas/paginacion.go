@@ -47,6 +47,7 @@ var plantillaPaginacionIntegracion = template.Must(template.New("paginacionInteg
 
 // GetAll con limit=0 devuelve el registro creado: no hay límite de filas.
 func Test{{.Nombre}}GetAllLimitCero(t *testing.T) {
+		helpers.RequerirBaseDatos(t)
 	creado := helpers.Crear{{.Nombre}}(t)
 	lista := helpers.ConsultarGetAll(t, ruta{{.Nombre}}, "limit=0")
 	if !helpers.ContieneId(lista, creado.Id) {
